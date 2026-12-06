@@ -273,6 +273,22 @@
     }
   }
 
+  /* Subnavigatie: actieve sectie markeren tijdens het scrollen */
+  const subnav = document.querySelector("[data-subnav]");
+  if (subnav && "IntersectionObserver" in window) {
+    const links = [...subnav.querySelectorAll('a[href^="#"]')];
+    const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const spy = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute("aria-current"));
+        const link = byId.get(entry.target.id);
+        if (link) link.setAttribute("aria-current", "true");
+      }
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("[data-spy]").forEach((section) => spy.observe(section));
+  }
+
   /* Jaartal */
   for (const el of document.querySelectorAll("[data-year]")) {
     el.textContent = String(new Date().getFullYear());
