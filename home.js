@@ -1,13 +1,17 @@
-/* Meterwise homepage: kop, menu, intro, zwevende kaarten, register-animatie en verschijnende secties. */
+/* Meterwise homepage: kop, menu, letteranimatie, scroll-gestuurde opening,
+   aanpak-voortgang, kanteling bij aanwijzen en verschijnende secties. */
 (() => {
+  const root = document.documentElement;
   const body = document.body;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const motionOk = !reduceMotion.matches;
+  if (motionOk) root.classList.add("motion-ok");
 
-  /* Kop krijgt achtergrond zodra je scrolt */
+  const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+
   const header = document.querySelector("[data-header]");
-  const onScrollHeader = () => header && header.classList.toggle("is-scrolled", window.scrollY > 12);
-  onScrollHeader();
-  window.addEventListener("scroll", onScrollHeader, { passive: true });
 
   /* Mobiel menu */
   const toggle = document.querySelector("[data-menu-toggle]");
@@ -31,7 +35,32 @@
     });
   }
 
-  /* Intro: tekst, telefoon en kaarten komen gefaseerd binnen */
+  /* Kop: letters splitsen voor de animatie; schermlezers lezen de gewone tekst */
+  const title = document.querySelector("[data-split]");
+  if (title) {
+    title.setAttribute("aria-label", title.textContent.replace(/\s+/g, " ").trim());
+    let index = 0;
+    for (const line of title.querySelectorAll(".line")) {
+      const words = line.textContent.trim().split(/\s+/);
+      line.textContent = "";
+      line.setAttribute("aria-hidden", "true");
+      words.forEach((word, w) => {
+        const wordEl = document.createElement("span");
+        wordEl.className = "word";
+        for (const char of word) {
+          const ch = document.createElement("span");
+          ch.className = char === "." ? "ch dot" : "ch";
+          ch.style.setProperty("--ci", String(index++));
+          ch.textContent = char;
+          wordEl.appendChild(ch);
+        }
+        line.appendChild(wordEl);
+        if (w < words.length - 1) line.appendChild(document.createTextNode(" "));
+      });
+    }
+  }
+
+  /* Intro: tekst en telefoon komen gefaseerd binnen */
   const start = () => requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("is-loaded")));
   if (document.fonts && document.fonts.ready) {
     Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 600))]).then(start);
@@ -39,74 +68,170 @@
     start();
   }
 
-  /* Diepte: kaarten bewegen met verschillende snelheid mee met scrollen */
-  const scene = document.querySelector("[data-scene]");
-  const layers = scene ? [...scene.querySelectorAll("[data-depth]")] : [];
-  let ticking = false;
-  const parallax = () => {
-    ticking = false;
-    if (reduceMotion.matches || !scene) return;
-    const rect = scene.getBoundingClientRect();
-    if (rect.bottom < 0) return;
-    const offset = Math.min(window.scrollY, 900);
-    for (const layer of layers) {
-      const depth = Number(layer.dataset.depth) || 0;
-      layer.style.transform = `translate3d(0, ${(-offset * depth).toFixed(1)}px, 0)`;
-    }
-  };
-  if (layers.length) {
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(parallax);
-      }
-    }, { passive: true });
-    parallax();
-  }
-
-  /* Register: één toepassing doorloopt de stappen van geen eigenaar naar goedgekeurd */
+  /* Opening: vastgezet terwijl je scrolt; kaarten komen één voor één binnen */
+  const hero = document.querySelector("[data-hero]");
+  const stage = document.querySelector("[data-stage]");
+  const inner = document.querySelector("[data-stage-inner]");
+  const phone = document.querySelector("[data-phone]");
+  const cards = [...document.querySelectorAll("[data-card]")];
+  const chart = document.querySelector(".card-chart");
+  const cue = document.querySelector("[data-scroll-cue]");
   const row = document.querySelector("[data-cycle-row]");
   const status = document.querySelector("[data-cycle-status]");
-  const bar = document.querySelector("[data-cycle-bar]");
-  const openCounts = [...document.querySelectorAll("[data-open]")];
+  const cycleBar = document.querySelector("[data-cycle-bar]");
+  const chartBars = [...document.querySelectorAll(".bars span")];
+  const foundEls = [...document.querySelectorAll("[data-found]")];
+  const openEls = [...document.querySelectorAll("[data-open]")];
   const states = [
-    { text: "Geen eigenaar", cls: "risk", open: 3, h: "50%" },
+    { text: "Geen eigenaar", cls: "risk", open: 3, h: "46%" },
     { text: "In beoordeling", cls: "review", open: 2, h: "64%" },
-    { text: "Goedgekeurd", cls: "ok", open: 1, h: "82%" }
+    { text: "Goedgekeurd", cls: "ok", open: 1, h: "84%" }
   ];
-  let step = 0;
-  let timer = null;
-  const apply = (index) => {
+  let currentState = -1;
+
+  const setState = (index) => {
+    if (index === currentState || !status || !row) return;
+    currentState = index;
     const state = states[index];
     status.textContent = state.text;
     status.className = `status ${state.cls} is-changing`;
     row.classList.toggle("is-focus", state.cls !== "ok");
-    for (const el of openCounts) el.textContent = String(state.open);
-    if (bar) bar.style.setProperty("--h", state.h);
+    for (const el of openEls) el.textContent = String(state.open);
+    if (cycleBar) cycleBar.style.setProperty("--h", state.h);
     setTimeout(() => status.classList.remove("is-changing"), 600);
   };
-  const run = () => {
-    clearTimeout(timer);
-    if (reduceMotion.matches || document.hidden) return;
-    const delay = step === states.length - 1 ? 4200 : 2600;
-    timer = setTimeout(() => {
-      step = (step + 1) % states.length;
-      apply(step);
-      run();
-    }, delay);
+
+  // Onderdelen van de opening die tijdens het scrollen verschuiven
+  const copyTag = document.querySelector(".hero-copy .tag");
+  const copyTitle = document.querySelector(".hero-title");
+  const copyLead = document.querySelector(".hero-lead");
+  const copyActions = document.querySelector(".hero-copy .hero-actions");
+  const scene = document.querySelector("[data-scene]");
+  let plan = null;
+  const secondButton = document.querySelector(".hero-copy .hero-actions .pill-button:not(.dark)");
+  let narrowNow = window.innerWidth < 700;
+
+  const measure = () => {
+    if (!stage || !inner || !motionOk || !copyTitle || !scene) return;
+    const parts = [copyTag, copyTitle, copyLead, copyActions, scene].filter(Boolean);
+    const saved = parts.map((el) => el.style.transform);
+    parts.forEach((el) => { el.style.transform = "none"; });
+    const base = inner.getBoundingClientRect().top;
+    const top = (el) => el.getBoundingClientRect().top - base;
+    const scale = window.innerWidth < 700 ? 0.72 : 0.6;
+    const titleTop = top(copyTitle);
+    const titleH = copyTitle.offsetHeight;
+    const startTop = copyTag ? top(copyTag) : titleTop;
+    const narrow = window.innerWidth < 700;
+    const actionsTarget = startTop + titleH * scale + (narrow ? 26 : 18);
+    const firstButton = copyActions ? copyActions.querySelector(".pill-button") : null;
+    const actionsH = copyActions ? (narrow && firstButton ? firstButton.offsetHeight : copyActions.offsetHeight) : 0;
+    const sceneTarget = actionsTarget + actionsH + 28;
+    plan = {
+      scale,
+      title: startTop - titleTop,
+      lead: copyLead ? -(top(copyLead) - startTop) * 0.4 : 0,
+      actions: copyActions ? actionsTarget - top(copyActions) : 0,
+      scene: sceneTarget - top(scene)
+    };
+    parts.forEach((el, i) => { el.style.transform = saved[i]; });
   };
-  if (row && status) {
-    if (reduceMotion.matches) {
-      apply(states.length - 1);
-    } else {
-      setTimeout(run, 1800);
+
+  const renderHero = () => {
+    if (!hero) return;
+    if (!motionOk) {
+      setState(states.length - 1);
+      for (const el of foundEls) el.textContent = "12";
+      return;
     }
-    document.addEventListener("visibilitychange", run);
+    const rect = hero.getBoundingClientRect();
+    const headerH = header ? header.offsetHeight : 0;
+    const total = hero.offsetHeight - (window.innerHeight - headerH);
+    const p = clamp((headerH - rect.top) / Math.max(total, 1));
+
+    // De kop wordt kleiner en schuift omhoog, de telefoon komt helemaal in beeld
+    const lift = ease(clamp(p / 0.4));
+    if (plan) {
+      copyTitle.style.transform = `translate3d(0, ${(plan.title * lift).toFixed(1)}px, 0) scale(${(1 - (1 - plan.scale) * lift).toFixed(4)})`;
+      if (copyActions) copyActions.style.transform = `translate3d(0, ${(plan.actions * lift).toFixed(1)}px, 0)`;
+      if (copyLead) {
+        copyLead.style.transform = `translate3d(0, ${(plan.lead * lift).toFixed(1)}px, 0)`;
+        copyLead.style.opacity = lift > 0 ? String(clamp(1 - lift * 1.6)) : "";
+      }
+      if (copyTag) copyTag.style.opacity = lift > 0 ? String(clamp(1 - lift * 2.2)) : "";
+      if (secondButton) secondButton.style.opacity = narrowNow && lift > 0 ? String(clamp(1 - lift * 2)) : "";
+      scene.style.transform = `translate3d(0, ${(plan.scene * lift).toFixed(1)}px, 0)`;
+    }
+    if (phone) phone.style.transform = `translate3d(0, ${((1 - lift) * 40).toFixed(1)}px, 0)`;
+
+    // Kaarten: elk een eigen moment
+    for (const card of cards) {
+      const s = Number(card.dataset.start) || 0;
+      const t = ease(clamp((p - s) / 0.16));
+      card.style.setProperty("--t", t.toFixed(3));
+      card.classList.toggle("is-done", t >= 0.999);
+    }
+
+    // Grafiek groeit mee met zijn kaart
+    const bt = chart ? Number(chart.style.getPropertyValue("--t")) || 0 : 1;
+    for (const bar of chartBars) bar.style.setProperty("--bt", bt.toFixed(3));
+
+    // Register: meer systemen gevonden en Gemini krijgt een eigenaar
+    const found = Math.round(4 + 8 * clamp((p - 0.3) / 0.4));
+    for (const el of foundEls) el.textContent = String(found);
+    setState(p < 0.56 ? 0 : p < 0.74 ? 1 : 2);
+
+    if (cue) cue.style.opacity = String(1 - clamp(p / 0.06));
+  };
+
+  /* Aanpak: voortgangslijn en actieve stappen */
+  const steps = document.querySelector("[data-steps]");
+  const rail = steps ? steps.querySelector("[data-rail-fill]") : null;
+  const stepCards = steps ? [...steps.querySelectorAll("[data-step]")] : [];
+  const renderSteps = () => {
+    if (!steps) return;
+    const rect = steps.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = motionOk ? clamp((vh * 0.85 - rect.top) / (rect.height * 0.9)) : 1;
+    if (rail) rail.style.setProperty("--rail", p.toFixed(3));
+    stepCards.forEach((card, i) => card.classList.toggle("is-active", p >= [0.02, 0.5, 0.98][i]));
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+      renderHero();
+      renderSteps();
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", () => { narrowNow = window.innerWidth < 700; measure(); onScroll(); });
+  window.addEventListener("load", () => { measure(); onScroll(); });
+  measure();
+  onScroll();
+
+  /* Kanteling bij aanwijzen met de muis */
+  if (motionOk && finePointer.matches) {
+    for (const el of document.querySelectorAll("[data-tilt]")) {
+      el.addEventListener("pointermove", (event) => {
+        const r = el.getBoundingClientRect();
+        const x = (event.clientX - r.left) / r.width - 0.5;
+        const y = (event.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "";
+      });
+    }
   }
 
   /* Doorlopende band: lijst verdubbelen voor een naadloze lus */
   const track = document.querySelector("[data-marquee] .marquee-track");
-  if (track && !reduceMotion.matches) {
+  if (track && motionOk) {
     for (const item of [...track.children]) {
       const copy = item.cloneNode(true);
       copy.setAttribute("aria-hidden", "true");
@@ -114,9 +239,9 @@
     }
   }
 
-  /* Secties verschijnen rustig zodra ze in beeld komen */
+  /* Secties verschijnen zodra ze in beeld komen */
   const revealables = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+  if ("IntersectionObserver" in window && motionOk) {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
@@ -124,7 +249,7 @@
           observer.unobserve(entry.target);
         }
       }
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
     revealables.forEach((el) => observer.observe(el));
   } else {
     revealables.forEach((el) => el.classList.add("is-in"));
