@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diensten | Meterwise</title>
   <meta name="description" content="Ontdek de drie Meterwise-diensten: Meterwise Insight, Meterwise Control en Meterwise Advisory.">
-  <meta name="theme-color" content="#F2F3F5">
+  <meta name="theme-color" content="#00101F">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="Meterwise">
@@ -16,15 +16,16 @@
   <link rel="canonical" href="https://meterwise.nl/diensten/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/og-meterwise-logo.jpg">
+  <link rel="preload" as="image" href="../assets/img/earth-1400.webp" imagesrcset="../assets/img/earth-800.webp 800w, ../assets/img/earth-1400.webp 1400w" imagesizes="(max-width: 700px) 120vw, 70vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../home.css?v=20261206-diensten">
-  <link rel="stylesheet" href="diensten.css?v=20261206-v2">
+  <link rel="stylesheet" href="diensten.css?v=20261206-dark">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
-<body class="page-diensten">
+<body class="page-diensten theme-dark">
   <a class="skip-link" href="#inhoud">Ga naar hoofdinhoud</a>
 
   <header class="site-header" data-header>
@@ -52,42 +53,57 @@
 
   <main id="inhoud">
 
-    <!-- Opening: drie stappen als trap -->
-    <section class="shell page-hero" aria-labelledby="page-title">
-      <div class="stage page-stage">
-        <div class="stage-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
-        <div class="page-hero-copy">
-          <p class="tag" data-intro style="--d: 0"><span class="live-dot" aria-hidden="true"></span>Diensten</p>
-          <h1 id="page-title" class="hero-title" data-split>
+    <!-- Opening: groot beeldvlak met de aarde boven de maanhorizon -->
+    <section class="shell svc-hero" aria-labelledby="page-title">
+      <div class="media-card">
+        <div class="media-scene" aria-hidden="true">
+          <span class="stars"></span>
+          <img class="m-earth" src="../assets/img/earth-1400.webp" srcset="../assets/img/earth-800.webp 800w, ../assets/img/earth-1400.webp 1400w" sizes="(max-width: 700px) 120vw, 70vw" alt="" width="1400" height="1400" fetchpriority="high">
+          <img class="m-horizon" src="../assets/img/lunar-horizon-2800.webp" srcset="../assets/img/lunar-horizon-1400.webp 1400w, ../assets/img/lunar-horizon-2800.webp 2800w" sizes="(max-width: 700px) 200vw, 100vw" alt="" width="2800" height="982">
+          <span class="shade"></span>
+        </div>
+
+        <div class="media-copy">
+          <p class="tag glass" data-intro style="--d: 0"><span class="live-dot" aria-hidden="true"></span>Diensten</p>
+          <h1 id="page-title" class="hero-title on-dark" data-split>
             <span class="line l1">Grip op AI,</span>
             <span class="line l2">op het niveau dat nu past.</span>
           </h1>
-          <p class="hero-lead" data-intro style="--d: 4">Drie heldere stappen. Van weten waar je staat tot een governance-aanpak die blijvend onderdeel wordt van je organisatie.</p>
-          <ul class="assurances" data-intro style="--d: 5">
+          <p class="media-lead" data-intro style="--d: 4">Drie heldere stappen. Van weten waar je staat tot een governance-aanpak die blijvend onderdeel wordt van je organisatie.</p>
+          <ul class="assurances glass" data-intro style="--d: 5">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Persoonlijk beoordeeld</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Praktisch toepasbaar</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/></svg>Prijs op aanvraag</li>
           </ul>
         </div>
 
-        <ol class="stairs" aria-label="De drie diensten" data-intro style="--d: 6">
-          <li class="stair c-blue">
+        <ol class="media-cards" aria-label="De drie diensten">
+          <li class="c-blue" data-intro="card" style="--d: 7">
             <a href="#insight">
-              <span class="stair-top"><span class="stair-num">01</span><span class="level" role="img" aria-label="Stap 1 van 3"><i class="on"></i><i></i><i></i></span></span>
+              <span class="mc-top">
+                <span class="mc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span>
+                <span class="level" role="img" aria-label="Stap 1 van 3"><i class="on"></i><i></i><i></i></span>
+              </span>
               <strong>Meterwise Insight</strong>
               <small>Weet waar je staat</small>
             </a>
           </li>
-          <li class="stair c-orange">
+          <li class="c-orange" data-intro="card" style="--d: 8">
             <a href="#control">
-              <span class="stair-top"><span class="stair-num">02</span><span class="level" role="img" aria-label="Stap 2 van 3"><i class="on"></i><i class="on"></i><i></i></span></span>
+              <span class="mc-top">
+                <span class="mc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <span class="level" role="img" aria-label="Stap 2 van 3"><i class="on"></i><i class="on"></i><i></i></span>
+              </span>
               <strong>Meterwise Control</strong>
               <small>Krijg grip op AI</small>
             </a>
           </li>
-          <li class="stair c-green">
+          <li class="c-green" data-intro="card" style="--d: 9">
             <a href="#advisory">
-              <span class="stair-top"><span class="stair-num">03</span><span class="level" role="img" aria-label="Stap 3 van 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+              <span class="mc-top">
+                <span class="mc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></span>
+                <span class="level" role="img" aria-label="Stap 3 van 3"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+              </span>
               <strong>Meterwise Advisory</strong>
               <small>Verankeren en borgen</small>
             </a>

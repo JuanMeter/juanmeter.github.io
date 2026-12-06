@@ -19,141 +19,6 @@
   --deep: #C4EBD3;
 }
 
-/* Opening */
-
-.page-stage {
-  padding: clamp(44px, 6vw, 72px) clamp(16px, 4vw, 56px) clamp(24px, 4vw, 48px);
-}
-
-.page-hero-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 860px;
-  margin-inline: auto;
-}
-
-.page-hero h1 {
-  margin-top: 20px;
-  font-size: clamp(40px, 5.6vw, 74px);
-  line-height: 1.02;
-  font-weight: 600;
-  letter-spacing: -0.045em;
-}
-
-.assurances {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 26px;
-}
-
-.assurances li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.assurances svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: var(--green-bright);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Trap met de drie diensten */
-
-.stairs {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: end;
-  gap: 12px;
-  max-width: 980px;
-  margin: 48px auto 0;
-  text-align: left;
-}
-
-.stair a {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 4px;
-  height: var(--sh);
-  padding: 18px 20px 20px;
-  border-radius: 24px;
-  border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
-  background: linear-gradient(180deg, var(--tint), color-mix(in srgb, var(--tint) 40%, #fff));
-  color: var(--ink);
-  text-decoration: none;
-  transform-origin: 50% 100%;
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-}
-
-.stair a:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 22px 50px color-mix(in srgb, var(--accent) 18%, transparent);
-}
-
-.stair.c-blue { --sh: 150px; }
-.stair.c-orange { --sh: 196px; }
-.stair.c-green { --sh: 242px; }
-
-.stair-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: auto;
-}
-
-.stair-num {
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.stair strong {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.stair small {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.motion-ok .stair a {
-  animation: stair-grow 1s var(--ease) backwards;
-}
-
-.motion-ok .stair.c-blue a { animation-delay: 0.7s; }
-.motion-ok .stair.c-orange a { animation-delay: 0.85s; }
-.motion-ok .stair.c-green a { animation-delay: 1s; }
-
-@keyframes stair-grow {
-  from { transform: scaleY(0.2); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
-
-.page-stage .level i {
-  background: color-mix(in srgb, var(--accent) 30%, #fff);
-}
-
-.page-stage .level i.on {
-  background: var(--accent);
-}
-
 /* Subnavigatie */
 
 .subnav {
@@ -799,21 +664,6 @@
 }
 
 @media (max-width: 640px) {
-  .stairs {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .stair.c-blue,
-  .stair.c-orange,
-  .stair.c-green {
-    --sh: auto;
-  }
-
-  .stair a {
-    min-height: 96px;
-  }
-
   .includes ul {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -899,5 +749,535 @@
 
   .ring-fill {
     stroke-dashoffset: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Opening: groot beeldvlak met de aarde boven de maanhorizon            */
+/* ------------------------------------------------------------------ */
+
+.svc-hero {
+  padding-top: 6px;
+}
+
+.media-card {
+  --pad: clamp(28px, 4vw, 56px);
+  --W: max(calc(100cqw + 2 * var(--pad)), 1000px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: clamp(640px, 82vh, 780px);
+  padding: var(--pad);
+  border-radius: 40px;
+  background: radial-gradient(ellipse 60% 55% at 75% 85%, rgba(70, 130, 210, 0.16), transparent 70%), #02070E;
+  color: #fff;
+}
+
+.media-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.media-scene .stars {
+  position: absolute;
+  inset: 0 0 35%;
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 22% 62%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 34% 10%, #fff, transparent),
+    radial-gradient(1px 1px at 46% 38%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 58% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 66% 8%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 78% 30%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.4px 1.4px at 88% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 95% 44%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 52% 58%, rgba(255, 255, 255, 0.4), transparent);
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+.m-horizon,
+.m-earth {
+  position: absolute;
+  max-width: none;
+}
+
+.m-horizon {
+  left: 50%;
+  width: var(--W);
+  bottom: calc(var(--W) * -0.08);
+  translate: -50% 0;
+}
+
+.m-earth {
+  width: calc(var(--W) * 0.8);
+  left: calc(50% - var(--W) * 0.18);
+  bottom: calc(var(--W) * -0.345);
+  animation: earth-drift 16s ease-in-out infinite alternate;
+}
+
+.motion-ok .m-earth {
+  animation:
+    earth-rise 2.8s cubic-bezier(0.16, 0.84, 0.3, 1) both,
+    earth-drift 16s ease-in-out 2.8s infinite alternate;
+}
+
+@keyframes earth-rise {
+  from { transform: translateY(18%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes earth-drift {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-2.5%) rotate(2deg); }
+}
+
+.media-scene .shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(2, 7, 14, 0.9) 0%, rgba(2, 7, 14, 0.6) 34%, rgba(2, 7, 14, 0) 62%),
+    linear-gradient(0deg, rgba(2, 7, 14, 0.55) 0%, rgba(2, 7, 14, 0) 30%);
+}
+
+.media-copy {
+  max-width: 620px;
+}
+
+.tag.glass {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.media-copy h1 {
+  margin-top: 22px;
+  color: #fff;
+  font-size: clamp(40px, 5.4vw, 70px);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.hero-title.on-dark .l1,
+.hero-title.on-dark .ch {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.hero-title.on-dark .ch {
+  animation-name: ch-in, tone-dark;
+}
+
+.hero-title.on-dark .ch.dot {
+  color: var(--orange);
+  animation-name: ch-in;
+}
+
+@keyframes tone-dark {
+  0%, 100% { color: rgba(255, 255, 255, 0.5); }
+  42%, 58% { color: #fff; }
+}
+
+.media-lead {
+  max-width: 30em;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: clamp(16px, 1.3vw, 18px);
+}
+
+.assurances.glass {
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+
+.assurances.glass li {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.assurances.glass svg {
+  stroke: #5EE08F;
+}
+
+.assurances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.assurances li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.assurances svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Drie witte dienstkaarten linksonder, oplopend */
+
+.media-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 228px));
+  align-items: end;
+  gap: 14px;
+}
+
+.media-cards a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  height: var(--mh, 196px);
+  padding: 20px;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.media-cards a:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+.media-cards .c-blue { --mh: 188px; }
+.media-cards .c-orange { --mh: 212px; }
+.media-cards .c-green { --mh: 236px; }
+
+.mc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.mc-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--tint);
+}
+
+.mc-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.media-cards strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.media-cards small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.media-cards .level i {
+  background: color-mix(in srgb, var(--accent) 30%, #fff);
+}
+
+.media-cards .level i.on {
+  background: var(--accent);
+}
+
+.js [data-intro="card"] {
+  translate: 0 40px;
+}
+
+@media (max-width: 700px) {
+  .media-card {
+    --pad: 24px;
+    --W: 230cqw;
+    min-height: 0;
+    gap: 0;
+    border-radius: 30px;
+  }
+
+  .m-horizon {
+    left: -95cqw;
+    translate: none;
+    bottom: calc(318px - 42.3cqw);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  .m-earth {
+    width: 135cqw;
+    left: -18cqw;
+    bottom: calc(318px - 80cqw);
+  }
+
+  .media-scene .shade {
+    background:
+      linear-gradient(180deg, rgba(2, 7, 14, 0.75) 0%, rgba(2, 7, 14, 0.2) 45%, rgba(2, 7, 14, 0) 60%);
+  }
+
+  .media-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 190px;
+  }
+
+  .media-cards a,
+  .media-cards .c-blue a,
+  .media-cards .c-orange a,
+  .media-cards .c-green a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: center;
+    height: auto;
+    padding: 14px 16px;
+    border-radius: 20px;
+  }
+
+  .media-cards .mc-top {
+    grid-row: span 2;
+  }
+
+  .media-cards strong {
+    align-self: end;
+  }
+
+  .media-cards small {
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .media-cards .level {
+    display: none;
+  }
+
+  .mc-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Donkere pagina: de lichte dienstvlakken springen eruit               */
+/* ------------------------------------------------------------------ */
+
+body.theme-dark {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.theme-dark .site-header.is-scrolled {
+  background: rgba(0, 16, 31, 0.82);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.theme-dark .brand {
+  color: #fff;
+}
+
+.theme-dark .site-nav a {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.theme-dark .site-nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-dark .site-nav a[aria-current="page"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.theme-dark .menu-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.theme-dark .menu-icon span {
+  background: #fff;
+}
+
+@media (max-width: 1060px) {
+  .theme-dark .site-nav a,
+  .theme-dark .site-nav a:hover {
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .theme-dark .site-nav a[aria-current="page"] {
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  .theme-dark .site-nav .nav-cta-mobile {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+
+.theme-dark .section-head h2,
+.theme-dark .section-head .route-q {
+  color: #fff;
+}
+
+.theme-dark .section-head .soft {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.theme-dark .section-head .section-lead {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.theme-dark .section-head .tag {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.theme-dark .subnav-inner {
+  background: rgba(10, 28, 46, 0.82);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.theme-dark .subnav a {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.theme-dark .subnav a:hover {
+  color: #fff;
+}
+
+.theme-dark .subnav a[aria-current="true"] {
+  background: var(--tint, #fff);
+  color: var(--ink);
+}
+
+.theme-dark .subnav a[href="#vergelijken"] .dot {
+  background: #fff;
+}
+
+.theme-dark .subnav a[href="#vergelijken"][aria-current="true"] {
+  background: #fff;
+}
+
+.theme-dark .subnav a[href="#vergelijken"][aria-current="true"] .dot {
+  background: var(--ink);
+}
+
+.theme-dark .product {
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.35);
+}
+
+.theme-dark .steps-rail {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.theme-dark .route-steps li::before {
+  background: var(--ink);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.theme-dark .route-steps li.is-active::before {
+  border-color: var(--accent);
+}
+
+.theme-dark .cta-card {
+  background:
+    radial-gradient(ellipse 45% 60% at var(--cx, 50%) 125%, rgba(255, 79, 24, 0.22), transparent 70%),
+    radial-gradient(ellipse 30% 40% at calc(100% - var(--cx, 50%)) 120%, rgba(22, 163, 74, 0.16), transparent 70%),
+    #fff;
+}
+
+.theme-dark .cta-card h2 {
+  color: var(--ink);
+}
+
+.theme-dark .cta-card h2 .soft {
+  color: var(--soft);
+}
+
+.theme-dark .cta-card p {
+  color: var(--muted);
+}
+
+.theme-dark .cta-card .tag.dark {
+  background: var(--bg);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.theme-dark .cta-card .pill-button.light {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.theme-dark .cta-card .pill-button.ghost {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.theme-dark .site-footer {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.theme-dark .footer-grid {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-dark .footer-links a {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.theme-dark .footer-links a:hover {
+  color: #fff;
+}
+
+.theme-dark .footer-base {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-earth {
+    animation: none;
   }
 }
