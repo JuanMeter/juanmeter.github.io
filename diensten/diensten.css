@@ -375,6 +375,32 @@
   font-weight: 900;
 }
 
+.product-heading > span strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.product-result {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.product-result small {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .scope-note {
   position: relative;
   z-index: 2;

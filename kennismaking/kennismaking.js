@@ -161,11 +161,15 @@ const restoreDraft = () => {
 const applySubjectFromQuery = () => {
   const requestedSubject = new URLSearchParams(window.location.search).get("onderwerp");
   const subjectMap = {
-    "governance-scan": "AI Governance Scan",
-    quickscan: "AI QuickScan",
-    "governance-program": "AI Governance Program",
-    implementatie: "AI Governance Program",
-    "iso-readiness": "AI Governance Program"
+    insight: "Meterwise Insight",
+    control: "Meterwise Control",
+    advisory: "Meterwise Advisory",
+    // Oude parameters blijven werken voor bestaande links.
+    quickscan: "Meterwise Insight",
+    "governance-scan": "Meterwise Insight",
+    "governance-program": "Meterwise Advisory",
+    implementatie: "Meterwise Advisory",
+    "iso-readiness": "Meterwise Control"
   };
   const subject = subjectMap[requestedSubject];
   if (!subject) return;
