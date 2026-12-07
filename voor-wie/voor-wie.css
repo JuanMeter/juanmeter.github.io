@@ -207,6 +207,18 @@ body.theme-dark {
   backdrop-filter: blur(10px);
 }
 
+/* Witte vlakken die eruit springen */
+
+.solid {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 28px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
 /* Gloed en rand die de cursor volgen */
 
 [data-glow] {
@@ -228,6 +240,10 @@ body.theme-dark {
 
 [data-glow].is-hover::before {
   opacity: 1;
+}
+
+.solid[data-glow]::before {
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 79, 24, 0.1), transparent 60%);
 }
 
 [data-glow] > .edge {
@@ -304,11 +320,32 @@ body.theme-dark {
   --px: 0;
   --py: 0;
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
   min-height: calc(100svh - var(--header-h));
-  padding-top: 12px;
-  padding-bottom: 48px;
+  padding-top: 24px;
+  padding-bottom: 26px;
+}
+
+.vw-hero-grid {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.vw-copy h1 {
+  margin-top: 22px;
+  color: #fff;
+  font-size: clamp(44px, 5.5vw, 82px);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.055em;
 }
 
 .vw-blobs {
@@ -327,26 +364,26 @@ body.theme-dark {
 }
 
 .b1 {
-  width: 46%;
-  left: 6%;
-  top: 2%;
+  width: 50%;
+  right: 0;
+  top: 0;
   background: radial-gradient(circle closest-side, rgba(255, 79, 24, 0.58), rgba(255, 79, 24, 0.2) 55%, rgba(255, 79, 24, 0));
   animation: bl-a 17s ease-in-out infinite alternate;
 }
 
 .b2 {
-  width: 40%;
-  right: 4%;
-  top: 14%;
+  width: 34%;
+  right: 34%;
+  bottom: -4%;
   background: radial-gradient(circle closest-side, rgba(255, 150, 110, 0.42), rgba(255, 150, 110, 0.14) 55%, rgba(255, 150, 110, 0));
   translate: calc(var(--px) * 40px) calc(var(--py) * 30px);
   animation: bl-b 21s ease-in-out infinite alternate;
 }
 
 .b3 {
-  width: 40%;
-  left: 32%;
-  bottom: -8%;
+  width: 44%;
+  left: -6%;
+  top: -6%;
   background: radial-gradient(circle closest-side, rgba(70, 105, 150, 0.45), rgba(70, 105, 150, 0.14) 55%, rgba(70, 105, 150, 0));
   translate: calc(var(--px) * -24px) calc(var(--py) * 40px);
   animation: bl-c 24s ease-in-out infinite alternate;
@@ -368,29 +405,6 @@ body.theme-dark {
   0% { transform: translate(0, 0) scale(0.95); }
   50% { transform: translate(-10%, -14%) scale(1.12); }
   100% { transform: translate(14%, -4%) scale(1); }
-}
-
-.vw-panel {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 1000px);
-  padding: clamp(32px, 5vw, 64px);
-  border-radius: 40px;
-  text-align: center;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.1));
-  -webkit-backdrop-filter: blur(34px) saturate(170%);
-  backdrop-filter: blur(34px) saturate(170%);
-  translate: 0 calc(var(--hs, 0) * 70px);
-  scale: calc(1 - var(--hs, 0) * 0.04);
-}
-
-.vw-panel h1 {
-  margin-top: 22px;
-  color: #fff;
-  font-size: clamp(40px, 5.5vw, 78px);
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.05em;
 }
 
 .vw-hero .hero-title .l1,
@@ -419,8 +433,8 @@ body.theme-dark {
 }
 
 .vw-lead {
-  max-width: 640px;
-  margin: 22px auto 0;
+  max-width: 34em;
+  margin-top: 24px;
   color: rgba(255, 255, 255, 0.8);
   font-size: clamp(17px, 1.4vw, 19px);
   line-height: 1.6;
@@ -429,52 +443,167 @@ body.theme-dark {
 .vw-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
-  margin-top: 28px;
+  margin-top: 30px;
 }
 
-.impact {
-  display: flex;
-  flex-wrap: wrap;
+.closing-panel .vw-actions {
   justify-content: center;
-  gap: 8px;
-  margin-top: 36px;
 }
 
-.impact li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 15px 9px 11px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+/* Witte kaart: waar raakt AI bij jullie */
+
+.vw-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 540px;
+  translate: calc(var(--px) * -14px) calc(var(--py) * -10px + var(--hs, 0) * -40px);
+}
+
+.raakt {
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  width: min(100%, 390px);
+  padding: 26px;
+  border-radius: 32px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.raakt-kicker {
+  color: var(--muted);
   font-size: 14px;
   font-weight: 600;
-  animation: imp-wave 6s ease-in-out infinite;
-  animation-delay: calc(var(--k) * 0.5s + 1.6s);
 }
 
-.impact i {
+.raakt-list {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.raakt-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 10px;
+  border-radius: 18px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  animation: rk-wave 7.5s ease-in-out infinite;
+  animation-delay: calc(3s + var(--k) * 0.6s);
+}
+
+@keyframes rk-wave {
+  0%, 20%, 100% { background: rgba(255, 240, 234, 0); }
+  8% { background: var(--orange-soft); }
+}
+
+.rk-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--orange-soft);
+}
+
+.rk-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rk-check {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.rk-check svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motion-ok .rk-check {
+  scale: 0;
+  transition: scale 0.5s cubic-bezier(0.34, 1.6, 0.64, 1);
+  transition-delay: calc(1.6s + var(--k) * 0.28s);
+}
+
+.motion-ok .is-loaded .rk-check {
+  scale: 1;
+}
+
+.raakt-foot {
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Bewegende strook met omgevingen onderaan de opening */
+
+.vw-strip {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vw-strip > p {
+  flex: none;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vw-strip .marquee {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.vw-strip .marquee-track li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px 10px 14px;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 14.5px;
+}
+
+.vw-strip .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-}
-
-@keyframes imp-wave {
-  0%, 26%, 100% {
-    translate: 0 0;
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: none;
-  }
-  10% {
-    translate: 0 -5px;
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), 0 10px 24px rgba(0, 0, 0, 0.25);
-  }
 }
 
 .vw-float {
@@ -490,16 +619,24 @@ body.theme-dark {
   animation: float 8s ease-in-out infinite;
 }
 
+/* De glaskaarten liggen achter de witte kaart en steken er links onder uit */
+.vw-visual .vw-float {
+  z-index: 1;
+  width: 240px;
+}
+
 .f-left {
   --d: 1.4;
-  left: 0;
-  top: 16%;
+  left: -70px;
+  top: 8%;
+  rotate: -4deg;
 }
 
 .f-right {
   --d: -1.2;
-  right: 0;
-  bottom: 14%;
+  left: -46px;
+  bottom: 8%;
+  rotate: 3deg;
   animation-duration: 9.5s;
 }
 
@@ -1499,12 +1636,36 @@ body.theme-dark {
 /* ------------------------------------------------------------------ */
 
 @media (max-width: 1100px) {
-  .vw-float {
-    display: none;
+  .vw-visual .vw-float {
+    width: 200px;
   }
 }
 
 @media (max-width: 960px) {
+  .vw-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vw-visual {
+    min-height: 0;
+    padding: 30px 0 10px;
+  }
+
+  .raakt {
+    justify-self: center;
+  }
+
+  .f-left {
+    left: 2%;
+    top: 12%;
+  }
+
+  .f-right {
+    left: auto;
+    right: 2%;
+    bottom: 10%;
+  }
+
   .vw-head {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1538,25 +1699,31 @@ body.theme-dark {
     padding-top: 8px;
   }
 
-  .vw-panel {
-    padding: 34px 20px 28px;
-    border-radius: 30px;
-  }
-
-  .vw-panel h1 {
-    font-size: clamp(32px, 9vw, 44px);
-  }
-
-  .vw-hero .hero-title .line {
-    display: inline;
+  .vw-copy h1 {
+    font-size: clamp(38px, 11vw, 54px);
   }
 
   .vw-actions .pill-button {
     flex: 1 1 100%;
   }
 
-  .impact li {
-    font-size: 13px;
+  .vw-float {
+    display: none;
+  }
+
+  .raakt {
+    padding: 20px;
+    border-radius: 26px;
+  }
+
+  .raakt-list li {
+    font-size: 16px;
+  }
+
+  .vw-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
 
   .bento {
@@ -1623,4 +1790,112 @@ body.theme-dark {
   .vw-closing {
     padding: 24px 0;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Witte vlakken: tekst en details in lichte uitvoering                */
+/* ------------------------------------------------------------------ */
+
+.solid.sig:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.solid.sig .sig-label {
+  color: #B93A0E;
+}
+
+.solid.sig h3 {
+  color: var(--ink);
+}
+
+.solid.sig h3 + p {
+  color: var(--muted);
+}
+
+.solid .sig-icon {
+  border-color: transparent;
+  background: var(--orange-soft);
+  box-shadow: none;
+}
+
+.solid .sig-icon svg {
+  stroke: var(--orange);
+}
+
+.solid .q {
+  border-color: transparent;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(0, 16, 31, 0.06);
+}
+
+.solid .q2 {
+  background: var(--orange-soft);
+}
+
+.solid.omg-card.core {
+  background: #fff;
+}
+
+.solid .omg-kicker {
+  color: var(--muted);
+}
+
+.solid.omg-card.core strong {
+  color: var(--ink);
+}
+
+.solid.fit-panel.strong {
+  background: #fff;
+}
+
+.solid .fit-tag {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.solid.fit-panel h3 {
+  color: var(--ink);
+}
+
+.solid .fit-list li {
+  border-top-color: var(--line);
+  color: var(--ink);
+}
+
+.solid.closing-panel {
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.solid.closing-panel h2 {
+  color: var(--ink);
+}
+
+.solid .soft-w {
+  color: var(--soft);
+}
+
+.solid.closing-panel > p:not(.tag) {
+  color: var(--muted);
+}
+
+.solid .glass-tag {
+  border-color: transparent;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.solid .pill-button.light {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.solid .pill-button.ghost {
+  border-color: var(--line);
+  color: var(--ink);
 }

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../home.css?v=20261207-voorwie">
-  <link rel="stylesheet" href="voor-wie.css?v=20261207-oranje">
+  <link rel="stylesheet" href="voor-wie.css?v=20261207-landing">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
@@ -60,7 +60,7 @@
 
   <main id="inhoud">
 
-    <!-- Opening: een glazen paneel boven bewegend licht -->
+    <!-- Opening: landingspagina met grote kop, een witte kaart en glas eromheen -->
     <section class="shell vw-hero" aria-labelledby="page-title" data-vw-hero>
       <div class="vw-blobs" aria-hidden="true">
         <span class="bl b1"></span>
@@ -68,36 +68,60 @@
         <span class="bl b3"></span>
       </div>
 
-      <div class="glass vw-panel" data-vw-panel>
-        <p class="tag glass-tag" data-intro style="--d: 0"><span class="live-dot" aria-hidden="true"></span>Voor wie</p>
-        <h1 id="page-title" class="hero-title" data-split>
-          <span class="line l1">Voor organisaties waar</span>
-          <span class="line l2">AI er echt toe doet.</span>
-        </h1>
-        <p class="vw-lead" data-intro style="--d: 4">Vooral wanneer AI klanten, medewerkers, persoonsgegevens, producten of kritieke processen raakt. Dan is weten wat er gebeurt geen administratieve luxe, maar een voorwaarde voor vertrouwen en groei.</p>
-        <div class="vw-actions" data-intro style="--d: 5">
-          <a class="pill-button light" href="../kennismaking/">Toets de fit</a>
-          <a class="pill-button ghost" href="#signalen">Herken de signalen</a>
+      <div class="vw-hero-grid">
+        <div class="vw-copy">
+          <p class="tag glass-tag" data-intro style="--d: 0"><span class="live-dot" aria-hidden="true"></span>Voor wie</p>
+          <h1 id="page-title" class="hero-title" data-split>
+            <span class="line l1">Voor organisaties</span>
+            <span class="line l2">waar AI er echt</span>
+            <span class="line l2">toe doet.</span>
+          </h1>
+          <p class="vw-lead" data-intro style="--d: 4">Vooral wanneer AI klanten, medewerkers, persoonsgegevens, producten of kritieke processen raakt. Dan is weten wat er gebeurt geen administratieve luxe, maar een voorwaarde voor vertrouwen en groei.</p>
+          <div class="vw-actions" data-intro style="--d: 5">
+            <a class="pill-button light" href="../kennismaking/">Toets de fit</a>
+            <a class="pill-button ghost" href="#signalen">Herken de signalen</a>
+          </div>
         </div>
-        <ul class="impact" aria-label="Waar AI het verschil maakt" data-intro style="--d: 6">
-          <li class="c-peach" style="--k: 0"><i aria-hidden="true"></i>Klanten</li>
-          <li class="c-orange" style="--k: 1"><i aria-hidden="true"></i>Medewerkers</li>
-          <li class="c-ivory" style="--k: 2"><i aria-hidden="true"></i>Persoonsgegevens</li>
-          <li class="c-peach" style="--k: 3"><i aria-hidden="true"></i>Producten</li>
-          <li class="c-orange" style="--k: 4"><i aria-hidden="true"></i>Kritieke processen</li>
-        </ul>
+
+        <div class="vw-visual" data-intro="rise" style="--d: 6">
+          <div class="raakt">
+            <p class="raakt-kicker">Raakt AI bij jullie</p>
+            <ul class="raakt-list">
+                <li style="--k: 0"><span class="rk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 19c0-2.8-2.2-5-5-5H8c-2.8 0-5 2.2-5 5"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 19c0-2.4-1.5-4.3-3.6-4.8M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg></span>Klanten<span class="rk-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span></li>
+                <li style="--k: 1"><span class="rk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.7-1.8 2.2-2.8 4-2.8s3.3 1 4 2.8"/></svg></span>Medewerkers<span class="rk-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span></li>
+                <li style="--k: 2"><span class="rk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Persoonsgegevens<span class="rk-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span></li>
+                <li style="--k: 3"><span class="rk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>Producten<span class="rk-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span></li>
+                <li style="--k: 4"><span class="rk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Kritieke processen<span class="rk-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span></li>
+            </ul>
+            <p class="raakt-foot">Dan doet AI er echt toe.</p>
+          </div>
+
+          <aside class="glass vw-float f-left" aria-label="Groeiende werkelijkheid">
+            <small>Groeiende werkelijkheid</small>
+            <strong>AI groeit sneller dan de grip erop.</strong>
+            <span class="vw-pill"><i aria-hidden="true"></i>Gebruik beweegt</span>
+          </aside>
+          <aside class="glass vw-float f-right" aria-label="Zakelijke impact">
+            <small>Zakelijke impact</small>
+            <strong>Klanten, mensen en processen.</strong>
+            <span class="vw-pill orange"><i aria-hidden="true"></i>Governance wordt relevant</span>
+          </aside>
+        </div>
       </div>
 
-      <aside class="glass vw-float f-left" aria-label="Groeiende werkelijkheid" data-depth="1.4">
-        <small>Groeiende werkelijkheid</small>
-        <strong>AI groeit sneller dan de grip erop.</strong>
-        <span class="vw-pill"><i aria-hidden="true"></i>Gebruik beweegt</span>
-      </aside>
-      <aside class="glass vw-float f-right" aria-label="Zakelijke impact" data-depth="-1.2">
-        <small>Zakelijke impact</small>
-        <strong>Klanten, mensen en processen.</strong>
-        <span class="vw-pill orange"><i aria-hidden="true"></i>Governance wordt relevant</span>
-      </aside>
+      <div class="vw-strip" data-intro style="--d: 8">
+        <p>Relevant in onder meer</p>
+        <div class="marquee" data-marquee>
+          <ul class="marquee-track" aria-label="Relevante omgevingen">
+            <li><span class="dot c-orange" aria-hidden="true"></span>SaaS en software</li>
+            <li><span class="dot c-peach" aria-hidden="true"></span>IT en managed services</li>
+            <li><span class="dot c-ivory" aria-hidden="true"></span>HR-tech en recruitment</li>
+            <li><span class="dot c-orange" aria-hidden="true"></span>Zorgtechnologie</li>
+            <li><span class="dot c-peach" aria-hidden="true"></span>Maakindustrie</li>
+            <li><span class="dot c-ivory" aria-hidden="true"></span>Zakelijke dienstverlening</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- Subnavigatie -->
@@ -121,7 +145,7 @@
       </div>
 
       <div class="bento">
-        <article class="glass sig s-wide c-peach" data-reveal data-glow style="--i: 0">
+        <article class="solid sig s-wide c-orange" data-reveal data-glow style="--i: 0">
           <div class="sig-copy">
             <p class="sig-label">Commercieel</p>
             <h3>Klanten stellen scherpere vragen.</h3>
@@ -160,7 +184,7 @@
           </div>
         </article>
 
-        <article class="glass sig c-peach" data-reveal data-glow style="--i: 3">
+        <article class="solid sig c-orange" data-reveal data-glow style="--i: 3">
           <span class="sig-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
           <div class="sig-copy">
             <p class="sig-label">Strategisch</p>
@@ -205,7 +229,7 @@
         </div>
         <div class="omg-viewport" role="region" aria-label="Omgevingen, horizontaal te scrollen" tabindex="0">
           <ol class="omg-track" data-htrack>
-            <li class="glass omg-card core">
+            <li class="solid omg-card core">
               <span class="omg-kicker">De gemene deler</span>
               <strong>AI raakt de kern van het werk.</strong>
               <span class="omg-pulse" aria-hidden="true"><i></i><i></i></span>
@@ -233,7 +257,7 @@
       </div>
 
       <div class="fit">
-        <article class="glass fit-panel strong" data-reveal data-glow style="--i: 0">
+        <article class="solid fit-panel strong" data-reveal data-glow style="--i: 0">
           <p class="fit-tag"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>Sterke fit</p>
           <h3>Er is urgentie én bereidheid om te handelen.</h3>
           <ul class="fit-list">
@@ -343,7 +367,7 @@
           <span class="bl b2"></span>
           <span class="bl b3"></span>
         </div>
-        <div class="glass closing-panel">
+        <div class="solid closing-panel">
           <p class="tag glass-tag">Twijfel je over de fit?</p>
           <h2 id="cta-title">Leg je context voor. <span class="soft-w">Je krijgt een eerlijk eerste advies.</span></h2>
           <p>We bespreken de aanleiding, de impact van AI en of Meterwise Insight, Control of Advisory logisch is.</p>
@@ -380,6 +404,6 @@
   </footer>
 
   <script src="../home.js?v=20261207-voorwie" defer></script>
-  <script src="voor-wie.js?v=20261207-oranje" defer></script>
+  <script src="voor-wie.js?v=20261207-landing" defer></script>
 </body>
 </html>
