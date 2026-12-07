@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../home.css?v=20261207-aanpak">
-  <link rel="stylesheet" href="aanpak.css?v=20261207-aanpak">
+  <link rel="stylesheet" href="../home.css?v=20261207-aanpak3">
+  <link rel="stylesheet" href="aanpak.css?v=20261207-aanpak3">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
@@ -52,84 +52,53 @@
 
   <main id="inhoud">
 
-    <!-- Opening: licht vlak waarin de onderdelen vallen -->
-    <section class="shell ap-hero" aria-labelledby="page-title">
-      <div class="ap-stage" data-drop-stage>
-        <div class="stage-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+    <!-- Opening: een warrige lijn trekt tijdens het scrollen strak; losse signalen krijgen een plek -->
+    <section class="ap-hero" aria-labelledby="page-title" data-untangle>
+      <div class="ap-sticky">
+        <div class="ap-stage shell">
+          <div class="stage-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
 
-        <div class="ap-hero-grid">
           <div class="ap-copy">
-            <p class="tag" data-drop><span class="live-dot" aria-hidden="true"></span>De Meterwise-aanpak</p>
+            <p class="tag" data-intro style="--d: 0"><span class="live-dot" aria-hidden="true"></span>De Meterwise-aanpak</p>
             <h1 id="page-title" class="hero-title" data-split>
               <span class="line l1">Van losse signalen</span>
               <span class="line l2">naar bestuurbare AI.</span>
             </h1>
-            <p class="ap-lead" data-drop>Meterwise verbindt systemen, mensen, beleid, leveranciers en bewijs. Zo ontstaat geen theoretisch rapport, maar een onderbouwd beeld waarmee management kan prioriteren en eigenaars kunnen handelen.</p>
-            <div class="ap-actions" data-drop>
+            <p class="ap-lead" data-intro style="--d: 4">Meterwise verbindt systemen, mensen, beleid, leveranciers en bewijs. Zo ontstaat geen theoretisch rapport, maar een onderbouwd beeld waarmee management kan prioriteren en eigenaars kunnen handelen.</p>
+            <div class="ap-actions" data-intro style="--d: 5">
               <a class="pill-button dark" href="../kennismaking/">Bespreek je vraagstuk</a>
               <a class="pill-button" href="#principes">Ontdek de aanpak</a>
             </div>
           </div>
 
-          <div class="orbit" aria-hidden="true" data-drop="heavy">
-            <svg viewBox="0 0 400 400">
-              <circle class="o-ring" cx="200" cy="200" r="170"/>
-              <circle class="o-ring" cx="200" cy="200" r="126"/>
-              <circle class="o-ring dashed" cx="200" cy="200" r="82"/>
-              <path class="o-route" id="orbit-route" d="M200 30A170 170 0 1 1 199.9 30"/>
-              <circle class="o-signal" r="7"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#orbit-route"/></animateMotion></circle>
+          <div class="untangle" aria-hidden="true" data-untangle-vis>
+            <svg class="ut-svg">
+              <defs>
+                <linearGradient id="ut-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0" data-ut-grad>
+                  <stop offset="0" stop-color="#B4BBC4"/>
+                  <stop offset="0.42" stop-color="#B4BBC4"/>
+                  <stop offset="0.56" stop-color="#2E5BEA"/>
+                  <stop offset="0.74" stop-color="#FF4F18"/>
+                  <stop offset="0.96" stop-color="#16A34A"/>
+                </linearGradient>
+              </defs>
+              <path class="ut-line" data-ut-line d=""/>
+              <circle class="ut-spark" r="5" data-ut-spark/>
             </svg>
-            <div class="o-core">
-              <img src="../assets/favicon.svg" alt="" width="34" height="35">
-              <small>Uitkomst</small>
+          <span class="ut-chip up c-blue" data-ut-chip style="--i: 0"><i class="ut-dot"></i>Geen afspraken<i class="ut-stem"></i></span>
+          <span class="ut-chip down c-orange" data-ut-chip style="--i: 1"><i class="ut-dot"></i>Geen overzicht<i class="ut-stem"></i></span>
+          <span class="ut-chip up c-green" data-ut-chip style="--i: 2"><i class="ut-dot"></i>Data in AI-tools?<i class="ut-stem"></i></span>
+          <span class="ut-chip down c-blue" data-ut-chip style="--i: 3"><i class="ut-dot"></i>Wie is eigenaar?<i class="ut-stem"></i></span>
+          <span class="ut-chip up c-orange" data-ut-chip style="--i: 4"><i class="ut-dot"></i>AI van leveranciers?<i class="ut-stem"></i></span>
+          <span class="ut-chip down c-green" data-ut-chip style="--i: 5"><i class="ut-dot"></i>Welke AI Act-plichten?<i class="ut-stem"></i></span>
+            <span class="ut-end" data-ut-end>
+              <span class="ut-end-dot"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
               <strong>Bestuurbare AI</strong>
-              <span><i></i>Aantoonbaar</span>
-            </div>
-            <span class="o-label l-context c-blue">Context</span>
-            <span class="o-label l-risico c-orange">Risico</span>
-            <span class="o-label l-bewijs c-green">Bewijs</span>
-            <span class="o-label l-actie c-ink">Actie</span>
+            </span>
           </div>
-        </div>
 
-        <ol class="moves" aria-label="De aanpak in vier bewegingen">
-          <li class="c-blue" data-drop="heavy">
-            <a href="#werkwijze">
-              <span class="mv-top">
-                <span class="mv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg></span>
-                <span class="mv-num">01</span>
-              </span>
-              <span class="mv-text"><small>Richting</small><strong>Scope bepalen</strong></span>
-            </a>
-          </li>
-          <li class="c-orange" data-drop="heavy">
-            <a href="#werkwijze">
-              <span class="mv-top">
-                <span class="mv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
-                <span class="mv-num">02</span>
-              </span>
-              <span class="mv-text"><small>Zicht</small><strong>Inventariseren</strong></span>
-            </a>
-          </li>
-          <li class="c-green" data-drop="heavy">
-            <a href="#werkwijze">
-              <span class="mv-top">
-                <span class="mv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7.5h14"/><path d="M5 7.5 2.5 13.5a2.6 2.6 0 0 0 5 0L5 7.5ZM19 7.5l-2.5 6a2.6 2.6 0 0 0 5 0L19 7.5Z"/></svg></span>
-                <span class="mv-num">03</span>
-              </span>
-              <span class="mv-text"><small>Duiding</small><strong>Beoordelen</strong></span>
-            </a>
-          </li>
-          <li class="c-ink" data-drop="heavy">
-            <a href="#werkwijze">
-              <span class="mv-top">
-                <span class="mv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg></span>
-                <span class="mv-num">04</span>
-              </span>
-              <span class="mv-text"><small>Beweging</small><strong>Activeren</strong></span>
-            </a>
-          </li>
-        </ol>
+          <div class="scroll-cue" aria-hidden="true" data-ut-cue><span class="mouse"><span></span></span>Scroll en breng orde aan</div>
+        </div>
       </div>
     </section>
 
@@ -430,7 +399,7 @@
     <p class="footer-base">© <span data-year>2026</span> Meterwise. Alle rechten voorbehouden.</p>
   </footer>
 
-  <script src="../home.js?v=20261207-aanpak" defer></script>
-  <script src="aanpak.js?v=20261207-aanpak" defer></script>
+  <script src="../home.js?v=20261207-aanpak3" defer></script>
+  <script src="aanpak.js?v=20261207-aanpak3" defer></script>
 </body>
 </html>

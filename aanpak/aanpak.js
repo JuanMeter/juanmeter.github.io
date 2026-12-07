@@ -14,16 +14,6 @@
     el.classList.add("swap");
   };
 
-  // Zonder beweging staat het signaal in de baan stil
-  if (!motionOk) {
-    for (const motion of document.querySelectorAll(".orbit animateMotion")) {
-      const dot = motion.parentElement;
-      motion.remove();
-      dot.setAttribute("cx", "200");
-      dot.setAttribute("cy", "30");
-    }
-  }
-
   const renders = [];
   let queued = false;
   const update = () => {
@@ -34,6 +24,133 @@
       renders.forEach((fn) => fn());
     });
   };
+
+  /* Opening: een warrige lijn trekt tijdens het scrollen strak; losse signalen krijgen een plek */
+  const hero = document.querySelector("[data-untangle]");
+  const vis = hero ? hero.querySelector("[data-untangle-vis]") : null;
+  if (hero && vis) {
+    const header = document.querySelector("[data-header]");
+    const svg = vis.querySelector("svg");
+    const line = vis.querySelector("[data-ut-line]");
+    const grad = vis.querySelector("[data-ut-grad]");
+    const stops = grad ? [...grad.querySelectorAll("stop")] : [];
+    const spark = vis.querySelector("[data-ut-spark]");
+    const end = vis.querySelector("[data-ut-end]");
+    const cue = hero.querySelector("[data-ut-cue]");
+    const allChips = [...vis.querySelectorAll("[data-ut-chip]")];
+    // Startplekken rond de knoop: [x, y, draaiing] als fractie van het vlak
+    const scatterWide = [[0.02, 0.06, -8], [0.2, 0.0, 6], [0.33, 0.34, -5], [0.0, 0.66, 7], [0.17, 0.82, -6], [0.36, 0.72, 4]];
+    const scatterNarrow = [[0.0, 0.02, -7], [0.48, 0.08, 6], [0.42, 0.68, -5], [0.02, 0.78, 6]];
+    const N = 280;
+    const LOOPS = Math.PI * 2 * 15;
+    const pts = new Array(N + 1);
+    let W = 0;
+    let H = 0;
+    let chips = [];
+    let s = motionOk ? 0 : 1;
+    let visible = true;
+    let raf = 0;
+
+    const smooth = (a, b, x) => {
+      const t = clamp((x - a) / (b - a));
+      return t * t * (3 - 2 * t);
+    };
+    const lineX = (t) => W * (0.02 + 0.88 * t);
+    const baseY = (t) => H * 0.56 + Math.min(18, H * 0.06) * Math.sin(t * Math.PI * 3) * (1 - t);
+
+    const measure = () => {
+      W = vis.clientWidth;
+      H = vis.clientHeight;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      if (grad) grad.setAttribute("x2", String(W));
+      chips = allChips.filter((chip) => chip.offsetParent !== null);
+      if (end) end.style.transform = `translate(${lineX(1).toFixed(1)}px, ${baseY(1).toFixed(1)}px)`;
+      vis.classList.add("is-ready");
+    };
+
+    const draw = (time) => {
+      const loopR = Math.min(54, H * 0.19);
+      let d = "";
+      for (let i = 0; i <= N; i += 1) {
+        const t = i / N;
+        // Het eind trekt eerst strak, het begin als laatste: alsof je aan het touw trekt
+        const u = ease(clamp((s - (1 - t) * 0.3) / 0.6));
+        const m = (1 - smooth(0.38, 0.62, t)) * (1 - u);
+        const r = loopR * (0.5 + 0.6 * Math.abs(Math.sin(t * 23 + 0.6))) * m;
+        const x = lineX(t) + r * Math.sin(LOOPS * t);
+        const y = baseY(t) + r * Math.cos(LOOPS * t) * 0.85 + loopR * 0.45 * m * Math.sin(LOOPS * 0.27 * t + 1);
+        pts[i] = [x, y];
+        d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      line.setAttribute("d", d);
+
+      // Grijs wordt kleur naarmate er orde komt
+      if (stops.length === 5) {
+        const g = 0.42 * (1 - s * 0.9);
+        stops[1].setAttribute("offset", g.toFixed(3));
+        stops[2].setAttribute("offset", (g + 0.14).toFixed(3));
+      }
+
+      if (spark) {
+        const k = motionOk ? ((time / 5200) % 1) : 1;
+        const [sx, sy] = pts[Math.min(N, Math.floor(k * N))];
+        spark.setAttribute("cx", sx.toFixed(1));
+        spark.setAttribute("cy", sy.toFixed(1));
+      }
+
+      const n = chips.length;
+      chips.forEach((chip, i) => {
+        const c = ease(clamp((s - 0.1 - i * 0.07) / 0.42));
+        const scatter = W < 560 ? scatterNarrow : scatterWide;
+        const [fx, fy, rot] = scatter[i] || scatter[0];
+        const cw = chip.offsetWidth;
+        const ch = chip.offsetHeight;
+        const bob = motionOk ? Math.sin(time / 900 + i * 1.7) * 5 * (1 - c) : 0;
+        const sx = clamp(fx * W, 0, Math.max(W - cw, 0));
+        const sy = clamp(fy * H, 0, H - ch);
+        const t = 0.08 + (n > 1 ? (i * 0.62) / (n - 1) : 0);
+        const ex = clamp(lineX(t) - cw / 2, 0, Math.max(W - cw, 0));
+        const ey = chip.classList.contains("up") ? baseY(t) - ch - 18 : baseY(t) + 18;
+        const x = sx + (ex - sx) * c;
+        const y = sy + (ey - sy) * c + bob;
+        chip.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(rot * (1 - c)).toFixed(2)}deg)`;
+        chip.style.setProperty("--c", c.toFixed(3));
+        chip.classList.toggle("is-placed", c > 0.97);
+      });
+
+      if (end) end.classList.toggle("is-on", s > 0.9);
+    };
+
+    const progress = () => {
+      if (!motionOk) return 1;
+      const rect = hero.getBoundingClientRect();
+      const headerH = header ? header.offsetHeight : 0;
+      const total = hero.offsetHeight - (window.innerHeight - headerH);
+      return clamp(clamp((headerH - rect.top) / Math.max(total, 1)) / 0.85);
+    };
+
+    const loop = (time) => {
+      raf = 0;
+      s = progress();
+      if (cue) cue.style.opacity = String(1 - clamp(s / 0.08));
+      draw(time);
+      if (visible && motionOk) raf = requestAnimationFrame(loop);
+    };
+
+    measure();
+    draw(performance.now());
+    window.addEventListener("resize", () => { measure(); draw(performance.now()); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); draw(performance.now()); });
+    if (motionOk) {
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          visible = entries.some((entry) => entry.isIntersecting);
+          if (visible && !raf) raf = requestAnimationFrame(loop);
+        }).observe(hero);
+      }
+      raf = requestAnimationFrame(loop);
+    }
+  }
 
   /* Werkwijze: de meter loopt mee met de fasen */
   const process = document.querySelector("[data-process]");
