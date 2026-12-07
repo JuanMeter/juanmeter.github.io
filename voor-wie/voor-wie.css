@@ -456,18 +456,15 @@ body.theme-dark {
 .vw-visual {
   position: relative;
   display: grid;
-  place-items: center;
-  min-height: 540px;
-  translate: calc(var(--px) * -14px) calc(var(--py) * -10px + var(--hs, 0) * -40px);
+  justify-items: end;
 }
 
 .raakt {
   position: relative;
   z-index: 2;
-  justify-self: end;
-  width: min(100%, 390px);
-  padding: 26px;
-  border-radius: 32px;
+  width: min(100%, 360px);
+  padding: 22px;
+  border-radius: 28px;
   background: #fff;
   color: var(--ink);
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -488,11 +485,11 @@ body.theme-dark {
 .raakt-list li {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 9px 10px;
-  border-radius: 18px;
+  gap: 12px;
+  padding: 7px 8px;
+  border-radius: 16px;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
   animation: rk-wave 7.5s ease-in-out infinite;
@@ -507,9 +504,9 @@ body.theme-dark {
 .rk-icon {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   background: var(--orange-soft);
 }
 
@@ -554,11 +551,11 @@ body.theme-dark {
 }
 
 .raakt-foot {
-  margin-top: 14px;
-  padding-top: 16px;
+  margin-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
   color: var(--ink);
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -604,113 +601,6 @@ body.theme-dark {
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-}
-
-.vw-float {
-  position: absolute;
-  z-index: 3;
-  width: 260px;
-  padding: 18px 20px 20px;
-  border-radius: 24px;
-  text-align: left;
-  translate:
-    calc(var(--px) * var(--d, 1) * 30px)
-    calc(var(--py) * var(--d, 1) * 24px + var(--hs, 0) * -60px);
-  animation: float 8s ease-in-out infinite;
-}
-
-/* De glaskaarten liggen achter de witte kaart en steken er links onder uit */
-.vw-visual .vw-float {
-  z-index: 1;
-  width: 240px;
-}
-
-.f-left {
-  --d: 1.4;
-  left: -70px;
-  top: 8%;
-  rotate: -4deg;
-}
-
-.f-right {
-  --d: -1.2;
-  left: -46px;
-  bottom: 8%;
-  rotate: 3deg;
-  animation-duration: 9.5s;
-}
-
-.vw-float small {
-  display: block;
-  color: rgba(255, 255, 255, 0.66);
-  font-size: 12.5px;
-}
-
-.vw-float strong {
-  display: block;
-  margin-top: 4px;
-  color: #fff;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.vw-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 12px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.vw-pill i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff;
-  animation: live-w 2.2s ease-out infinite;
-}
-
-.vw-pill.orange {
-  background: rgba(255, 79, 24, 0.2);
-  color: #FFB396;
-}
-
-.vw-pill.orange i {
-  background: var(--orange);
-  animation-name: live-o;
-}
-
-@keyframes live-w {
-  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); }
-  70%, 100% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0); }
-}
-
-@keyframes live-o {
-  0% { box-shadow: 0 0 0 0 rgba(255, 79, 24, 0.5); }
-  70%, 100% { box-shadow: 0 0 0 9px rgba(255, 79, 24, 0); }
-}
-
-.motion-ok .vw-float {
-  opacity: 0;
-  scale: 0.9;
-  transition: opacity 0.9s ease, scale 1.1s var(--ease);
-  transition-delay: 1.1s;
-}
-
-.motion-ok .is-loaded .vw-float {
-  opacity: 1;
-  scale: 1;
-}
-
-.motion-ok .f-right {
-  transition-delay: 1.35s;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1635,35 +1525,14 @@ body.theme-dark {
 /* Responsief                                                          */
 /* ------------------------------------------------------------------ */
 
-@media (max-width: 1100px) {
-  .vw-visual .vw-float {
-    width: 200px;
-  }
-}
-
 @media (max-width: 960px) {
   .vw-hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
+
   .vw-visual {
-    min-height: 0;
-    padding: 30px 0 10px;
-  }
-
-  .raakt {
-    justify-self: center;
-  }
-
-  .f-left {
-    left: 2%;
-    top: 12%;
-  }
-
-  .f-right {
-    left: auto;
-    right: 2%;
-    bottom: 10%;
+    justify-items: start;
   }
 
   .vw-head {
@@ -1705,10 +1574,6 @@ body.theme-dark {
 
   .vw-actions .pill-button {
     flex: 1 1 100%;
-  }
-
-  .vw-float {
-    display: none;
   }
 
   .raakt {
