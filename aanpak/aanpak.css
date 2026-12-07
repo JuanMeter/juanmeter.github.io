@@ -113,39 +113,6 @@ html:not(.motion-ok) .ap-stage {
   visibility: hidden;
 }
 
-.ut-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.ut-line {
-  fill: none;
-  stroke: url(#ut-grad);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ut-spark {
-  fill: #fff;
-  stroke: var(--orange);
-  stroke-width: 3;
-  filter: drop-shadow(0 0 8px rgba(255, 79, 24, 0.55));
-}
-
-/* Bij het laden tekent de lijn zich van links naar rechts */
-.motion-ok .ut-svg {
-  clip-path: inset(-20% 100% -20% 0);
-  transition: clip-path 2.2s cubic-bezier(0.65, 0, 0.25, 1) 0.9s;
-}
-
-.motion-ok .is-loaded .ut-svg {
-  clip-path: inset(-20% -2% -20% 0);
-}
-
 .ut-chip {
   position: absolute;
   top: 0;
@@ -153,21 +120,24 @@ html:not(.motion-ok) .ap-stage {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px 8px 10px;
+  justify-content: center;
+  gap: 9px;
+  width: var(--cw, 230px);
+  padding: 11px 16px;
   border-radius: 999px;
   border: 1px dashed rgba(0, 16, 31, 0.22);
   background: rgba(255, 255, 255, 0.92);
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   box-shadow: 0 8px 20px rgba(0, 16, 31, 0.05);
   will-change: transform;
-  transition: border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+  transition: border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
 }
 
 .ut-dot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -175,11 +145,14 @@ html:not(.motion-ok) .ap-stage {
   transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
+/* Geland: strak, wit en in kleur */
 .ut-chip.is-placed {
   border-style: solid;
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: #fff;
   color: var(--ink);
-  box-shadow: 0 10px 24px rgba(0, 16, 31, 0.08);
+  box-shadow: 0 12px 28px rgba(0, 16, 31, 0.08);
+  animation: ut-land 0.5s var(--ease);
 }
 
 .ut-chip.is-placed .ut-dot {
@@ -187,99 +160,19 @@ html:not(.motion-ok) .ap-stage {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
-.ut-stem {
-  position: absolute;
-  left: 50%;
-  width: 2px;
-  height: 18px;
-  margin-left: -1px;
-  background: color-mix(in srgb, var(--accent) 55%, transparent);
-  opacity: var(--c, 0);
+@keyframes ut-land {
+  0% { scale: 1; }
+  35% { scale: 1.05; }
+  100% { scale: 1; }
 }
-
-.ut-stem::after {
-  content: "";
-  position: absolute;
-  left: -4px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  background: var(--accent);
-}
-
-.ut-chip.up .ut-stem { top: 100%; }
-.ut-chip.up .ut-stem::after { bottom: -5px; }
-.ut-chip.down .ut-stem { bottom: 100%; }
-.ut-chip.down .ut-stem::after { top: -5px; }
 
 .motion-ok .ut-chip {
   opacity: 0;
-  transition: opacity 0.6s ease calc(1.2s + var(--i, 0) * 0.12s), border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+  transition: opacity 0.6s ease calc(0.9s + var(--i, 0) * 0.12s), border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
 }
 
 .motion-ok .is-loaded .ut-chip {
   opacity: 1;
-}
-
-.ut-end {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  width: 0;
-  height: 0;
-}
-
-.ut-end-dot {
-  position: absolute;
-  left: -19px;
-  top: -19px;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 2px solid #D3D9E0;
-  background: #fff;
-  transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, scale 0.5s cubic-bezier(0.34, 1.6, 0.64, 1);
-}
-
-.ut-end-dot svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: #C9D0D8;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke 0.5s ease;
-}
-
-.ut-end strong {
-  position: absolute;
-  top: 30px;
-  right: -19px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: color 0.5s ease;
-}
-
-.ut-end.is-on .ut-end-dot {
-  border-color: var(--green-bright);
-  background: var(--green-bright);
-  box-shadow: 0 0 0 8px rgba(22, 163, 74, 0.14);
-  scale: 1.12;
-}
-
-.ut-end.is-on .ut-end-dot svg {
-  stroke: #fff;
-}
-
-.ut-end.is-on strong {
-  color: var(--green);
 }
 
 .ap-stage .scroll-cue {
@@ -1545,23 +1438,14 @@ html:not(.motion-ok) .road-card::after {
     height: max(220px, calc(100% - 430px));
   }
 
-  .ut-end strong {
-    top: auto;
-    bottom: 28px;
-  }
-
   .ut-chip {
-    padding: 6px 11px 6px 8px;
-    font-size: 12px;
-    gap: 6px;
+    padding: 9px 10px;
+    font-size: 12.5px;
+    gap: 7px;
   }
 
-  .ut-chip:nth-child(n + 6) {
+  .ut-chip:nth-child(n + 5) {
     display: none;
-  }
-
-  .ut-end strong {
-    font-size: 13px;
   }
 
   .stair-list {

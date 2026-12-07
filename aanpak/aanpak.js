@@ -25,100 +25,64 @@
     });
   };
 
-  /* Opening: een warrige lijn trekt tijdens het scrollen strak; losse signalen krijgen een plek */
+  /* Opening: losse signalen zweven rond en landen tijdens het scrollen netjes in een raster */
   const hero = document.querySelector("[data-untangle]");
   const vis = hero ? hero.querySelector("[data-untangle-vis]") : null;
   if (hero && vis) {
     const header = document.querySelector("[data-header]");
-    const svg = vis.querySelector("svg");
-    const line = vis.querySelector("[data-ut-line]");
-    const grad = vis.querySelector("[data-ut-grad]");
-    const stops = grad ? [...grad.querySelectorAll("stop")] : [];
-    const spark = vis.querySelector("[data-ut-spark]");
-    const end = vis.querySelector("[data-ut-end]");
     const cue = hero.querySelector("[data-ut-cue]");
     const allChips = [...vis.querySelectorAll("[data-ut-chip]")];
-    // Startplekken rond de knoop: [x, y, draaiing] als fractie van het vlak
-    const scatterWide = [[0.02, 0.06, -8], [0.2, 0.0, 6], [0.33, 0.34, -5], [0.0, 0.66, 7], [0.17, 0.82, -6], [0.36, 0.72, 4]];
-    const scatterNarrow = [[0.0, 0.02, -7], [0.48, 0.08, 6], [0.42, 0.68, -5], [0.02, 0.78, 6]];
-    const N = 280;
-    const LOOPS = Math.PI * 2 * 15;
-    const pts = new Array(N + 1);
+    // Startplekken verspreid over het vlak: [x, y, draaiing], x en y als fractie van de vrije ruimte
+    const scatterWide = [[0.04, 0.12, -9], [0.3, 0.7, 7], [0.5, 0.02, -6], [0.7, 0.62, 8], [0.92, 0.14, -5], [0.12, 0.88, 5]];
+    const scatterNarrow = [[0.0, 0.06, -8], [1.0, 0.22, 7], [0.06, 0.78, 6], [0.96, 0.92, -6]];
+    const GAP = 14;
     let W = 0;
     let H = 0;
+    let cw = 230;
     let chips = [];
     let s = motionOk ? 0 : 1;
     let visible = true;
     let raf = 0;
 
-    const smooth = (a, b, x) => {
-      const t = clamp((x - a) / (b - a));
-      return t * t * (3 - 2 * t);
+    // Landen met een klein beetje doorveren
+    const land = (t) => {
+      const c1 = 1.25;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
     };
-    const lineX = (t) => W * (0.02 + 0.88 * t);
-    const baseY = (t) => H * 0.56 + Math.min(18, H * 0.06) * Math.sin(t * Math.PI * 3) * (1 - t);
 
     const measure = () => {
       W = vis.clientWidth;
       H = vis.clientHeight;
-      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      if (grad) grad.setAttribute("x2", String(W));
       chips = allChips.filter((chip) => chip.offsetParent !== null);
-      if (end) end.style.transform = `translate(${lineX(1).toFixed(1)}px, ${baseY(1).toFixed(1)}px)`;
+      const cols = W < 560 ? 2 : 3;
+      cw = Math.min(240, (W - GAP * (cols - 1)) / cols);
+      vis.style.setProperty("--cw", `${cw.toFixed(1)}px`);
       vis.classList.add("is-ready");
     };
 
     const draw = (time) => {
-      const loopR = Math.min(54, H * 0.19);
-      let d = "";
-      for (let i = 0; i <= N; i += 1) {
-        const t = i / N;
-        // Het eind trekt eerst strak, het begin als laatste: alsof je aan het touw trekt
-        const u = ease(clamp((s - (1 - t) * 0.3) / 0.6));
-        const m = (1 - smooth(0.38, 0.62, t)) * (1 - u);
-        const r = loopR * (0.5 + 0.6 * Math.abs(Math.sin(t * 23 + 0.6))) * m;
-        const x = lineX(t) + r * Math.sin(LOOPS * t);
-        const y = baseY(t) + r * Math.cos(LOOPS * t) * 0.85 + loopR * 0.45 * m * Math.sin(LOOPS * 0.27 * t + 1);
-        pts[i] = [x, y];
-        d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
-      }
-      line.setAttribute("d", d);
-
-      // Grijs wordt kleur naarmate er orde komt
-      if (stops.length === 5) {
-        const g = 0.42 * (1 - s * 0.9);
-        stops[1].setAttribute("offset", g.toFixed(3));
-        stops[2].setAttribute("offset", (g + 0.14).toFixed(3));
-      }
-
-      if (spark) {
-        const k = motionOk ? ((time / 5200) % 1) : 1;
-        const [sx, sy] = pts[Math.min(N, Math.floor(k * N))];
-        spark.setAttribute("cx", sx.toFixed(1));
-        spark.setAttribute("cy", sy.toFixed(1));
-      }
-
       const n = chips.length;
+      const cols = W < 560 ? 2 : 3;
+      const rows = Math.ceil(n / cols);
+      const scatter = W < 560 ? scatterNarrow : scatterWide;
       chips.forEach((chip, i) => {
-        const c = ease(clamp((s - 0.1 - i * 0.07) / 0.42));
-        const scatter = W < 560 ? scatterNarrow : scatterWide;
-        const [fx, fy, rot] = scatter[i] || scatter[0];
-        const cw = chip.offsetWidth;
         const ch = chip.offsetHeight;
-        const bob = motionOk ? Math.sin(time / 900 + i * 1.7) * 5 * (1 - c) : 0;
-        const sx = clamp(fx * W, 0, Math.max(W - cw, 0));
-        const sy = clamp(fy * H, 0, H - ch);
-        const t = 0.08 + (n > 1 ? (i * 0.62) / (n - 1) : 0);
-        const ex = clamp(lineX(t) - cw / 2, 0, Math.max(W - cw, 0));
-        const ey = chip.classList.contains("up") ? baseY(t) - ch - 18 : baseY(t) + 18;
-        const x = sx + (ex - sx) * c;
-        const y = sy + (ey - sy) * c + bob;
-        chip.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(rot * (1 - c)).toFixed(2)}deg)`;
-        chip.style.setProperty("--c", c.toFixed(3));
-        chip.classList.toggle("is-placed", c > 0.97);
+        const gridW = cols * cw + (cols - 1) * GAP;
+        const gridH = rows * ch + (rows - 1) * GAP;
+        const ex = (W - gridW) / 2 + (i % cols) * (cw + GAP);
+        const ey = (H - gridH) / 2 + Math.floor(i / cols) * (ch + GAP);
+        const [fx, fy, rot] = scatter[i] || scatter[0];
+        const sx = fx * Math.max(W - cw, 0);
+        const sy = fy * Math.max(H - ch, 0);
+        const c = clamp((s - 0.06 - i * 0.08) / 0.38);
+        const e = c >= 1 ? 1 : land(c);
+        const bob = motionOk ? Math.sin(time / 950 + i * 1.7) * 6 * (1 - c) : 0;
+        const x = sx + (ex - sx) * e;
+        const y = sy + (ey - sy) * e + bob;
+        chip.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(rot * (1 - Math.min(e, 1))).toFixed(2)}deg)`;
+        chip.classList.toggle("is-placed", c >= 1);
       });
-
-      if (end) end.classList.toggle("is-on", s > 0.9);
     };
 
     const progress = () => {
