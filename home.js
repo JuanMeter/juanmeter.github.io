@@ -442,16 +442,15 @@
     update();
   }
 
-  /* Opening dienstenpagina: onderdelen vallen in het vlak, als in water */
+  /* Opening (diensten, aanpak): onderdelen vallen in het vlak, als in water */
   const dropStage = document.querySelector("[data-drop-stage]");
   if (dropStage && motionOk && typeof Element.prototype.animate === "function") {
     const words = [...dropStage.querySelectorAll(".hero-title .word")];
+    // Eerst het label, dan de kop woord voor woord, daarna de rest in de volgorde van de pagina
     const order = [
       ...dropStage.querySelectorAll(".tag[data-drop]"),
       ...words,
-      ...dropStage.querySelectorAll(".media-lead[data-drop]"),
-      ...dropStage.querySelectorAll(".assurances [data-drop]"),
-      ...dropStage.querySelectorAll(".media-cards [data-drop]")
+      ...[...dropStage.querySelectorAll("[data-drop]")].filter((el) => !el.classList.contains("tag"))
     ];
     const rand = (min, max) => min + Math.random() * (max - min);
 
