@@ -1,24 +1,31 @@
 /* Voor wie — bouwt voort op ../home.css (kop, voet, knoppen en beweging).
-   Donker en omgekeerd: lichte, doorzichtige glasvlakken boven langzaam bewegend licht. */
-
-.c-blue {
-  --accent: var(--blue);
-  --acc-l: #8FB0FF;
-}
+   Donker en omgekeerd: lichte, doorzichtige glasvlakken boven langzaam bewegend licht.
+   Kleuren uit het Meterwise-logo: oranje op inktblauw, aangevuld met perzik en warm wit. */
 
 .c-orange {
   --accent: var(--orange);
   --acc-l: #FF9A73;
 }
 
-.c-green {
-  --accent: var(--green-bright);
-  --acc-l: #6FE3A0;
+.c-peach {
+  --accent: #FF8F66;
+  --acc-l: #FFC4AB;
+}
+
+.c-ivory {
+  --accent: #F6E7DE;
+  --acc-l: #FFFFFF;
 }
 
 .c-white {
   --accent: #fff;
   --acc-l: #fff;
+}
+
+.page-voorwie .live-dot {
+  background: var(--orange);
+  box-shadow: 0 0 0 0 rgba(255, 79, 24, 0.5);
+  animation-name: live-o;
 }
 
 /* ------------------------------------------------------------------ */
@@ -122,7 +129,7 @@ body.theme-dark {
   height: 62vmax;
   left: -18vmax;
   top: -22vmax;
-  background: radial-gradient(circle closest-side, rgba(46, 91, 234, 0.3), transparent);
+  background: radial-gradient(circle closest-side, rgba(255, 79, 24, 0.2), transparent);
 }
 
 .a2 {
@@ -130,7 +137,7 @@ body.theme-dark {
   height: 56vmax;
   right: -20vmax;
   top: 8vh;
-  background: radial-gradient(circle closest-side, rgba(255, 79, 24, 0.18), transparent);
+  background: radial-gradient(circle closest-side, rgba(255, 143, 102, 0.14), transparent);
   animation-duration: 34s;
   animation-delay: -9s;
 }
@@ -140,7 +147,7 @@ body.theme-dark {
   height: 54vmax;
   left: 18vw;
   bottom: -30vmax;
-  background: radial-gradient(circle closest-side, rgba(22, 163, 74, 0.18), transparent);
+  background: radial-gradient(circle closest-side, rgba(52, 82, 120, 0.26), transparent);
   animation-duration: 31s;
   animation-delay: -16s;
 }
@@ -150,7 +157,7 @@ body.theme-dark {
   height: 40vmax;
   right: 6vw;
   bottom: -14vmax;
-  background: radial-gradient(circle closest-side, rgba(91, 131, 255, 0.16), transparent);
+  background: radial-gradient(circle closest-side, rgba(255, 226, 212, 0.07), transparent);
   animation-duration: 26s;
   animation-delay: -4s;
 }
@@ -286,9 +293,8 @@ body.theme-dark {
   color: #fff;
 }
 
-.page-voorwie [data-fill] .fa-blue .fw.on { color: #8FB0FF; }
 .page-voorwie [data-fill] .fa-orange .fw.on { color: #FF9A73; }
-.page-voorwie [data-fill] .fa-green .fw.on { color: #6FE3A0; }
+.page-voorwie [data-fill] .fa-peach .fw.on { color: #FFC4AB; }
 
 /* ------------------------------------------------------------------ */
 /* Opening                                                             */
@@ -324,7 +330,7 @@ body.theme-dark {
   width: 46%;
   left: 6%;
   top: 2%;
-  background: radial-gradient(circle closest-side, rgba(46, 91, 234, 0.62), rgba(46, 91, 234, 0.22) 55%, rgba(46, 91, 234, 0));
+  background: radial-gradient(circle closest-side, rgba(255, 79, 24, 0.58), rgba(255, 79, 24, 0.2) 55%, rgba(255, 79, 24, 0));
   animation: bl-a 17s ease-in-out infinite alternate;
 }
 
@@ -332,7 +338,7 @@ body.theme-dark {
   width: 40%;
   right: 4%;
   top: 14%;
-  background: radial-gradient(circle closest-side, rgba(255, 79, 24, 0.5), rgba(255, 79, 24, 0.16) 55%, rgba(255, 79, 24, 0));
+  background: radial-gradient(circle closest-side, rgba(255, 150, 110, 0.42), rgba(255, 150, 110, 0.14) 55%, rgba(255, 150, 110, 0));
   translate: calc(var(--px) * 40px) calc(var(--py) * 30px);
   animation: bl-b 21s ease-in-out infinite alternate;
 }
@@ -341,7 +347,7 @@ body.theme-dark {
   width: 40%;
   left: 32%;
   bottom: -8%;
-  background: radial-gradient(circle closest-side, rgba(22, 163, 74, 0.5), rgba(22, 163, 74, 0.16) 55%, rgba(22, 163, 74, 0));
+  background: radial-gradient(circle closest-side, rgba(70, 105, 150, 0.45), rgba(70, 105, 150, 0.14) 55%, rgba(70, 105, 150, 0));
   translate: calc(var(--px) * -24px) calc(var(--py) * 40px);
   animation: bl-c 24s ease-in-out infinite alternate;
 }
@@ -520,8 +526,8 @@ body.theme-dark {
   margin-top: 12px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(22, 163, 74, 0.2);
-  color: #8FEDB6;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
   font-size: 12.5px;
   font-weight: 600;
 }
@@ -530,8 +536,8 @@ body.theme-dark {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--green-bright);
-  animation: live 2.2s ease-out infinite;
+  background: #fff;
+  animation: live-w 2.2s ease-out infinite;
 }
 
 .vw-pill.orange {
@@ -542,6 +548,11 @@ body.theme-dark {
 .vw-pill.orange i {
   background: var(--orange);
   animation-name: live-o;
+}
+
+@keyframes live-w {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0); }
 }
 
 @keyframes live-o {
@@ -834,7 +845,7 @@ body.theme-dark {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #6FE3A0, var(--green-bright));
+  background: linear-gradient(90deg, #FFC4AB, var(--orange));
   animation: pf-fill 7s ease-in-out infinite;
 }
 
@@ -878,25 +889,25 @@ body.theme-dark {
 }
 
 @keyframes pf-n1 {
-  0%, 88% { color: #fff; border-color: var(--green-bright); background: var(--green-bright); box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.25); }
+  0%, 88% { color: #fff; border-color: var(--orange); background: var(--orange); box-shadow: 0 0 0 5px rgba(255, 79, 24, 0.3); }
   96%, 100% { color: rgba(255, 255, 255, 0.6); border-color: rgba(255, 255, 255, 0.3); background: #0B1A2B; box-shadow: none; }
 }
 
 @keyframes pf-n2 {
   0%, 20% { color: rgba(255, 255, 255, 0.6); border-color: rgba(255, 255, 255, 0.3); background: #0B1A2B; box-shadow: none; }
-  24%, 88% { color: #fff; border-color: var(--green-bright); background: var(--green-bright); box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.25); }
+  24%, 88% { color: #fff; border-color: var(--orange); background: var(--orange); box-shadow: 0 0 0 5px rgba(255, 79, 24, 0.3); }
   96%, 100% { color: rgba(255, 255, 255, 0.6); border-color: rgba(255, 255, 255, 0.3); background: #0B1A2B; box-shadow: none; }
 }
 
 @keyframes pf-n3 {
   0%, 42% { color: rgba(255, 255, 255, 0.6); border-color: rgba(255, 255, 255, 0.3); background: #0B1A2B; box-shadow: none; }
-  46%, 88% { color: #fff; border-color: var(--green-bright); background: var(--green-bright); box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.25); }
+  46%, 88% { color: #fff; border-color: var(--orange); background: var(--orange); box-shadow: 0 0 0 5px rgba(255, 79, 24, 0.3); }
   96%, 100% { color: rgba(255, 255, 255, 0.6); border-color: rgba(255, 255, 255, 0.3); background: #0B1A2B; box-shadow: none; }
 }
 
 @keyframes pf-n4 {
   0%, 63% { color: rgba(255, 255, 255, 0.6); border-color: rgba(255, 255, 255, 0.3); background: #0B1A2B; box-shadow: none; }
-  67%, 88% { color: #fff; border-color: var(--green-bright); background: var(--green-bright); box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.25); }
+  67%, 88% { color: #fff; border-color: var(--orange); background: var(--orange); box-shadow: 0 0 0 5px rgba(255, 79, 24, 0.3); }
   96%, 100% { color: rgba(255, 255, 255, 0.6); border-color: rgba(255, 255, 255, 0.3); background: #0B1A2B; box-shadow: none; }
 }
 
@@ -1061,7 +1072,7 @@ body.theme-dark {
   width: calc(var(--hp, 0) * 100%);
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--blue), var(--orange), var(--green-bright));
+  background: linear-gradient(90deg, #FFC4AB, var(--orange));
 }
 
 .omg:not(.is-pinned) .omg-progress {
@@ -1098,8 +1109,8 @@ body.theme-dark {
 }
 
 .fit-panel.strong {
-  --accent: var(--green-bright);
-  --acc-l: #6FE3A0;
+  --accent: var(--orange);
+  --acc-l: #FF9A73;
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07) 60%, rgba(255, 255, 255, 0.12));
 }
 
@@ -1127,7 +1138,7 @@ body.theme-dark {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--green-bright);
+  background: var(--orange);
 }
 
 .later .fit-tag > span {
@@ -1172,7 +1183,7 @@ body.theme-dark {
   border-radius: 50%;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center / 14px no-repeat,
-    var(--green-bright);
+    var(--orange);
 }
 
 .later .fit-list li::before {
@@ -1252,8 +1263,8 @@ body.theme-dark {
 }
 
 .liquid {
-  --lc1: #6FE3A0;
-  --lc2: var(--green-bright);
+  --lc1: #FFE9DF;
+  --lc2: #FFC4AB;
   position: absolute;
   left: 0;
   right: 0;
@@ -1403,7 +1414,7 @@ body.theme-dark {
   left: 4px;
   width: calc(50% - 4px);
   border-radius: 999px;
-  background: linear-gradient(180deg, #fff, #E6F5EC);
+  background: linear-gradient(180deg, #fff, #FFF1EA);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 #fff;
   opacity: 0;
   transition: translate 0.55s cubic-bezier(0.34, 1.5, 0.64, 1), opacity 0.3s ease, background-color 0.3s ease;
