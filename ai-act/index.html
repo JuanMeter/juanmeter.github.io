@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Act praktisch uitgelegd | Meterwise</title>
   <meta name="description" content="Lees wat de AI Act praktisch betekent voor organisaties die AI ontwikkelen, aanbieden of gebruiken en hoe je begint met werkbare AI-governance.">
-  <meta name="theme-color" content="#00101F">
+  <meta name="theme-color" content="#F2F3F5">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="Meterwise">
@@ -13,68 +13,99 @@
   <meta property="og:description" content="Van Europese regels naar overzicht, verantwoordelijkheden en werkbare maatregelen voor je organisatie.">
   <meta property="og:url" content="https://meterwise.nl/ai-act/">
   <meta property="og:image" content="https://meterwise.nl/assets/og-meterwise-logo.jpg">
+  <link rel="canonical" href="https://meterwise.nl/ai-act/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/og-meterwise-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20260810-cosmic">
-  <link rel="stylesheet" href="../pages.css?v=20260813-fullbleed-panels">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home.css?v=20261207-aiact">
+  <link rel="stylesheet" href="ai-act.css?v=20261207-clean">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
-<body class="detail-page page-ai-act">
-  <a class="skip-link" href="#main-content">Ga naar hoofdinhoud</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="site-grain" aria-hidden="true"></div>
+<body class="page-aiact">
+  <a class="skip-link" href="#inhoud">Ga naar hoofdinhoud</a>
 
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Hoofdnavigatie">
-      <a class="brand" href="/" aria-label="Meterwise home">
-        <img src="../assets/favicon.svg" alt="" class="brand-mark">
+  <header class="site-header" data-header>
+    <div class="shell header-bar">
+      <a class="brand" href="../" aria-label="Meterwise, naar de homepage">
+        <img src="../assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
         <span>Meter<span>wise</span></span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false"><span></span><span></span></button>
-      <div class="nav-links" data-nav-links>
-        <a href="/">Over Meterwise</a>
-        <a href="/diensten/">Diensten</a>
-        <a href="/aanpak/">Aanpak</a>
-        <a href="/voor-wie/">Voor wie</a>
-        <a href="/ai-act/" aria-current="page">AI Act</a>
-        <a href="/contact/">Contact</a>
-        <a class="nav-cta" href="/kennismaking/">Plan kennismaking</a>
-      </div>
-    </nav>
+      <nav class="site-nav" id="site-nav" aria-label="Hoofdnavigatie" data-menu>
+        <a href="../">Over Meterwise</a>
+        <a href="../diensten/">Diensten</a>
+        <a href="../aanpak/">Aanpak</a>
+        <a href="../voor-wie/">Voor wie</a>
+        <a href="./" aria-current="page">AI Act</a>
+        <a href="../contact/">Contact</a>
+        <a class="nav-cta-mobile" href="../kennismaking/">Plan kennismaking</a>
+      </nav>
+      <a class="pill-button header-cta" href="../kennismaking/">Plan kennismaking</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="sr-only" data-menu-label>Menu openen</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
   </header>
 
-  <main id="main-content">
-    <section class="page-hero">
-      <div class="container page-hero-grid">
-        <div class="reveal">
-          <div class="breadcrumb"><a href="/">Over Meterwise</a><span>/</span><span>AI Act</span></div>
-          <p class="eyebrow">Europese regels, praktisch vertaald</p>
-          <h1>De AI Act begint bij weten welke AI je gebruikt.</h1>
-          <p class="page-hero-lead">
-            Niet iedere toepassing heeft hetzelfde risicoprofiel en niet iedere organisatie heeft dezelfde rol.
-            Daarom begint een verstandige aanpak met inventariseren, beoordelen en duidelijke verantwoordelijkheid.
+  <main id="inhoud">
+
+    <!-- Opening: kop links, de vier risiconiveaus rechts -->
+    <section class="shell act-hero" aria-labelledby="page-title">
+      <div class="act-stage">
+        <div class="stage-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+
+        <div class="act-copy">
+          <p class="tag" data-intro style="--d: 0"><span class="live-dot" aria-hidden="true"></span>Europese regels, praktisch vertaald</p>
+          <h1 id="page-title" class="hero-title" data-split>
+            <span class="line l1">De AI Act begint</span>
+            <span class="line l2">bij weten welke AI</span>
+            <span class="line l2">je gebruikt.</span>
+          </h1>
+          <p class="act-lead" data-intro style="--d: 4">Niet iedere toepassing heeft hetzelfde risicoprofiel en niet iedere organisatie heeft dezelfde rol. Daarom begint een verstandige aanpak met inventariseren, beoordelen en duidelijke verantwoordelijkheid.</p>
+          <div class="act-actions" data-intro style="--d: 5">
+            <a class="pill-button dark" href="../kennismaking/?onderwerp=insight">Start met Meterwise Insight</a>
+            <a class="pill-button" href="#tijdlijn">Bekijk de tijdlijn</a>
+          </div>
+          <p class="act-checked" data-intro style="--d: 6">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>
+            Laatst inhoudelijk gecontroleerd op 6 december 2026, inclusief de Digital Omnibus
           </p>
-          <div class="page-hero-actions">
-            <a class="button primary" href="/kennismaking/?onderwerp=insight">Start met Meterwise Insight</a>
-            <a class="button secondary" href="#tijdlijn">Bekijk de tijdlijn</a>
-          </div>
         </div>
-        <aside class="page-signal act-portal cosmic-infographic cosmic-moonlight cosmic-moonlight-shift reveal" aria-label="Praktische kern van de AI Act">
-          <span class="signal-label">De praktische kern</span>
-          <strong class="signal-value">Eerst zicht. Dan plichten.</strong>
-          <div class="signal-meta">
-            <span>Toepassing, risico en organisatierol bepalen de context</span>
-            <span>Laatst inhoudelijk gecontroleerd: 6 december 2026</span>
-          </div>
-        </aside>
+
+        <figure class="pyramid-card" data-intro style="--d: 6" data-pyramid>
+          <figcaption>
+            <span class="pc-kicker">De praktische kern</span>
+            <strong>Eerst zicht. Dan plichten.</strong>
+          </figcaption>
+          <ol class="pyramid" aria-label="De vier risiconiveaus van de AI Act">
+            <li class="lv lv1" style="--k: 3">
+              <span class="lv-shape" aria-hidden="true"></span>
+              <span class="lv-text"><b>Onaanvaardbaar risico</b><small>Verboden praktijken</small></span>
+            </li>
+            <li class="lv lv2" style="--k: 2">
+              <span class="lv-shape" aria-hidden="true"></span>
+              <span class="lv-text"><b>Hoog risico</b><small>Strenge eisen</small></span>
+            </li>
+            <li class="lv lv3" style="--k: 1">
+              <span class="lv-shape" aria-hidden="true"></span>
+              <span class="lv-text"><b>Beperkt risico</b><small>Transparantieplichten</small></span>
+            </li>
+            <li class="lv lv4" style="--k: 0">
+              <span class="lv-shape" aria-hidden="true"></span>
+              <span class="lv-text"><b>Minimaal risico</b><small>Geen aanvullende eisen</small></span>
+            </li>
+          </ol>
+          <p class="pc-foot">Toepassing, risico en organisatierol bepalen de context.</p>
+        </figure>
       </div>
     </section>
 
-    <nav class="page-nav" aria-label="Op deze pagina">
-      <div class="container page-nav-inner">
+    <!-- Subnavigatie -->
+    <nav class="subnav" aria-label="Op deze pagina" data-subnav>
+      <div class="subnav-inner">
         <a href="#relevantie">Relevantie</a>
         <a href="#tijdlijn">Tijdlijn</a>
         <a href="#praktijk">Praktische aanpak</a>
@@ -83,186 +114,240 @@
       </div>
     </nav>
 
-    <section class="section" id="relevantie">
-      <div class="container">
-        <div class="page-intro">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Meer dan technologiebedrijven</p>
-            <h2>Ook het gebruiken van AI kan verantwoordelijkheden meebrengen.</h2>
-          </div>
-          <p class="section-text reveal">
-            De AI Act werkt risicogebaseerd en onderscheidt verschillende rollen. Welke verplichtingen relevant zijn,
-            hangt onder meer af van wat een systeem doet, hoe het wordt ingezet en of je organisatie aanbieder,
-            gebruiksverantwoordelijke, importeur of distributeur is. Een inventaris voorkomt dat je te zwaar óf te licht begint.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card reveal">
-            <strong>Ontwikkelen</strong>
-            <h3>AI in een product of dienst</h3>
-            <p>Wie een AI-systeem ontwikkelt of onder eigen naam aanbiedt, kan andere verantwoordelijkheden hebben dan de zakelijke gebruiker ervan.</p>
-          </article>
-          <article class="feature-card reveal">
-            <strong>Aanbieden</strong>
-            <h3>AI van leveranciers doorgeven</h3>
-            <p>Integratie, distributie en wijzigingen aan bestaande systemen kunnen invloed hebben op rollen, bewijs en verantwoordelijkheden.</p>
-          </article>
-          <article class="feature-card reveal">
-            <strong>Gebruiken</strong>
-            <h3>AI in de dagelijkse organisatie</h3>
-            <p>Ook bij ChatGPT, Copilot of ingebouwde AI-functies zijn kennis, gegevensgebruik, menselijk toezicht en duidelijke afspraken relevant.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section services" id="tijdlijn">
-      <div class="container">
-        <div class="page-intro">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Gefaseerde toepassing</p>
-            <h2>De AI Act geldt niet vanaf één moment voor alles.</h2>
-          </div>
-          <p class="section-text reveal">
-            Sinds juli 2026 is de AI Act aangepast met de Digital Omnibus on AI (Verordening (EU) 2026/1744).
-            Daardoor gelden de regels voor hoog-risico-AI later dan eerst gepland, terwijl andere verplichtingen gewoon van toepassing zijn.
-            Gebruik deze tijdlijn als oriëntatie en controleer bij concrete toepassingen altijd de actuele officiële informatie.
-          </p>
-        </div>
-
-        <div class="process-steps ai-timeline">
-          <article class="step-detail reveal">
-            <span>01</span><div><h3>1 augustus 2024</h3><p class="timeline-label">Inwerkingtreding</p></div>
-            <p>De Europese AI Act trad in werking. De verplichtingen worden vervolgens gefaseerd van toepassing.</p>
-          </article>
-          <article class="step-detail reveal">
-            <span>02</span><div><h3>2 februari 2025</h3><p class="timeline-label">Eerste bepalingen</p></div>
-            <p>Verboden AI-praktijken en de bepaling over AI-geletterdheid werden van toepassing.</p>
-          </article>
-          <article class="step-detail reveal">
-            <span>03</span><div><h3>2 augustus 2025</h3><p class="timeline-label">Governance en GPAI</p></div>
-            <p>Governanceregels en verplichtingen voor aanbieders van general-purpose AI-modellen gingen gelden.</p>
-          </article>
-          <article class="step-detail reveal">
-            <span>04</span><div><h3>27 juli 2026</h3><p class="timeline-label">Digital Omnibus in werking</p></div>
-            <p>De wijzigingsverordening trad in werking. Hoog-risicotermijnen schoven op. AI-geletterdheid blijft verplicht: organisaties nemen maatregelen die de AI-geletterdheid van hun mensen ondersteunen, zonder dat een bepaald niveau per persoon gegarandeerd hoeft te worden.</p>
-          </article>
-          <article class="step-detail reveal">
-            <span>05</span><div><h3>2 augustus 2026</h3><p class="timeline-label">Transparantie en algemene toepassing</p></div>
-            <p>De meeste overige bepalingen gelden, waaronder de transparantieregels, bijvoorbeeld voor chatbots en door AI gegenereerde content.</p>
-          </article>
-          <article class="step-detail reveal">
-            <span>06</span><div><h3>2 december 2027</h3><p class="timeline-label">Hoog-risico-AI</p></div>
-            <p>Regels voor zelfstandige hoog-risico-AI uit bijlage III, zoals toepassingen bij werving en selectie, onderwijs en kredietbeoordeling. Dit was eerst 2 augustus 2026.</p>
-          </article>
-          <article class="step-detail reveal">
-            <span>07</span><div><h3>2 augustus 2028</h3><p class="timeline-label">Hoog-risico-AI in producten</p></div>
-            <p>Regels voor hoog-risico-AI die onderdeel is van producten onder bestaande EU-productwetgeving (bijlage I).</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark-section" id="praktijk">
-      <div class="container">
-        <div class="question-panel reveal">
-          <div>
-            <p class="eyebrow">Wat kun je nu doen?</p>
-            <h2>Begin met beheersing die ook zonder wetsartikel waarde heeft.</h2>
-            <p>Overzicht, eigenaarschap en werkende afspraken helpen bij veiligheid, vertrouwen, besluitvorming én voorbereiding op regelgeving.</p>
-          </div>
-          <ol class="question-list">
-            <li>Breng formeel én informeel gebruikte AI-toepassingen in kaart.</li>
-            <li>Leg per toepassing doel, gegevens, leverancier en eigenaar vast.</li>
-            <li>Beoordeel impact, risiconiveau en mogelijke AI Act-rol.</li>
-            <li>Maak afspraken over gebruik, menselijk toezicht en incidenten.</li>
-            <li>Neem maatregelen die de AI-geletterdheid van medewerkers ondersteunen.</li>
-            <li>Bewaar bewijs dat belangrijke maatregelen daadwerkelijk werken.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="iso">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Twee verschillende kaders</p>
-          <h2>AI Act en ISO/IEC 42001 versterken elkaar, maar zijn niet hetzelfde.</h2>
-        </div>
-        <div class="fit-grid">
-          <article class="fit-card is-dark reveal">
-            <p class="eyebrow">AI Act</p>
-            <h2>Wettelijke verplichtingen</h2>
-            <p>De AI Act is Europese wetgeving. De concrete verplichtingen hangen af van de toepassing, het risico en de rol van de organisatie.</p>
-            <ul class="plain-list">
-              <li>Risicogebaseerde regels en verboden</li>
-              <li>Verschillende rollen en verantwoordelijkheden</li>
-              <li>Gefaseerde toepassing en actuele uitzonderingen</li>
-            </ul>
-          </article>
-          <article class="fit-card reveal">
-            <p class="eyebrow">ISO/IEC 42001</p>
-            <h2>Vrijwillig managementsysteem</h2>
-            <p>De norm helpt AI-management structureel te organiseren en te verbeteren. Certificering betekent niet automatisch volledige naleving van de AI Act.</p>
-            <ul class="plain-list">
-              <li>Rollen, beleid en verbetercyclus</li>
-              <li>Risico- en lifecyclebeheersing</li>
-              <li>Aantoonbaarheid en managementsturing</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section sources-section" id="bronnen">
-      <div class="container source-panel reveal">
+    <!-- Relevantie: drie rollen -->
+    <section class="section shell" id="relevantie" aria-labelledby="rel-title" data-spy>
+      <div class="act-head">
         <div>
-          <p class="eyebrow">Actuele officiële informatie</p>
-          <h2>Controleer termijnen altijd bij de bron.</h2>
-          <p>Deze pagina biedt praktische oriëntatie en is geen juridisch advies. Wetgeving, richtsnoeren en overgangstermijnen kunnen wijzigen.</p>
+          <p class="tag">Meer dan technologiebedrijven</p>
+          <h2 id="rel-title" data-fill>Ook het gebruiken van AI kan <span class="fa-orange">verantwoordelijkheden</span> meebrengen.</h2>
         </div>
-        <div class="source-links">
-          <a href="https://digital-strategy.ec.europa.eu/nl/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">Europese Commissie · AI-verordening <span aria-hidden="true">↗</span></a>
-          <a href="https://autoriteitpersoonsgegevens.nl/documenten/aan-de-slag-met-ai-geletterdheid" target="_blank" rel="noopener noreferrer">Autoriteit Persoonsgegevens · AI-geletterdheid <span aria-hidden="true">↗</span></a>
-          <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener noreferrer">EUR-Lex · Digital Omnibus on AI (Verordening (EU) 2026/1744) <span aria-hidden="true">↗</span></a>
-        </div>
+        <p class="section-lead" data-reveal>De AI Act werkt risicogebaseerd en onderscheidt verschillende rollen. Welke verplichtingen relevant zijn, hangt onder meer af van wat een systeem doet, hoe het wordt ingezet en of je organisatie aanbieder, gebruiksverantwoordelijke, importeur of distributeur is. Een inventaris voorkomt dat je te zwaar óf te licht begint.</p>
+      </div>
+
+      <div class="roles">
+        <article class="role" data-reveal data-glow style="--i: 0">
+          <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+          <p class="role-label">Ontwikkelen</p>
+          <h3>AI in een product of dienst</h3>
+          <p>Wie een AI-systeem ontwikkelt of onder eigen naam aanbiedt, kan andere verantwoordelijkheden hebben dan de zakelijke gebruiker ervan.</p>
+        </article>
+        <article class="role" data-reveal data-glow style="--i: 1">
+          <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 5v14"/></svg></span>
+          <p class="role-label">Aanbieden</p>
+          <h3>AI van leveranciers doorgeven</h3>
+          <p>Integratie, distributie en wijzigingen aan bestaande systemen kunnen invloed hebben op rollen, bewijs en verantwoordelijkheden.</p>
+        </article>
+        <article class="role" data-reveal data-glow style="--i: 2">
+          <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.5-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 14.8c1.4.9 2.4 2.6 2.9 5.2"/></svg></span>
+          <p class="role-label">Gebruiken</p>
+          <h3>AI in de dagelijkse organisatie</h3>
+          <p>Ook bij ChatGPT, Copilot of ingebouwde AI-functies zijn kennis, gegevensgebruik, menselijk toezicht en duidelijke afspraken relevant.</p>
+        </article>
       </div>
     </section>
 
-    <section class="section page-cta">
-      <div class="container">
-        <div class="cta-card reveal">
-          <div>
-            <p class="eyebrow">Van regels naar een werkbaar vertrekpunt</p>
-            <h2>Weet eerst welke AI je organisatie gebruikt.</h2>
-            <p>Meterwise Insight brengt je AI-systemen, risico's, verantwoordelijkheden en relevante verplichtingen in kaart.</p>
+    <!-- Tijdlijn: verticaal, met een markering voor vandaag -->
+    <section class="section shell" id="tijdlijn" aria-labelledby="tl-title" data-spy>
+      <div class="tl-grid">
+        <div class="tl-aside">
+          <div class="tl-sticky">
+            <p class="tag">Gefaseerde toepassing</p>
+            <h2 id="tl-title" data-fill>De AI Act geldt niet vanaf <span class="fa-orange">één moment</span> voor alles.</h2>
+            <p class="section-lead">Sinds juli 2026 is de AI Act aangepast met de Digital Omnibus on AI (Verordening (EU) 2026/1744). Daardoor gelden de regels voor hoog-risico-AI later dan eerst gepland, terwijl andere verplichtingen gewoon van toepassing zijn.</p>
+            <p class="tl-note">Gebruik deze tijdlijn als oriëntatie en controleer bij concrete toepassingen altijd de actuele officiële informatie.</p>
           </div>
-          <a class="button primary dark" href="/kennismaking/?onderwerp=insight">Start met Meterwise Insight</a>
+        </div>
+
+        <ol class="tl" data-timeline data-tl>
+          <li class="tl-item" data-date="2024-08-01">
+            <time class="tl-date" datetime="2024-08-01"><b>1 augustus</b> 2024</time>
+            <div class="tl-card">
+              <p class="tl-label">Inwerkingtreding</p>
+              <p>De Europese AI Act trad in werking. De verplichtingen worden vervolgens gefaseerd van toepassing.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-date="2025-02-02">
+            <time class="tl-date" datetime="2025-02-02"><b>2 februari</b> 2025</time>
+            <div class="tl-card">
+              <p class="tl-label">Eerste bepalingen</p>
+              <p>Verboden AI-praktijken en de bepaling over AI-geletterdheid werden van toepassing.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-date="2025-08-02">
+            <time class="tl-date" datetime="2025-08-02"><b>2 augustus</b> 2025</time>
+            <div class="tl-card">
+              <p class="tl-label">Governance en GPAI</p>
+              <p>Governanceregels en verplichtingen voor aanbieders van general-purpose AI-modellen gingen gelden.</p>
+            </div>
+          </li>
+          <li class="tl-item is-change" data-date="2026-07-27">
+            <time class="tl-date" datetime="2026-07-27"><b>27 juli</b> 2026</time>
+            <div class="tl-card">
+              <p class="tl-label">Digital Omnibus in werking <span class="tl-badge">Wijziging</span></p>
+              <p>De wijzigingsverordening trad in werking. Hoog-risicotermijnen schoven op. AI-geletterdheid blijft verplicht: organisaties nemen maatregelen die de AI-geletterdheid van hun mensen ondersteunen, zonder dat een bepaald niveau per persoon gegarandeerd hoeft te worden.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-date="2026-08-02">
+            <time class="tl-date" datetime="2026-08-02"><b>2 augustus</b> 2026</time>
+            <div class="tl-card">
+              <p class="tl-label">Transparantie en algemene toepassing</p>
+              <p>De meeste overige bepalingen gelden, waaronder de transparantieregels, bijvoorbeeld voor chatbots en door AI gegenereerde content.</p>
+            </div>
+          </li>
+          <li class="tl-now" data-now>
+            <span class="now-pill"><i aria-hidden="true"></i>Nu</span>
+            <span class="now-date" data-today></span>
+          </li>
+          <li class="tl-item" data-date="2027-12-02">
+            <time class="tl-date" datetime="2027-12-02"><b>2 december</b> 2027</time>
+            <div class="tl-card">
+              <p class="tl-label">Hoog-risico-AI <span class="tl-badge soft">Uitgesteld</span></p>
+              <p>Regels voor zelfstandige hoog-risico-AI uit bijlage III, zoals toepassingen bij werving en selectie, onderwijs en kredietbeoordeling. Dit was eerst 2 augustus 2026.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-date="2028-08-02">
+            <time class="tl-date" datetime="2028-08-02"><b>2 augustus</b> 2028</time>
+            <div class="tl-card">
+              <p class="tl-label">Hoog-risico-AI in producten</p>
+              <p>Regels voor hoog-risico-AI die onderdeel is van producten onder bestaande EU-productwetgeving (bijlage I).</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Praktische aanpak: zes stappen op een donker vlak -->
+    <section class="section shell" id="praktijk" aria-labelledby="pr-title" data-spy>
+      <div class="steps-panel" data-reveal>
+        <div class="sp-head">
+          <p class="tag dark">Wat kun je nu doen?</p>
+          <h2 id="pr-title">Begin met beheersing die ook <span class="soft">zonder wetsartikel waarde heeft.</span></h2>
+          <p>Overzicht, eigenaarschap en werkende afspraken helpen bij veiligheid, vertrouwen, besluitvorming én voorbereiding op regelgeving.</p>
+        </div>
+        <ol class="sp-list">
+          <li style="--k: 0"><span class="sp-num">01</span><span class="sp-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span><p>Breng formeel én informeel gebruikte AI-toepassingen in kaart.</p></li>
+          <li style="--k: 1"><span class="sp-num">02</span><span class="sp-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span><p>Leg per toepassing doel, gegevens, leverancier en eigenaar vast.</p></li>
+          <li style="--k: 2"><span class="sp-num">03</span><span class="sp-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span><p>Beoordeel impact, risiconiveau en mogelijke AI Act-rol.</p></li>
+          <li style="--k: 3"><span class="sp-num">04</span><span class="sp-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span><p>Maak afspraken over gebruik, menselijk toezicht en incidenten.</p></li>
+          <li style="--k: 4"><span class="sp-num">05</span><span class="sp-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span><p>Neem maatregelen die de AI-geletterdheid van medewerkers ondersteunen.</p></li>
+          <li style="--k: 5"><span class="sp-num">06</span><span class="sp-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></span><p>Bewaar bewijs dat belangrijke maatregelen daadwerkelijk werken.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- AI Act en ISO/IEC 42001 -->
+    <section class="section shell" id="iso" aria-labelledby="iso-title" data-spy>
+      <div class="section-head center">
+        <p class="tag">Twee verschillende kaders</p>
+        <h2 id="iso-title" data-fill>AI Act en ISO/IEC 42001 versterken elkaar, <span class="fa-orange">maar zijn niet hetzelfde.</span></h2>
+      </div>
+
+      <div class="duo-frames">
+        <article class="frame law" data-reveal data-glow style="--i: 0">
+          <div class="frame-top">
+            <span class="frame-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7.5h14"/><path d="M5 7.5 2.5 13.5a2.6 2.6 0 0 0 5 0L5 7.5ZM19 7.5l-2.5 6a2.6 2.6 0 0 0 5 0L19 7.5Z"/></svg></span>
+            <span class="frame-kind">Verplicht</span>
+          </div>
+          <p class="frame-name">AI Act</p>
+          <h3>Wettelijke verplichtingen</h3>
+          <p>De AI Act is Europese wetgeving. De concrete verplichtingen hangen af van de toepassing, het risico en de rol van de organisatie.</p>
+          <ul class="frame-list">
+            <li>Risicogebaseerde regels en verboden</li>
+            <li>Verschillende rollen en verantwoordelijkheden</li>
+            <li>Gefaseerde toepassing en actuele uitzonderingen</li>
+          </ul>
+        </article>
+        <span class="neq" aria-hidden="true">≠</span>
+        <article class="frame norm" data-reveal data-glow style="--i: 1">
+          <div class="frame-top">
+            <span class="frame-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></span>
+            <span class="frame-kind">Vrijwillig</span>
+          </div>
+          <p class="frame-name">ISO/IEC 42001</p>
+          <h3>Vrijwillig managementsysteem</h3>
+          <p>De norm helpt AI-management structureel te organiseren en te verbeteren. Certificering betekent niet automatisch volledige naleving van de AI Act.</p>
+          <ul class="frame-list">
+            <li>Rollen, beleid en verbetercyclus</li>
+            <li>Risico- en lifecyclebeheersing</li>
+            <li>Aantoonbaarheid en managementsturing</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bronnen -->
+    <section class="section shell" id="bronnen" aria-labelledby="src-title" data-spy>
+      <div class="sources" data-reveal>
+        <div class="src-copy">
+          <p class="tag">Actuele officiële informatie</p>
+          <h2 id="src-title">Controleer termijnen altijd bij de bron.</h2>
+          <p>Deze pagina biedt praktische oriëntatie en is geen juridisch advies. Wetgeving, richtsnoeren en overgangstermijnen kunnen wijzigen.</p>
+          <p class="src-checked">Laatst inhoudelijk gecontroleerd: 6 december 2026</p>
+        </div>
+        <ul class="src-list">
+          <li>
+            <a href="https://digital-strategy.ec.europa.eu/nl/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">
+              <small>Europese Commissie</small>
+              <strong>AI-verordening</strong>
+              <span class="src-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://autoriteitpersoonsgegevens.nl/documenten/aan-de-slag-met-ai-geletterdheid" target="_blank" rel="noopener noreferrer">
+              <small>Autoriteit Persoonsgegevens</small>
+              <strong>AI-geletterdheid</strong>
+              <span class="src-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener noreferrer">
+              <small>EUR-Lex</small>
+              <strong>Digital Omnibus on AI (Verordening (EU) 2026/1744)</strong>
+              <span class="src-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Afsluiting -->
+    <section class="section shell" id="contact" aria-labelledby="cta-title">
+      <div class="cta-card" data-reveal>
+        <p class="tag dark">Van regels naar een werkbaar vertrekpunt</p>
+        <h2 id="cta-title">Weet eerst welke AI <span class="soft">je organisatie gebruikt.</span></h2>
+        <p>Meterwise Insight brengt je AI-systemen, risico's, verantwoordelijkheden en relevante verplichtingen in kaart.</p>
+        <div class="hero-actions">
+          <a class="pill-button light" href="../kennismaking/?onderwerp=insight">Start met Meterwise Insight</a>
+          <a class="pill-button ghost" href="../diensten/#insight">Bekijk Meterwise Insight</a>
         </div>
       </div>
     </section>
   </main>
 
-  <button class="back-to-top" type="button" aria-label="Terug naar boven" data-back-to-top><span aria-hidden="true">↑</span></button>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <a class="brand footer-brand" href="/"><img src="../assets/favicon.svg" alt="" class="brand-mark"><span>Meter<span>wise</span></span></a>
-      <p>© <span id="year"></span> Meterwise. Alle rechten voorbehouden.</p>
-      <div class="footer-links">
-        <a href="/">Over Meterwise</a>
-        <a href="/diensten/">Diensten</a>
-        <a href="/aanpak/">Aanpak</a>
-        <a href="/voor-wie/">Voor wie</a>
-        <a href="/ai-act/">AI Act</a>
-        <a href="/contact/">Contact</a>
-        <a href="/algemene-voorwaarden/">Algemene voorwaarden</a>
-        <a href="/privacyverklaring/">Privacyverklaring</a>
+  <footer class="site-footer shell">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../" aria-label="Meterwise, naar de homepage">
+          <img src="../assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
+          <span>Meter<span>wise</span></span>
+        </a>
+        <p>AI-governance en -strategie vanuit Appingedam, Groningen.</p>
       </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Over Meterwise</a>
+        <a href="../diensten/">Diensten</a>
+        <a href="../aanpak/">Aanpak</a>
+        <a href="../voor-wie/">Voor wie</a>
+        <a href="./">AI Act</a>
+        <a href="../contact/">Contact</a>
+        <a href="../algemene-voorwaarden/">Algemene voorwaarden</a>
+        <a href="../privacyverklaring/">Privacyverklaring</a>
+      </nav>
     </div>
+    <p class="footer-base">© <span data-year>2026</span> Meterwise. Alle rechten voorbehouden.</p>
   </footer>
 
-  <script src="../script.js?v=20260810-cosmic"></script>
+  <script src="../home.js?v=20261207-aiact" defer></script>
+  <script src="ai-act.js?v=20261207-clean" defer></script>
 </body>
 </html>
