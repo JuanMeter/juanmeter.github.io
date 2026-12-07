@@ -512,6 +512,101 @@
     depth();
   }
 
+  /* Overgang: gestapelde kaarten worden schermvullend, AI-tools gaan van verspreid naar geordend */
+  const deck = document.querySelector("[data-deck]");
+  if (deck) {
+    const field = deck.querySelector("[data-deck-field]");
+    const tiles = [...deck.querySelectorAll("[data-tile]")];
+    const lineA = deck.querySelector("[data-deck-a]");
+    const lineB = deck.querySelector("[data-deck-b]");
+    const scatter = [
+      [0.04, 0.08, -12, 0.92], [0.55, 0.0, 9, 1], [0.88, 0.32, -7, 0.86], [0.3, 0.42, 14, 0.95],
+      [0.0, 0.74, 8, 0.88], [0.62, 0.68, -14, 1], [0.94, 0.94, 11, 0.84], [0.36, 0.98, -6, 0.9]
+    ];
+    const smooth = (t) => t * t * (3 - 2 * t);
+    let layout = null;
+    let progress = 0;
+    let visible = false;
+    let raf = 0;
+
+    const measureDeck = () => {
+      if (!field) return;
+      const W = field.offsetWidth;
+      const H = field.offsetHeight;
+      const gap = W > 500 ? 16 : 8;
+      const tw = Math.min(132, (W - 3 * gap) / 4);
+      const th = Math.round(tw * 0.88);
+      const gridW = 4 * tw + 3 * gap;
+      const gridH = 2 * th + gap;
+      layout = { W, H, gap, tw, th, ox: (W - gridW) / 2, oy: (H - gridH) / 2 };
+      deck.style.setProperty("--tw", `${tw.toFixed(0)}px`);
+      deck.style.setProperty("--th", `${th}px`);
+    };
+
+    const paintTiles = (g, time) => {
+      if (!layout) return;
+      const { W, H, gap, tw, th, ox, oy } = layout;
+      tiles.forEach((tile, i) => {
+        const [fx, fy, rot, sc] = scatter[i % scatter.length];
+        const bob = motionOk ? Math.sin(time / 900 + i * 1.7) * 9 * (1 - g) : 0;
+        const sx = fx * (W - tw);
+        const sy = fy * (H - th) + bob;
+        const tx = ox + (i % 4) * (tw + gap);
+        const ty = oy + Math.floor(i / 4) * (th + gap);
+        const x = sx + (tx - sx) * g;
+        const y = sy + (ty - sy) * g;
+        const r = rot * (1 - g);
+        const scale = sc + (1 - sc) * g;
+        tile.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${r.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      });
+    };
+
+    const renderDeck = (time = performance.now()) => {
+      const vh = window.innerHeight;
+      const rect = deck.getBoundingClientRect();
+      const p = motionOk ? clamp(-rect.top / Math.max(deck.offsetHeight - vh, 1)) : 1;
+      progress = p;
+      const e = ease(clamp(p / 0.2));
+      const o = clamp((p - 0.615) / 0.385);
+      deck.style.setProperty("--e", e.toFixed(4));
+      deck.style.setProperty("--o", o.toFixed(4));
+      const g = smooth(clamp((p - 0.34) / 0.16));
+      paintTiles(g, time);
+      tiles.forEach((tile, i) => tile.style.setProperty("--k", p > 0.5 + i * 0.012 || !motionOk ? "1" : "0"));
+      if (lineA && lineB) {
+        const aIn = clamp((p - 0.08) / 0.1);
+        const aOut = clamp((p - 0.34) / 0.08);
+        const a = aIn * (1 - aOut);
+        const b = clamp((p - 0.44) / 0.08);
+        lineA.style.opacity = motionOk ? a.toFixed(3) : "0";
+        lineA.style.transform = `translateY(${((1 - aIn) * 30 - aOut * 30).toFixed(1)}px)`;
+        lineB.style.opacity = motionOk ? b.toFixed(3) : "1";
+        lineB.style.transform = `translateY(${((1 - b) * 30).toFixed(1)}px)`;
+      }
+    };
+
+    const loop = (time) => {
+      raf = 0;
+      if (!visible) return;
+      renderDeck(time);
+      if (progress < 0.5) raf = requestAnimationFrame(loop);
+    };
+    const kick = () => {
+      if (!raf && motionOk) raf = requestAnimationFrame(loop);
+    };
+
+    measureDeck();
+    renderDeck();
+    if (motionOk) {
+      new IntersectionObserver((entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        if (visible) kick();
+      }).observe(deck);
+      window.addEventListener("scroll", () => { renderDeck(); kick(); }, { passive: true });
+    }
+    window.addEventListener("resize", () => { measureDeck(); renderDeck(); });
+  }
+
   /* Jaartal */
   for (const el of document.querySelectorAll("[data-year]")) {
     el.textContent = String(new Date().getFullYear());

@@ -2973,3 +2973,332 @@ html:not(.motion-ok) .scroll-cue {
     opacity: 1;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Overgang: gestapelde kaarten die schermvullend worden                */
+/* ------------------------------------------------------------------ */
+
+.deck {
+  --e: 0;
+  --o: 0;
+  position: relative;
+  height: 360vh;
+  height: 360svh;
+}
+
+.deck-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.deck-card,
+.deck-back {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.deck-back {
+  border-radius: 52px;
+}
+
+.deck-back.b1 {
+  background: var(--orange);
+  opacity: calc(1 - var(--e) * 1.8);
+  transform: translateY(calc(30vh - 2.5vh + var(--e) * 16vh)) rotate(calc(-6deg - var(--e) * 3deg)) scale(0.765);
+}
+
+.deck-back.b2 {
+  background: var(--green-bright);
+  opacity: calc(1 - var(--e) * 2.2);
+  transform: translateY(calc(30vh - 4.5vh + var(--e) * 14vh)) rotate(calc(-9.5deg - var(--e) * 3deg)) scale(0.75);
+}
+
+.deck-card {
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse 70% 50% at 70% 85%, rgba(70, 120, 200, 0.16), transparent 70%), #02070E;
+  border-radius: calc((1 - var(--e)) * 52px + var(--o) * 44px);
+  transform:
+    translateY(calc((1 - var(--e)) * 30vh))
+    rotate(calc((1 - var(--e)) * -3deg))
+    scale(calc(0.78 + var(--e) * 0.22 - var(--o) * 0.07));
+  box-shadow: 0 40px 100px rgba(0, 16, 31, 0.28);
+}
+
+.deck-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.deck-stars {
+  position: absolute;
+  inset: 0 0 30%;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(1px 1px at 6% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 19% 58%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 31% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 44% 40%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 57% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 68% 52%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.4px 1.4px at 81% 9%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 36%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 74% 70%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 12% 76%, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateY(calc(var(--e) * -4vh));
+}
+
+.deck-ground {
+  position: absolute;
+  left: 50%;
+  bottom: -11vw;
+  width: max(110vw, 1100px);
+  max-width: none;
+  transform: translate(-50%, calc((1 - var(--e)) * 8vh + var(--o) * -4vh));
+}
+
+.deck-copy {
+  position: absolute;
+  left: max(6vw, 24px);
+  top: 50%;
+  width: min(44vw, 620px);
+  transform: translateY(-62%);
+}
+
+.deck-tag {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.deck-lines {
+  position: relative;
+  margin-top: 24px;
+  min-height: 2.2em;
+  font-size: clamp(40px, 5.4vw, 82px);
+}
+
+.deck-line {
+  position: absolute;
+  inset: 0 auto auto 0;
+  color: #fff;
+  font-size: inherit;
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.deck-line span {
+  display: block;
+}
+
+.deck-line .dim {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.deck-field {
+  position: absolute;
+  right: max(5vw, 24px);
+  top: 16vh;
+  width: min(44vw, 640px);
+  height: 52vh;
+}
+
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  width: var(--tw, 132px);
+  height: var(--th, 116px);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+}
+
+.tile img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.tile .gi {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+.tile .gi.c-blue { background: var(--blue-soft); }
+.tile .gi.c-orange { background: var(--orange-soft); }
+.tile .gi.c-green { background: var(--green-tint); }
+
+.tile .gi svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile .gi.c-blue svg { stroke: var(--blue); }
+.tile .gi.c-orange svg { stroke: var(--orange); }
+.tile .gi.c-green svg { stroke: var(--green-bright); }
+
+.tile small {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tile .ok {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--green-bright);
+  transform: scale(var(--k, 0));
+  transition: transform 0.4s var(--ease);
+}
+
+.tile .ok::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.deck-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+  opacity: calc(var(--o) * 0.45);
+  pointer-events: none;
+}
+
+/* Het vel met de rest van de pagina schuift over de kaart */
+
+.sheet {
+  position: relative;
+  z-index: 3;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  padding-bottom: 8px;
+  border-radius: 44px 44px 0 0;
+  background: var(--bg);
+  box-shadow: 0 -30px 80px rgba(0, 16, 31, 0.25);
+}
+
+.sheet > .marquee-section {
+  padding-top: 64px;
+}
+
+@media (max-width: 700px) {
+  .deck-copy {
+    top: 14vh;
+    width: auto;
+    right: 24px;
+    transform: none;
+  }
+
+  .deck-lines {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  .deck-field {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 14vh;
+    width: auto;
+    height: 40vh;
+  }
+
+  .tile {
+    gap: 6px;
+    border-radius: 18px;
+  }
+
+  .tile img,
+  .tile .gi {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tile small {
+    font-size: 11px;
+  }
+
+  .tile .ok {
+    right: 6px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .tile .ok::after {
+    left: 5px;
+    top: 3px;
+    width: 3px;
+    height: 7px;
+  }
+
+  .sheet {
+    border-radius: 30px 30px 0 0;
+  }
+}
+
+/* Zonder beweging: geen vastgezette kaart, gewoon een donker vlak */
+html:not(.motion-ok) .deck {
+  height: auto;
+  padding: 24px;
+}
+
+html:not(.motion-ok) .deck-sticky {
+  position: relative;
+  height: 80vh;
+  min-height: 560px;
+  border-radius: 40px;
+}
+
+html:not(.motion-ok) .deck-back {
+  display: none;
+}
+
+html:not(.motion-ok) .deck-card {
+  transform: none;
+  border-radius: 40px;
+}
+
+html:not(.motion-ok) [data-deck-a] {
+  display: none;
+}
+
+html:not(.motion-ok) .tile .ok {
+  transform: scale(1);
+}
+
+html:not(.motion-ok) .sheet {
+  margin-top: 0;
+}

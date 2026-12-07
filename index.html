@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=20261206-diensten">
+  <link rel="stylesheet" href="home.css?v=20261207-deck">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
@@ -178,6 +178,40 @@
       </div>
     </section>
 
+    <!-- Overgang: gestapelde kaarten die schermvullend worden -->
+    <section class="deck" aria-label="Van verspreid AI-gebruik naar overzicht" data-deck>
+      <div class="deck-sticky">
+        <div class="deck-back b2" aria-hidden="true"></div>
+        <div class="deck-back b1" aria-hidden="true"></div>
+        <div class="deck-card">
+          <div class="deck-scene" aria-hidden="true">
+            <span class="deck-stars"></span>
+            <img class="deck-ground" src="assets/img/lunar-horizon-2800.webp" srcset="assets/img/lunar-horizon-1400.webp 1400w, assets/img/lunar-horizon-2800.webp 2800w" sizes="110vw" alt="" width="2800" height="982" loading="lazy" decoding="async">
+          </div>
+          <div class="deck-copy">
+            <p class="tag deck-tag"><span class="live-dot" aria-hidden="true"></span>AI in je organisatie</p>
+            <div class="deck-lines">
+              <p class="deck-line" data-deck-a><span>Overal AI.</span> <span class="dim">Nergens overzicht?</span></p>
+              <p class="deck-line" data-deck-b><span class="dim">Meterwise brengt</span> <span>het in kaart.</span></p>
+            </div>
+          </div>
+          <div class="deck-field" aria-hidden="true" data-deck-field>
+            <span class="tile" data-tile><img src="assets/logos/chatgpt.webp" alt="" width="34" height="34"><small>ChatGPT</small><i class="ok"></i></span>
+            <span class="tile" data-tile><img src="assets/logos/claude.webp" alt="" width="34" height="34"><small>Claude</small><i class="ok"></i></span>
+            <span class="tile" data-tile><img src="assets/logos/gemini.webp" alt="" width="34" height="34"><small>Gemini</small><i class="ok"></i></span>
+            <span class="tile" data-tile><img src="assets/logos/copilot.webp" alt="" width="34" height="34"><small>Copilot</small><i class="ok"></i></span>
+            <span class="tile" data-tile><b class="gi c-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></b><small>HR-software</small><i class="ok"></i></span>
+            <span class="tile" data-tile><b class="gi c-orange"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></b><small>Chatbot</small><i class="ok"></i></span>
+            <span class="tile" data-tile><b class="gi c-green"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></b><small>CRM-analyse</small><i class="ok"></i></span>
+            <span class="tile" data-tile><b class="gi c-blue"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></b><small>Transcriptie</small><i class="ok"></i></span>
+          </div>
+          <span class="deck-shade" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- De rest van de pagina schuift als een vel over de kaart heen -->
+    <div class="sheet">
     <!-- Doorlopende band met AI-toepassingen -->
     <section class="marquee-section" aria-label="Welke AI Meterwise in kaart brengt">
       <p class="marquee-title">Overzicht over alle AI in je organisatie, van chatbots tot leveranciersfuncties</p>
@@ -499,6 +533,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer shell">
@@ -524,6 +559,6 @@
     <p class="footer-base">© <span data-year>2026</span> Meterwise. Alle rechten voorbehouden. ChatGPT, Claude, Gemini en Copilot zijn merken van hun respectieve eigenaren; Meterwise is daar niet aan verbonden.</p>
   </footer>
 
-  <script src="home.js?v=20261206-levend" defer></script>
+  <script src="home.js?v=20261207-deck" defer></script>
 </body>
 </html>
