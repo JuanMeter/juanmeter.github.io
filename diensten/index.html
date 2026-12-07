@@ -16,12 +16,11 @@
   <link rel="canonical" href="https://meterwise.nl/diensten/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/og-meterwise-logo.jpg">
-  <link rel="preload" as="image" href="../assets/img/earth-1400.webp" imagesrcset="../assets/img/earth-800.webp 800w, ../assets/img/earth-1400.webp 1400w" imagesizes="(max-width: 700px) 120vw, 70vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../home.css?v=20261206-diensten">
-  <link rel="stylesheet" href="diensten.css?v=20261206-dark">
+  <link rel="stylesheet" href="diensten.css?v=20261207-reactief">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
@@ -53,13 +52,13 @@
 
   <main id="inhoud">
 
-    <!-- Opening: groot beeldvlak met de aarde boven de maanhorizon -->
+    <!-- Opening: groot beeldvlak met het maanoppervlak tegen de donkere ruimte -->
     <section class="shell svc-hero" aria-labelledby="page-title">
       <div class="media-card">
         <div class="media-scene" aria-hidden="true">
           <span class="stars"></span>
-          <img class="m-earth" src="../assets/img/earth-1400.webp" srcset="../assets/img/earth-800.webp 800w, ../assets/img/earth-1400.webp 1400w" sizes="(max-width: 700px) 120vw, 70vw" alt="" width="1400" height="1400" fetchpriority="high">
-          <img class="m-horizon" src="../assets/img/lunar-horizon-2800.webp" srcset="../assets/img/lunar-horizon-1400.webp 1400w, ../assets/img/lunar-horizon-2800.webp 2800w" sizes="(max-width: 700px) 200vw, 100vw" alt="" width="2800" height="982">
+          <span class="rim"></span>
+          <img class="m-horizon" fetchpriority="high" src="../assets/img/lunar-horizon-2800.webp" srcset="../assets/img/lunar-horizon-1400.webp 1400w, ../assets/img/lunar-horizon-2800.webp 2800w" sizes="(max-width: 700px) 200vw, 100vw" alt="" width="2800" height="982">
           <span class="shade"></span>
         </div>
 
@@ -124,7 +123,7 @@
 
     <!-- Insight -->
     <section class="shell product-section" id="insight" aria-labelledby="insight-title" data-spy>
-      <article class="product c-blue" data-reveal>
+      <article class="product c-blue" data-reveal data-glow>
         <div class="product-copy">
           <div class="product-meta">
             <span class="product-step"><span>01</span> Inventarisatie en analyse</span>
@@ -171,7 +170,7 @@
 
     <!-- Control -->
     <section class="shell product-section" id="control" aria-labelledby="control-title" data-spy>
-      <article class="product c-orange" data-reveal>
+      <article class="product c-orange" data-reveal data-glow>
         <div class="product-copy">
           <div class="product-meta">
             <span class="product-step"><span>02</span> Governance en beheersing</span>
@@ -216,7 +215,7 @@
 
     <!-- Advisory -->
     <section class="shell product-section" id="advisory" aria-labelledby="advisory-title" data-spy>
-      <article class="product c-green" data-reveal>
+      <article class="product c-green" data-reveal data-glow>
         <div class="product-copy">
           <div class="product-meta">
             <span class="product-step"><span>03</span> Implementatie en maatwerk</span>
@@ -262,19 +261,64 @@
       </article>
     </section>
 
-    <!-- Route -->
-    <section class="section shell" aria-labelledby="route-title">
-      <div class="section-head center" data-reveal>
-        <p class="tag">Eén productlijn</p>
-        <h2 id="route-title"><span class="soft">Van eerste beeld</span> naar blijvende beheersing.</h2>
-        <p class="section-lead">Je hoeft niet groter te beginnen dan nodig. Iedere stap heeft een helder doel en levert zelfstandig waarde.</p>
-      </div>
-      <div class="route" data-steps>
-        <div class="steps-rail" aria-hidden="true"><span data-rail-fill></span></div>
-        <ol class="route-steps">
-          <li class="c-blue" data-step data-reveal style="--i: 0"><span class="route-q">Waar staan we?</span><p>Een feitelijk beeld van AI-systemen, risico's, verantwoordelijkheden en verplichtingen, zodat management gericht kan prioriteren.</p><small>Meterwise Insight</small></li>
-          <li class="c-orange" data-step data-reveal style="--i: 1"><span class="route-q">Hoe krijgen we grip?</span><p>Een governanceframework op maat: structuur, beleid, verantwoordelijkheden, beheersmaatregelen en een implementatieroute.</p><small>Meterwise Control</small></li>
-          <li class="c-green" data-step data-reveal style="--i: 2"><span class="route-q">Hoe maken we het blijvend?</span><p>Begeleiding bij invoeren, doorontwikkelen en borgen, met onder meer juridische ondersteuning en AI-geletterdheid.</p><small>Meterwise Advisory</small></li>
+    <!-- Route: scroll-verhaal met plakkende meter -->
+    <section class="section shell journey" aria-labelledby="route-title" data-journey>
+      <div class="journey-grid">
+        <div class="journey-aside">
+          <div class="journey-sticky">
+            <p class="tag">Eén productlijn</p>
+            <h2 id="route-title" data-fill>Van <span class="fa-blue">eerste beeld</span> naar <span class="fa-green">blijvende beheersing.</span></h2>
+            <p class="section-lead">Je hoeft niet groter te beginnen dan nodig. Iedere stap heeft een helder doel en levert zelfstandig waarde.</p>
+            <div class="meter" aria-hidden="true">
+              <svg viewBox="0 0 220 220">
+                <g class="m-tracks">
+                  <circle class="m-seg t1" cx="110" cy="110" r="92"/>
+                  <circle class="m-seg t2" cx="110" cy="110" r="92"/>
+                  <circle class="m-seg t3" cx="110" cy="110" r="92"/>
+                </g>
+                <circle class="m-seg f1" cx="110" cy="110" r="92" data-meter-seg/>
+                <circle class="m-seg f2" cx="110" cy="110" r="92" data-meter-seg/>
+                <circle class="m-seg f3" cx="110" cy="110" r="92" data-meter-seg/>
+              </svg>
+              <div class="meter-center">
+                <span class="meter-num" data-meter-num>01</span>
+                <span class="meter-name" data-meter-name>Insight</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="journey-steps" data-journey-steps>
+          <li class="jstep c-blue" data-jstep data-glow data-name="Insight">
+            <div class="jstep-head">
+              <span class="jicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span>
+              <span class="jlabel">Stap 1</span>
+              <span class="jproduct">Meterwise Insight</span>
+            </div>
+            <h3>Waar staan we?</h3>
+            <p>Een feitelijk beeld van AI-systemen, risico's, verantwoordelijkheden en verplichtingen, zodat management gericht kan prioriteren.</p>
+            <p class="jresult"><span>Daarna heb je</span>Een AI-register, risicoprofiel en prioriteitenrapport.</p>
+          </li>
+          <li class="jstep c-orange" data-jstep data-glow data-name="Control">
+            <div class="jstep-head">
+              <span class="jicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="jlabel">Stap 2</span>
+              <span class="jproduct">Meterwise Control</span>
+            </div>
+            <h3>Hoe krijgen we grip?</h3>
+            <p>Een governanceframework op maat: structuur, beleid, verantwoordelijkheden, beheersmaatregelen en een implementatieroute.</p>
+            <p class="jresult"><span>Daarna heb je</span>Een AI-governanceframework, specifiek voor jouw organisatie.</p>
+          </li>
+          <li class="jstep c-green" data-jstep data-glow data-name="Advisory">
+            <div class="jstep-head">
+              <span class="jicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></span>
+              <span class="jlabel">Stap 3</span>
+              <span class="jproduct">Meterwise Advisory</span>
+            </div>
+            <h3>Hoe maken we het blijvend?</h3>
+            <p>Begeleiding bij invoeren, doorontwikkelen en borgen, met onder meer juridische ondersteuning en AI-geletterdheid.</p>
+            <p class="jresult"><span>Daarna heb je</span>Een governancestructuur die praktisch is ingericht en onderhouden blijft.</p>
+          </li>
         </ol>
       </div>
     </section>
@@ -339,6 +383,6 @@
     <p class="footer-base">© <span data-year>2026</span> Meterwise. Alle rechten voorbehouden. ChatGPT, Claude, Gemini en Copilot zijn merken van hun respectieve eigenaren; Meterwise is daar niet aan verbonden.</p>
   </footer>
 
-  <script src="../home.js?v=20261206-diensten" defer></script>
+  <script src="../home.js?v=20261207-reactief" defer></script>
 </body>
 </html>

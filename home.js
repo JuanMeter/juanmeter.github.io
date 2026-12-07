@@ -289,6 +289,133 @@
     document.querySelectorAll("[data-spy]").forEach((section) => spy.observe(section));
   }
 
+  /* Reactieve vlakken: gloed en rand volgen de cursor, het beeld beweegt mee */
+  if (motionOk && finePointer.matches) {
+    for (const el of document.querySelectorAll("[data-glow]")) {
+      const edge = document.createElement("span");
+      edge.className = "edge";
+      edge.setAttribute("aria-hidden", "true");
+      el.appendChild(edge);
+      let frame = 0;
+      el.addEventListener("pointermove", (event) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          const x = event.clientX - r.left;
+          const y = event.clientY - r.top;
+          el.style.setProperty("--mx", `${x.toFixed(0)}px`);
+          el.style.setProperty("--my", `${y.toFixed(0)}px`);
+          el.style.setProperty("--px", (x / r.width - 0.5).toFixed(3));
+          el.style.setProperty("--py", (y / r.height - 0.5).toFixed(3));
+          el.classList.add("is-hover");
+        });
+      });
+      el.addEventListener("pointerleave", () => {
+        cancelAnimationFrame(frame);
+        el.classList.remove("is-hover");
+        el.style.setProperty("--px", "0");
+        el.style.setProperty("--py", "0");
+      });
+    }
+  }
+
+  /* Koppen die woord voor woord oplichten tijdens het scrollen */
+  const fills = [...document.querySelectorAll("[data-fill]")].map((heading) => {
+    const words = [];
+    const walk = (node) => {
+      for (const child of [...node.childNodes]) {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const parts = child.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          for (const part of parts) {
+            if (!part) continue;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement("span");
+              span.className = "fw";
+              span.textContent = part;
+              words.push(span);
+              frag.appendChild(span);
+            }
+          }
+          child.replaceWith(frag);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          walk(child);
+        }
+      }
+    };
+    walk(heading);
+    if (!motionOk) words.forEach((w) => w.classList.add("on"));
+    return { heading, words };
+  });
+  const renderFills = () => {
+    if (!motionOk) return;
+    const vh = window.innerHeight;
+    for (const { heading, words } of fills) {
+      const top = heading.getBoundingClientRect().top;
+      const p = clamp((vh * 0.88 - top) / (vh * 0.45));
+      const lit = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    }
+  };
+
+  /* Route: actieve stap, voortgangslijn en meter */
+  const journey = document.querySelector("[data-journey-steps]");
+  const jsteps = journey ? [...journey.querySelectorAll("[data-jstep]")] : [];
+  const meterSegs = [...document.querySelectorAll("[data-meter-seg]")];
+  const meterNum = document.querySelector("[data-meter-num]");
+  const meterName = document.querySelector("[data-meter-name]");
+  const meterCenter = meterNum ? meterNum.parentElement : null;
+  const SEG = 172;
+  let activeStep = -1;
+  const renderJourney = () => {
+    if (!journey) return;
+    const vh = window.innerHeight;
+    const rect = journey.getBoundingClientRect();
+    const p = motionOk ? clamp((vh * 0.55 - rect.top) / Math.max(rect.height - vh * 0.25, 1)) : 1;
+    journey.style.setProperty("--jp", p.toFixed(3));
+    meterSegs.forEach((seg, i) => {
+      const f = clamp(p * 3 - i);
+      seg.style.strokeDasharray = `${(SEG * f).toFixed(1)} 578`;
+      seg.style.opacity = f > 0.02 ? "1" : "0";
+    });
+    let best = 0;
+    let bestDist = Infinity;
+    jsteps.forEach((step, i) => {
+      const r = step.getBoundingClientRect();
+      const dist = Math.abs(r.top + r.height / 2 - vh * 0.5);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+      step.classList.toggle("is-reached", r.top < vh * 0.62 || !motionOk);
+    });
+    jsteps.forEach((step, i) => step.classList.toggle("is-active", i === best));
+    if (best !== activeStep && meterNum && meterName) {
+      activeStep = best;
+      meterNum.textContent = String(best + 1).padStart(2, "0");
+      meterName.textContent = jsteps[best].dataset.name || "";
+      if (meterCenter && motionOk) {
+        meterCenter.classList.remove("swap");
+        void meterCenter.offsetWidth;
+        meterCenter.classList.add("swap");
+      }
+    }
+  };
+  if (fills.length || journey) {
+    let busy = false;
+    const update = () => {
+      if (busy) return;
+      busy = true;
+      requestAnimationFrame(() => {
+        busy = false;
+        renderFills();
+        renderJourney();
+      });
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   /* Jaartal */
   for (const el of document.querySelectorAll("[data-year]")) {
     el.textContent = String(new Date().getFullYear());
