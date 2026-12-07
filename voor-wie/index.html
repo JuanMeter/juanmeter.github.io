@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Voor wie | Meterwise</title>
   <meta name="description" content="Meterwise helpt organisaties waar AI klanten, producten, persoonsgegevens, medewerkers of kritieke processen raakt. Ontdek wanneer onze aanpak past.">
-  <meta name="theme-color" content="#00101F">
+  <meta name="theme-color" content="#020B16">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="Meterwise">
@@ -13,250 +13,373 @@
   <meta property="og:description" content="Voor organisaties die AI niet alleen willen gebruiken, maar ook bestuurbaar en aantoonbaar willen organiseren.">
   <meta property="og:url" content="https://meterwise.nl/voor-wie/">
   <meta property="og:image" content="https://meterwise.nl/assets/og-meterwise-logo.jpg">
+  <link rel="canonical" href="https://meterwise.nl/voor-wie/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/og-meterwise-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20260810-cosmic">
-  <link rel="stylesheet" href="../pages.css?v=20260813-fullbleed-panels">
-  <link rel="stylesheet" href="voor-wie.css?v=20260815-fluid-v2">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home.css?v=20261207-voorwie">
+  <link rel="stylesheet" href="voor-wie.css?v=20261207-glas">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
-<body class="detail-page page-voor-wie audience-journey-page">
-  <a class="skip-link" href="#main-content">Ga naar hoofdinhoud</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="site-grain" aria-hidden="true"></div>
+<body class="page-voorwie theme-dark">
+  <a class="skip-link" href="#inhoud">Ga naar hoofdinhoud</a>
 
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Hoofdnavigatie">
-      <a class="brand" href="/" aria-label="Meterwise home">
-        <img src="../assets/favicon.svg" alt="" class="brand-mark">
+  <!-- Achtergrond: langzaam bewegend licht achter het glas -->
+  <div class="aurora" aria-hidden="true" data-aurora>
+    <span class="au a1"></span>
+    <span class="au a2"></span>
+    <span class="au a3"></span>
+    <span class="au a4"></span>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="shell header-bar">
+      <a class="brand" href="../" aria-label="Meterwise, naar de homepage">
+        <img src="../assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
         <span>Meter<span>wise</span></span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false"><span></span><span></span></button>
-      <div class="nav-links" data-nav-links>
-        <a href="/">Over Meterwise</a>
-        <a href="/diensten/">Diensten</a>
-        <a href="/aanpak/">Aanpak</a>
-        <a href="/voor-wie/" aria-current="page">Voor wie</a>
-        <a href="/ai-act/">AI Act</a>
-        <a href="/contact/">Contact</a>
-        <a class="nav-cta" href="/kennismaking/">Plan kennismaking</a>
-      </div>
-    </nav>
+      <nav class="site-nav" id="site-nav" aria-label="Hoofdnavigatie" data-menu>
+        <a href="../">Over Meterwise</a>
+        <a href="../diensten/">Diensten</a>
+        <a href="../aanpak/">Aanpak</a>
+        <a href="./" aria-current="page">Voor wie</a>
+        <a href="../ai-act/">AI Act</a>
+        <a href="../contact/">Contact</a>
+        <a class="nav-cta-mobile" href="../kennismaking/">Plan kennismaking</a>
+      </nav>
+      <a class="pill-button header-cta" href="../kennismaking/">Plan kennismaking</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="sr-only" data-menu-label>Menu openen</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
   </header>
 
-  <main id="main-content" class="audience-main">
-    <div class="audience-fluid-stage" aria-hidden="true">
-      <canvas data-audience-fluid></canvas>
-      <div class="audience-space-dust"></div>
-      <div class="audience-vignette"></div>
-    </div>
+  <main id="inhoud">
 
-    <nav class="audience-rail" aria-label="Onderdelen van deze pagina">
-      <a href="#intro" data-rail-link="0"><span>01</span><em>Intro</em></a>
-      <a href="#signalen" data-rail-link="1"><span>02</span><em>Signalen</em></a>
-      <a href="#sectoren" data-rail-link="2"><span>03</span><em>Omgevingen</em></a>
-      <a href="#fit" data-rail-link="3"><span>04</span><em>Fit</em></a>
-      <a href="#vragen" data-rail-link="4"><span>05</span><em>Zelfcheck</em></a>
+    <!-- Opening: een glazen paneel boven bewegend licht -->
+    <section class="shell vw-hero" aria-labelledby="page-title" data-vw-hero>
+      <div class="vw-blobs" aria-hidden="true">
+        <span class="bl b1"></span>
+        <span class="bl b2"></span>
+        <span class="bl b3"></span>
+      </div>
+
+      <div class="glass vw-panel" data-vw-panel>
+        <p class="tag glass-tag" data-intro style="--d: 0"><span class="live-dot" aria-hidden="true"></span>Voor wie</p>
+        <h1 id="page-title" class="hero-title" data-split>
+          <span class="line l1">Voor organisaties waar</span>
+          <span class="line l2">AI er echt toe doet.</span>
+        </h1>
+        <p class="vw-lead" data-intro style="--d: 4">Vooral wanneer AI klanten, medewerkers, persoonsgegevens, producten of kritieke processen raakt. Dan is weten wat er gebeurt geen administratieve luxe, maar een voorwaarde voor vertrouwen en groei.</p>
+        <div class="vw-actions" data-intro style="--d: 5">
+          <a class="pill-button light" href="../kennismaking/">Toets de fit</a>
+          <a class="pill-button ghost" href="#signalen">Herken de signalen</a>
+        </div>
+        <ul class="impact" aria-label="Waar AI het verschil maakt" data-intro style="--d: 6">
+          <li class="c-blue" style="--k: 0"><i aria-hidden="true"></i>Klanten</li>
+          <li class="c-orange" style="--k: 1"><i aria-hidden="true"></i>Medewerkers</li>
+          <li class="c-green" style="--k: 2"><i aria-hidden="true"></i>Persoonsgegevens</li>
+          <li class="c-blue" style="--k: 3"><i aria-hidden="true"></i>Producten</li>
+          <li class="c-orange" style="--k: 4"><i aria-hidden="true"></i>Kritieke processen</li>
+        </ul>
+      </div>
+
+      <aside class="glass vw-float f-left" aria-label="Groeiende werkelijkheid" data-depth="1.4">
+        <small>Groeiende werkelijkheid</small>
+        <strong>AI groeit sneller dan de grip erop.</strong>
+        <span class="vw-pill"><i aria-hidden="true"></i>Gebruik beweegt</span>
+      </aside>
+      <aside class="glass vw-float f-right" aria-label="Zakelijke impact" data-depth="-1.2">
+        <small>Zakelijke impact</small>
+        <strong>Klanten, mensen en processen.</strong>
+        <span class="vw-pill orange"><i aria-hidden="true"></i>Governance wordt relevant</span>
+      </aside>
+    </section>
+
+    <!-- Subnavigatie -->
+    <nav class="subnav" aria-label="Op deze pagina" data-subnav>
+      <div class="subnav-inner">
+        <a href="#signalen"><span class="dot c-blue" aria-hidden="true"></span>Signalen</a>
+        <a href="#omgevingen"><span class="dot c-orange" aria-hidden="true"></span>Omgevingen</a>
+        <a href="#fit"><span class="dot c-green" aria-hidden="true"></span>Fit</a>
+        <a href="#zelfcheck"><span class="dot c-white" aria-hidden="true"></span>Zelfcheck</a>
+      </div>
     </nav>
 
-    <section class="audience-hero" id="intro" data-fluid-stage="0" aria-labelledby="audience-title">
-      <div class="container audience-hero-inner">
-        <div class="audience-hero-copy reveal">
-          <p class="audience-kicker"><span aria-hidden="true"></span> Voor wie</p>
-          <h1 id="audience-title">Voor organisaties waar AI er echt toe doet.</h1>
-          <p>
-            Vooral wanneer AI klanten, medewerkers, persoonsgegevens, producten of kritieke processen raakt.
-            Dan is weten wat er gebeurt geen administratieve luxe, maar een voorwaarde voor vertrouwen en groei.
-          </p>
-          <div class="audience-actions">
-            <a class="button primary" href="/kennismaking/">Toets de fit</a>
-            <a class="audience-text-link" href="#signalen">Herken de signalen <span aria-hidden="true">↓</span></a>
-          </div>
+    <!-- Signalen: zes herkenbare aanleidingen -->
+    <section class="section shell" id="signalen" aria-labelledby="sig-title" data-spy>
+      <div class="vw-head">
+        <div>
+          <p class="tag glass-tag">Herkenbare aanleidingen</p>
+          <h2 id="sig-title" data-fill>Governance begint meestal <span class="fa-blue">niet bij regels.</span></h2>
         </div>
-
-        <aside class="audience-float-card audience-float-card-left reveal" aria-label="Groeiende werkelijkheid">
-          <small>Groeiende werkelijkheid</small>
-          <strong>AI groeit sneller dan de grip erop.</strong>
-          <span><i></i> Gebruik beweegt</span>
-        </aside>
-        <aside class="audience-float-card audience-float-card-right reveal" aria-label="Zakelijke impact">
-          <small>Zakelijke impact</small>
-          <strong>Klanten · mensen · processen</strong>
-          <span><i></i> Governance wordt relevant</span>
-        </aside>
-
-        <a class="audience-scroll-cue" href="#signalen">
-          <span>Scroll om de context te verkennen</span>
-          <i aria-hidden="true"></i>
-        </a>
+        <p class="section-lead" data-reveal>Organisaties zoeken geen extra beleidslaag. Ze zoeken overzicht, een verdedigbaar antwoord, duidelijk eigenaarschap en zekerheid voordat AI verder wordt opgeschaald.</p>
       </div>
-    </section>
 
-    <section class="audience-section audience-signals" id="signalen" data-fluid-stage="1" aria-labelledby="signals-title">
-      <div class="container">
-        <div class="audience-section-heading reveal">
-          <div>
-            <p class="audience-kicker"><span aria-hidden="true"></span> Herkenbare aanleidingen</p>
-            <h2 id="signals-title">Governance begint meestal niet bij regels.</h2>
-          </div>
-          <p>
-            Organisaties zoeken geen extra beleidslaag. Ze zoeken overzicht, een verdedigbaar antwoord,
-            duidelijk eigenaarschap en zekerheid voordat AI verder wordt opgeschaald.
-          </p>
-        </div>
-
-        <div class="signal-bento">
-          <article class="audience-info-card signal-wide reveal">
-            <span>01 · Commercieel</span>
+      <div class="bento">
+        <article class="glass sig s-wide c-blue" data-reveal data-glow style="--i: 0">
+          <div class="sig-copy">
+            <p class="sig-label">Commercieel</p>
             <h3>Klanten stellen scherpere vragen.</h3>
             <p>Sales, securityvragenlijsten en contracten vragen om concrete uitleg over AI, data, risico en toezicht.</p>
-          </article>
-          <article class="audience-info-card signal-tall reveal">
-            <span>02 · Bestuurlijk</span>
+          </div>
+          <div class="sig-visual v-questions" aria-hidden="true">
+            <span class="q q1">Welke AI gebruiken jullie?</span>
+            <span class="q q2">Waar blijft onze data?</span>
+            <span class="q q3">Wie houdt toezicht?</span>
+          </div>
+        </article>
+
+        <article class="glass sig s-tall c-orange" data-reveal data-glow style="--i: 1">
+          <div class="sig-visual v-owners" aria-hidden="true">
+            <span class="o-center">?</span>
+            <span class="o-ring"></span>
+            <span class="own w1">IT</span>
+            <span class="own w2">Privacy</span>
+            <span class="own w3">Security</span>
+            <span class="own w4">Legal</span>
+            <span class="own w5">Business</span>
+          </div>
+          <div class="sig-copy">
+            <p class="sig-label">Bestuurlijk</p>
             <h3>Eigenaarschap is versnipperd.</h3>
             <p>IT, privacy, security, legal en business raken AI, maar niemand heeft het volledige beeld of een duidelijk mandaat.</p>
-          </article>
-          <article class="audience-info-card reveal">
-            <span>03 · Operationeel</span>
+          </div>
+        </article>
+
+        <article class="glass sig c-green" data-reveal data-glow style="--i: 2">
+          <span class="sig-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+          <div class="sig-copy">
+            <p class="sig-label">Operationeel</p>
             <h3>Gebruik groeit buiten beeld.</h3>
             <p>Teams introduceren tools sneller dan processen en leverancierscontroles kunnen volgen.</p>
-          </article>
-          <article class="audience-info-card reveal">
-            <span>04 · Strategisch</span>
+          </div>
+        </article>
+
+        <article class="glass sig c-blue" data-reveal data-glow style="--i: 3">
+          <span class="sig-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+          <div class="sig-copy">
+            <p class="sig-label">Strategisch</p>
             <h3>Opschalen vraagt zekerheid.</h3>
             <p>Management wil weten welke randvoorwaarden nodig zijn voordat AI breder wordt ingezet.</p>
-          </article>
-          <article class="audience-info-card reveal">
-            <span>05 · Risico</span>
+          </div>
+        </article>
+
+        <article class="glass sig c-orange" data-reveal data-glow style="--i: 4">
+          <span class="sig-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.5-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M19 14.8c1.4.9 2.4 2.6 2.9 5.2"/></svg></span>
+          <div class="sig-copy">
+            <p class="sig-label">Risico</p>
             <h3>AI beïnvloedt mensen of processen.</h3>
             <p>Uitkomsten raken medewerkers, klanten, kwaliteit, planning of andere beslissingen met merkbare impact.</p>
-          </article>
-          <article class="audience-info-card signal-wide reveal">
-            <span>06 · Aantoonbaarheid</span>
+          </div>
+        </article>
+
+        <article class="glass sig s-wide c-green" data-reveal data-glow style="--i: 5">
+          <div class="sig-copy">
+            <p class="sig-label">Aantoonbaarheid</p>
             <h3>Structurele borging wordt relevant.</h3>
             <p>De organisatie wil governance blijvend inrichten en aantoonbaar maken als onderdeel van de dagelijkse bedrijfsvoering.</p>
-          </article>
-        </div>
+          </div>
+          <div class="sig-visual v-proof" aria-hidden="true">
+            <span class="pf-track"><span class="pf-fill"></span></span>
+            <span class="pf-node n1"><i></i>Bestaat</span>
+            <span class="pf-node n2"><i></i>Toegewezen</span>
+            <span class="pf-node n3"><i></i>Werkt</span>
+            <span class="pf-node n4"><i></i>Aantoonbaar</span>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="audience-section audience-sectors" id="sectoren" data-fluid-stage="2" aria-labelledby="sectors-title">
-      <div class="container">
-        <div class="audience-section-heading is-centered reveal">
-          <div>
-            <p class="audience-kicker"><span aria-hidden="true"></span> Relevante omgevingen</p>
-            <h2 id="sectors-title">Niet de sector, maar de impact bepaalt de urgentie.</h2>
-          </div>
-          <p>Waar AI-gebruik, zakelijke druk en merkbare gevolgen samenkomen, creëert grip direct waarde.</p>
+    <!-- Omgevingen: glazen kaarten schuiven horizontaal voorbij tijdens het scrollen -->
+    <section class="section omg" id="omgevingen" aria-labelledby="omg-title" data-spy data-hscroll>
+      <div class="omg-sticky">
+        <div class="shell vw-head center">
+          <p class="tag glass-tag">Relevante omgevingen</p>
+          <h2 id="omg-title" data-fill>Niet de sector, maar de impact <span class="fa-orange">bepaalt de urgentie.</span></h2>
+          <p class="section-lead" data-reveal>Waar AI-gebruik, zakelijke druk en merkbare gevolgen samenkomen, creëert grip direct waarde.</p>
         </div>
-
-        <div class="sector-universe reveal">
-          <div class="sector-core">
-            <span>De gemene deler</span>
-            <strong>AI raakt de kern van het werk.</strong>
-          </div>
-          <article class="sector-orbit-card"><span>SW</span><div><h3>SaaS & software</h3><p>AI in producten, ontwikkeling en klantfunctionaliteit.</p></div></article>
-          <article class="sector-orbit-card"><span>IT</span><div><h3>IT & managed services</h3><p>Intern én klantgericht gebruik met gedeelde verantwoordelijkheid.</p></div></article>
-          <article class="sector-orbit-card"><span>HR</span><div><h3>HR-tech & recruitment</h3><p>Persoonsgegevens en beslissingen over mensen.</p></div></article>
-          <article class="sector-orbit-card"><span>ZT</span><div><h3>Zorgtechnologie</h3><p>Datakwaliteit, privacy en professionele verantwoordelijkheid.</p></div></article>
-          <article class="sector-orbit-card"><span>MI</span><div><h3>Maakindustrie</h3><p>Kwaliteit, onderhoud, planning en veiligheid.</p></div></article>
-          <article class="sector-orbit-card"><span>ZD</span><div><h3>Zakelijke dienstverlening</h3><p>Analyse, advies, content en professionele zorgvuldigheid.</p></div></article>
+        <div class="omg-viewport" role="region" aria-label="Omgevingen, horizontaal te scrollen" tabindex="0">
+          <ol class="omg-track" data-htrack>
+            <li class="glass omg-card core">
+              <span class="omg-kicker">De gemene deler</span>
+              <strong>AI raakt de kern van het werk.</strong>
+              <span class="omg-pulse" aria-hidden="true"><i></i><i></i></span>
+            </li>
+            <li class="glass omg-card c-blue" data-glow><span class="mono" aria-hidden="true">SW</span><h3>SaaS en software</h3><p>AI in producten, ontwikkeling en klantfunctionaliteit.</p></li>
+            <li class="glass omg-card c-orange" data-glow><span class="mono" aria-hidden="true">IT</span><h3>IT en managed services</h3><p>Intern én klantgericht gebruik met gedeelde verantwoordelijkheid.</p></li>
+            <li class="glass omg-card c-green" data-glow><span class="mono" aria-hidden="true">HR</span><h3>HR-tech en recruitment</h3><p>Persoonsgegevens en beslissingen over mensen.</p></li>
+            <li class="glass omg-card c-blue" data-glow><span class="mono" aria-hidden="true">ZT</span><h3>Zorgtechnologie</h3><p>Datakwaliteit, privacy en professionele verantwoordelijkheid.</p></li>
+            <li class="glass omg-card c-orange" data-glow><span class="mono" aria-hidden="true">MI</span><h3>Maakindustrie</h3><p>Kwaliteit, onderhoud, planning en veiligheid.</p></li>
+            <li class="glass omg-card c-green" data-glow><span class="mono" aria-hidden="true">ZD</span><h3>Zakelijke dienstverlening</h3><p>Analyse, advies, content en professionele zorgvuldigheid.</p></li>
+          </ol>
         </div>
+        <div class="shell omg-progress" aria-hidden="true"><span data-hbar></span></div>
       </div>
     </section>
 
-    <section class="audience-section audience-fit" id="fit" data-fluid-stage="3" aria-labelledby="fit-title">
-      <div class="container">
-        <div class="audience-section-heading reveal">
-          <div>
-            <p class="audience-kicker"><span aria-hidden="true"></span> De beste samenwerking</p>
-            <h2 id="fit-title">Wanneer Meterwise veel waarde kan toevoegen.</h2>
-          </div>
-          <p>Een goede fit ontstaat wanneer urgentie samengaat met eigenaarschap en de bereidheid om verbeteringen echt te laten landen.</p>
+    <!-- Fit: twee glazen panelen naast elkaar -->
+    <section class="section shell" id="fit" aria-labelledby="fit-title" data-spy>
+      <div class="vw-head">
+        <div>
+          <p class="tag glass-tag">De beste samenwerking</p>
+          <h2 id="fit-title" data-fill>Wanneer Meterwise <span class="fa-green">veel waarde</span> kan toevoegen.</h2>
         </div>
+        <p class="section-lead" data-reveal>Een goede fit ontstaat wanneer urgentie samengaat met eigenaarschap en de bereidheid om verbeteringen echt te laten landen.</p>
+      </div>
 
-        <div class="fit-contrast">
-          <article class="fit-panel fit-panel-primary reveal">
-            <div class="fit-panel-top"><span>01</span><em>Sterke fit</em></div>
-            <h3>Er is urgentie én bereidheid om te handelen.</h3>
-            <ul>
-              <li>Meerdere AI-tools of één toepassing met merkbare impact.</li>
-              <li>Klanten, management, privacy of security stellen feitelijke vragen.</li>
-              <li>Een interne eigenaar kan besluiten organiseren en acties laten landen.</li>
-              <li>De organisatie wil pragmatisch verbeteren, zonder papieren exercitie.</li>
-              <li>ISO-, security- of privacyprocessen bieden mogelijk al een stevige basis.</li>
-            </ul>
-          </article>
-          <article class="fit-panel fit-panel-secondary reveal">
-            <div class="fit-panel-top"><span>02</span><em>Eerst een andere stap</em></div>
-            <h3>Soms is een volledig traject nog niet proportioneel.</h3>
-            <ul>
-              <li>Er is nog geen concreet AI-gebruik of beslisvraag.</li>
-              <li>De vraag gaat uitsluitend over certificeringsgarantie of externe goedkeuring.</li>
-              <li>Er is nog geen eigenaar om informatie en vervolgacties te dragen.</li>
-              <li>De vraag is alleen technisch en raakt geen risico of verantwoordelijkheid.</li>
-              <li>Een vrijblijvende kennismaking is dan een betere eerste stap.</li>
-            </ul>
-          </article>
-        </div>
+      <div class="fit">
+        <article class="glass fit-panel strong" data-reveal data-glow style="--i: 0">
+          <p class="fit-tag"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>Sterke fit</p>
+          <h3>Er is urgentie én bereidheid om te handelen.</h3>
+          <ul class="fit-list">
+            <li style="--k: 0">Meerdere AI-tools of één toepassing met merkbare impact.</li>
+            <li style="--k: 1">Klanten, management, privacy of security stellen feitelijke vragen.</li>
+            <li style="--k: 2">Een interne eigenaar kan besluiten organiseren en acties laten landen.</li>
+            <li style="--k: 3">De organisatie wil pragmatisch verbeteren, zonder papieren exercitie.</li>
+            <li style="--k: 4">ISO-, security- of privacyprocessen bieden mogelijk al een stevige basis.</li>
+          </ul>
+        </article>
+        <article class="glass fit-panel later" data-reveal data-glow style="--i: 1">
+          <p class="fit-tag"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Eerst een andere stap</p>
+          <h3>Soms is een volledig traject nog niet proportioneel.</h3>
+          <ul class="fit-list">
+            <li style="--k: 0">Er is nog geen concreet AI-gebruik of beslisvraag.</li>
+            <li style="--k: 1">De vraag gaat uitsluitend over certificeringsgarantie of externe goedkeuring.</li>
+            <li style="--k: 2">Er is nog geen eigenaar om informatie en vervolgacties te dragen.</li>
+            <li style="--k: 3">De vraag is alleen technisch en raakt geen risico of verantwoordelijkheid.</li>
+            <li style="--k: 4">Een vrijblijvende kennismaking is dan een betere eerste stap.</li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <section class="audience-section audience-questions" id="vragen" data-fluid-stage="4" aria-labelledby="questions-title">
-      <div class="container question-journey">
-        <div class="question-copy reveal">
-          <p class="audience-kicker"><span aria-hidden="true"></span> Snelle zelfcheck</p>
-          <h2 id="questions-title">Kun je dit vandaag overtuigend beantwoorden?</h2>
-          <p>Meerdere onduidelijke antwoorden zijn vaak een sterker startpunt dan een directe certificeringsambitie.</p>
-          <a class="audience-text-link" href="/diensten/">Bekijk de drie diensten <span aria-hidden="true">↗</span></a>
+    <!-- Zelfcheck: vijf vragen, voor jezelf ingevuld -->
+    <section class="section shell" id="zelfcheck" aria-labelledby="check-title" data-spy>
+      <div class="check" data-check>
+        <div class="check-aside">
+          <p class="tag glass-tag">Snelle zelfcheck</p>
+          <h2 id="check-title" data-fill>Kun je dit vandaag <span class="fa-blue">overtuigend</span> beantwoorden?</h2>
+          <p class="section-lead">Meerdere onduidelijke antwoorden zijn vaak een sterker startpunt dan een directe certificeringsambitie.</p>
+
+          <div class="glass check-result" data-check-result>
+            <div class="tube" aria-hidden="true">
+              <span class="liquid" data-liquid>
+                <svg class="wave" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0v6H0Z"/></svg>
+              </span>
+            </div>
+            <div class="check-out">
+              <p class="check-count"><strong data-check-clear>0</strong> van 5 helder</p>
+              <p class="check-msg" aria-live="polite" data-check-msg>Beantwoord de vijf vragen voor jezelf. Er wordt niets opgeslagen of verstuurd.</p>
+              <a class="pill-button light check-cta" href="../kennismaking/?onderwerp=insight" hidden data-check-cta>Start met Meterwise Insight</a>
+            </div>
+          </div>
         </div>
-        <ol class="question-stack">
-          <li class="reveal"><span>01</span><p>Waar wordt AI gebruikt, inclusief tools buiten de formele IT-omgeving?</p></li>
-          <li class="reveal"><span>02</span><p>Wie is eigenaar van waarde, risico, data en dagelijks toezicht?</p></li>
-          <li class="reveal"><span>03</span><p>Welke toepassingen hebben de grootste impact op mensen, klanten of kritieke processen?</p></li>
-          <li class="reveal"><span>04</span><p>Welke leveranciers en modellen zijn betrokken en hoe worden wijzigingen gevolgd?</p></li>
-          <li class="reveal"><span>05</span><p>Kun je aantonen dat belangrijke maatregelen niet alleen bestaan, maar ook werken?</p></li>
+
+        <ol class="check-list">
+          <li class="glass q-row" data-reveal style="--i: 0">
+            <fieldset>
+              <legend><span class="q-num" aria-hidden="true">01</span>Waar wordt AI gebruikt, inclusief tools buiten de formele IT-omgeving?</legend>
+              <div class="seg">
+                <label><input type="radio" name="q1" value="ja"><span>Helder</span></label>
+                <label><input type="radio" name="q1" value="nee"><span>Onduidelijk</span></label>
+                <i class="seg-thumb" aria-hidden="true"></i>
+              </div>
+            </fieldset>
+          </li>
+          <li class="glass q-row" data-reveal style="--i: 1">
+            <fieldset>
+              <legend><span class="q-num" aria-hidden="true">02</span>Wie is eigenaar van waarde, risico, data en dagelijks toezicht?</legend>
+              <div class="seg">
+                <label><input type="radio" name="q2" value="ja"><span>Helder</span></label>
+                <label><input type="radio" name="q2" value="nee"><span>Onduidelijk</span></label>
+                <i class="seg-thumb" aria-hidden="true"></i>
+              </div>
+            </fieldset>
+          </li>
+          <li class="glass q-row" data-reveal style="--i: 2">
+            <fieldset>
+              <legend><span class="q-num" aria-hidden="true">03</span>Welke toepassingen hebben de grootste impact op mensen, klanten of kritieke processen?</legend>
+              <div class="seg">
+                <label><input type="radio" name="q3" value="ja"><span>Helder</span></label>
+                <label><input type="radio" name="q3" value="nee"><span>Onduidelijk</span></label>
+                <i class="seg-thumb" aria-hidden="true"></i>
+              </div>
+            </fieldset>
+          </li>
+          <li class="glass q-row" data-reveal style="--i: 3">
+            <fieldset>
+              <legend><span class="q-num" aria-hidden="true">04</span>Welke leveranciers en modellen zijn betrokken en hoe worden wijzigingen gevolgd?</legend>
+              <div class="seg">
+                <label><input type="radio" name="q4" value="ja"><span>Helder</span></label>
+                <label><input type="radio" name="q4" value="nee"><span>Onduidelijk</span></label>
+                <i class="seg-thumb" aria-hidden="true"></i>
+              </div>
+            </fieldset>
+          </li>
+          <li class="glass q-row" data-reveal style="--i: 4">
+            <fieldset>
+              <legend><span class="q-num" aria-hidden="true">05</span>Kun je aantonen dat belangrijke maatregelen niet alleen bestaan, maar ook werken?</legend>
+              <div class="seg">
+                <label><input type="radio" name="q5" value="ja"><span>Helder</span></label>
+                <label><input type="radio" name="q5" value="nee"><span>Onduidelijk</span></label>
+                <i class="seg-thumb" aria-hidden="true"></i>
+              </div>
+            </fieldset>
+          </li>
         </ol>
       </div>
     </section>
 
-    <section class="audience-closing" id="advies" data-fluid-stage="5">
-      <div class="container">
-        <div class="audience-closing-card reveal">
-          <p class="audience-kicker"><span aria-hidden="true"></span> Twijfel je over de fit?</p>
-          <h2>Leg je context voor. Je krijgt een eerlijk eerste advies.</h2>
+    <!-- Afsluiting -->
+    <section class="section shell" id="advies" aria-labelledby="cta-title">
+      <div class="vw-closing" data-reveal>
+        <div class="vw-blobs small" aria-hidden="true">
+          <span class="bl b1"></span>
+          <span class="bl b2"></span>
+          <span class="bl b3"></span>
+        </div>
+        <div class="glass closing-panel">
+          <p class="tag glass-tag">Twijfel je over de fit?</p>
+          <h2 id="cta-title">Leg je context voor. <span class="soft-w">Je krijgt een eerlijk eerste advies.</span></h2>
           <p>We bespreken de aanleiding, de impact van AI en of Meterwise Insight, Control of Advisory logisch is.</p>
-          <div class="audience-actions">
-            <a class="button primary" href="/kennismaking/">Plan kennismaking</a>
-            <a class="audience-text-link" href="/contact/">Neem eerst contact op <span aria-hidden="true">↗</span></a>
+          <div class="vw-actions">
+            <a class="pill-button light" href="../kennismaking/">Plan kennismaking</a>
+            <a class="pill-button ghost" href="../contact/">Neem eerst contact op</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <button class="back-to-top" type="button" aria-label="Terug naar boven" data-back-to-top><span aria-hidden="true">↑</span></button>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <a class="brand footer-brand" href="/"><img src="../assets/favicon.svg" alt="" class="brand-mark"><span>Meter<span>wise</span></span></a>
-      <p>© <span id="year"></span> Meterwise. Alle rechten voorbehouden.</p>
-      <div class="footer-links">
-        <a href="/">Over Meterwise</a>
-        <a href="/diensten/">Diensten</a>
-        <a href="/aanpak/">Aanpak</a>
-        <a href="/ai-act/">AI Act</a>
-        <a href="/contact/">Contact</a>
-        <a href="/algemene-voorwaarden/">Algemene voorwaarden</a>
-        <a href="/privacyverklaring/">Privacyverklaring</a>
+  <footer class="site-footer shell">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../" aria-label="Meterwise, naar de homepage">
+          <img src="../assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
+          <span>Meter<span>wise</span></span>
+        </a>
+        <p>AI-governance en -strategie vanuit Appingedam, Groningen.</p>
       </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Over Meterwise</a>
+        <a href="../diensten/">Diensten</a>
+        <a href="../aanpak/">Aanpak</a>
+        <a href="./">Voor wie</a>
+        <a href="../ai-act/">AI Act</a>
+        <a href="../contact/">Contact</a>
+        <a href="../algemene-voorwaarden/">Algemene voorwaarden</a>
+        <a href="../privacyverklaring/">Privacyverklaring</a>
+      </nav>
     </div>
+    <p class="footer-base">© <span data-year>2026</span> Meterwise. Alle rechten voorbehouden.</p>
   </footer>
 
-  <script src="../script.js?v=20260810-cosmic"></script>
-  <script src="voor-wie.js?v=20260815-fluid-v1"></script>
+  <script src="../home.js?v=20261207-voorwie" defer></script>
+  <script src="voor-wie.js?v=20261207-glas" defer></script>
 </body>
 </html>
