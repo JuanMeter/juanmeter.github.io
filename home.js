@@ -72,33 +72,51 @@
   const hero = document.querySelector("[data-hero]");
   const stage = document.querySelector("[data-stage]");
   const inner = document.querySelector("[data-stage-inner]");
-  const phone = document.querySelector("[data-phone]");
+  const gaugeCard = document.querySelector("[data-gauge]");
   const cards = [...document.querySelectorAll("[data-card]")];
   const chart = document.querySelector(".card-chart");
   const cue = document.querySelector("[data-scroll-cue]");
-  const row = document.querySelector("[data-cycle-row]");
-  const status = document.querySelector("[data-cycle-status]");
   const cycleBar = document.querySelector("[data-cycle-bar]");
   const chartBars = [...document.querySelectorAll(".bars span")];
   const foundEls = [...document.querySelectorAll("[data-found]")];
   const openEls = [...document.querySelectorAll("[data-open]")];
-  const states = [
-    { text: "Geen eigenaar", cls: "risk", open: 3, h: "46%" },
-    { text: "In beoordeling", cls: "review", open: 2, h: "64%" },
-    { text: "Goedgekeurd", cls: "ok", open: 1, h: "84%" }
+  const gaugeRead = document.querySelector("[data-gauge-read]");
+  const gaugeName = document.querySelector("[data-gauge-name]");
+  const gaugeLine = document.querySelector("[data-gauge-line]");
+  const gaugeSteps = [...document.querySelectorAll("[data-gauge-step]")];
+  const phases = [
+    { name: "Meterwise Insight", line: "Weet waar je staat.", open: 3, h: "46%" },
+    { name: "Meterwise Control", line: "Krijg grip op AI.", open: 2, h: "64%" },
+    { name: "Meterwise Advisory", line: "Maak verantwoord AI-gebruik onderdeel van je organisatie.", open: 1, h: "84%" }
   ];
-  let currentState = -1;
+  let currentPhase = -1;
+  // De naald zwaait pas uit zodra de meter in beeld is gekomen
+  let gaugeArmed = !motionOk;
 
-  const setState = (index) => {
-    if (index === currentState || !status || !row) return;
-    currentState = index;
-    const state = states[index];
-    status.textContent = state.text;
-    status.className = `status ${state.cls} is-changing`;
-    row.classList.toggle("is-focus", state.cls !== "ok");
+  const setGauge = (value) => {
+    if (!gaugeCard) return;
+    const v = gaugeArmed ? value : 0;
+    gaugeCard.style.setProperty("--v", v.toFixed(3));
+    for (let i = 0; i < 3; i += 1) gaugeCard.style.setProperty(`--f${i + 1}`, clamp(v * 3 - i).toFixed(3));
+    const phase = value < 1 / 3 ? 0 : value < 2 / 3 ? 1 : 2;
+    if (phase === currentPhase) return;
+    const first = currentPhase === -1;
+    currentPhase = phase;
+    const state = phases[phase];
+    gaugeCard.dataset.phase = String(phase);
+    gaugeSteps.forEach((step, i) => {
+      step.classList.toggle("is-done", i < phase);
+      step.classList.toggle("is-active", i === phase);
+    });
+    if (gaugeName) gaugeName.textContent = state.name;
+    if (gaugeLine) gaugeLine.textContent = state.line;
+    if (gaugeRead && !first && motionOk) {
+      gaugeRead.classList.remove("swap");
+      void gaugeRead.offsetWidth;
+      gaugeRead.classList.add("swap");
+    }
     for (const el of openEls) el.textContent = String(state.open);
     if (cycleBar) cycleBar.style.setProperty("--h", state.h);
-    setTimeout(() => status.classList.remove("is-changing"), 600);
   };
 
   // Onderdelen van de opening die tijdens het scrollen verschuiven
@@ -140,7 +158,7 @@
   const renderHero = () => {
     if (!hero) return;
     if (!motionOk) {
-      setState(states.length - 1);
+      setGauge(0.92);
       for (const el of foundEls) el.textContent = "12";
       return;
     }
@@ -162,7 +180,7 @@
       if (secondButton) secondButton.style.opacity = narrowNow && lift > 0 ? String(clamp(1 - lift * 2)) : "";
       scene.style.transform = `translate3d(0, ${(plan.scene * lift).toFixed(1)}px, 0)`;
     }
-    if (phone) phone.style.transform = `translate3d(0, ${((1 - lift) * 40).toFixed(1)}px, 0)`;
+    if (gaugeCard) gaugeCard.style.transform = `translate3d(0, ${((1 - lift) * 40).toFixed(1)}px, 0)`;
 
     // Kaarten: elk een eigen moment
     for (const card of cards) {
@@ -176,13 +194,16 @@
     const bt = chart ? Number(chart.style.getPropertyValue("--t")) || 0 : 1;
     for (const bar of chartBars) bar.style.setProperty("--bt", bt.toFixed(3));
 
-    // Register: meer systemen gevonden en Gemini krijgt een eigenaar
+    // Meter loopt op van Insight via Control naar Advisory; meer systemen in kaart
     const found = Math.round(4 + 8 * clamp((p - 0.3) / 0.4));
     for (const el of foundEls) el.textContent = String(found);
-    setState(p < 0.56 ? 0 : p < 0.74 ? 1 : 2);
+    setGauge(0.08 + 0.84 * clamp((p - 0.23) / 0.7));
 
     if (cue) cue.style.opacity = String(1 - clamp(p / 0.06));
   };
+
+  // Na de intro zwaait de naald naar zijn plek
+  if (!gaugeArmed) setTimeout(() => { gaugeArmed = true; renderHero(); }, 1400);
 
   /* Aanpak: voortgangslijn en actieve stappen */
   const steps = document.querySelector("[data-steps]");
@@ -605,6 +626,88 @@
       window.addEventListener("scroll", () => { renderDeck(); kick(); }, { passive: true });
     }
     window.addEventListener("resize", () => { measureDeck(); renderDeck(); });
+  }
+
+  /* Afsluiting: vanuit de vraag splitsen twee lijnen zich naar de twee routes */
+  const routes = document.querySelector("[data-routes]");
+  if (routes) {
+    const ctaCard = routes.closest(".cta-card");
+    const fork = routes.querySelector("[data-fork]");
+    const routeCards = [...routes.querySelectorAll("[data-route]")];
+    const keys = routeCards.map((card) => card.dataset.route);
+    const part = (cls, key) => (fork ? fork.querySelector(`.${cls}.r-${key}`) : null);
+    const node = fork ? fork.querySelector(".fork-node") : null;
+    let lengths = [];
+
+    const buildFork = () => {
+      if (!fork || fork.getBoundingClientRect().width === 0) return;
+      const fr = fork.getBoundingClientRect();
+      const w = fr.width;
+      const h = fr.height;
+      const mid = w / 2;
+      fork.setAttribute("viewBox", `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
+      if (node) { node.setAttribute("cx", mid.toFixed(1)); node.setAttribute("cy", "5"); }
+      lengths = keys.map((key, i) => {
+        const r = routeCards[i].getBoundingClientRect();
+        const x = r.left + r.width / 2 - fr.left;
+        const d = `M${mid.toFixed(1)} 5 C${mid.toFixed(1)} ${(h * 0.62).toFixed(1)} ${x.toFixed(1)} ${(h * 0.3).toFixed(1)} ${x.toFixed(1)} ${(h - 2).toFixed(1)}`;
+        const line = part("fork-line", key);
+        const flow = part("fork-flow", key);
+        const end = part("fork-end", key);
+        if (flow) flow.setAttribute("d", d);
+        if (end) { end.setAttribute("cx", x.toFixed(1)); end.setAttribute("cy", (h - 2).toFixed(1)); }
+        if (!line) return 0;
+        line.setAttribute("d", d);
+        const length = line.getTotalLength();
+        line.style.strokeDasharray = `${length.toFixed(1)} ${length.toFixed(1)}`;
+        return length;
+      });
+    };
+
+    const renderRoutes = () => {
+      const vh = window.innerHeight;
+      const top = routes.getBoundingClientRect().top;
+      let q = motionOk ? clamp((vh * 0.95 - top) / (vh * 0.42)) : 1;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) q = 1;
+      const f = ease(clamp(q / 0.7));
+      keys.forEach((key, i) => {
+        const line = part("fork-line", key);
+        if (line && lengths[i]) line.style.strokeDashoffset = (lengths[i] * (1 - f)).toFixed(1);
+      });
+      routes.classList.toggle("is-drawn", f >= 0.999);
+      // Een kaart komt binnen zodra de lijn hem bereikt (of, onder elkaar op mobiel, zodra hij in beeld is)
+      const forkShown = fork && fork.getBoundingClientRect().height > 0;
+      routeCards.forEach((card) => {
+        const inView = card.getBoundingClientRect().top < vh * 0.9;
+        card.classList.toggle("is-on", q >= 1 || (inView && (!forkShown || f > 0.8)));
+      });
+    };
+
+    // De gekozen route licht op in de kop, de lijn en de achtergrond
+    const setFocus = (key) => {
+      if (!ctaCard) return;
+      if (key) ctaCard.dataset.focus = key;
+      else delete ctaCard.dataset.focus;
+    };
+    for (const card of routeCards) {
+      card.addEventListener("pointerenter", (event) => { if (event.pointerType !== "touch") setFocus(card.dataset.route); });
+      card.addEventListener("pointerleave", () => setFocus(null));
+      card.addEventListener("focusin", () => setFocus(card.dataset.route));
+      card.addEventListener("focusout", () => setFocus(null));
+    }
+
+    let routeTick = false;
+    const onRoutes = () => {
+      if (routeTick) return;
+      routeTick = true;
+      requestAnimationFrame(() => { routeTick = false; renderRoutes(); });
+    };
+    buildFork();
+    renderRoutes();
+    window.addEventListener("scroll", onRoutes, { passive: true });
+    window.addEventListener("resize", () => { buildFork(); renderRoutes(); });
+    window.addEventListener("load", () => { buildFork(); renderRoutes(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildFork(); renderRoutes(); });
   }
 
   /* Jaartal */
