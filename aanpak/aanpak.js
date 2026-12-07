@@ -25,95 +25,25 @@
     });
   };
 
-  /* Opening: losse signalen zweven rond en landen tijdens het scrollen netjes in een raster */
+  /* Opening: signalen komen tijdens het scrollen een voor een binnen, zoals de kaarten op de homepage */
   const hero = document.querySelector("[data-untangle]");
-  const vis = hero ? hero.querySelector("[data-untangle-vis]") : null;
-  if (hero && vis) {
+  if (hero) {
     const header = document.querySelector("[data-header]");
     const cue = hero.querySelector("[data-ut-cue]");
-    const allChips = [...vis.querySelectorAll("[data-ut-chip]")];
-    // Startplekken verspreid over het vlak: [x, y, draaiing], x en y als fractie van de vrije ruimte
-    const scatterWide = [[0.04, 0.12, -9], [0.3, 0.7, 7], [0.5, 0.02, -6], [0.7, 0.62, 8], [0.92, 0.14, -5], [0.12, 0.88, 5]];
-    const scatterNarrow = [[0.0, 0.06, -8], [1.0, 0.22, 7], [0.06, 0.78, 6], [0.96, 0.92, -6]];
-    const GAP = 14;
-    let W = 0;
-    let H = 0;
-    let cw = 230;
-    let chips = [];
-    let s = motionOk ? 0 : 1;
-    let visible = true;
-    let raf = 0;
-
-    // Landen met een klein beetje doorveren
-    const land = (t) => {
-      const c1 = 1.25;
-      const c3 = c1 + 1;
-      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-    };
-
-    const measure = () => {
-      W = vis.clientWidth;
-      H = vis.clientHeight;
-      chips = allChips.filter((chip) => chip.offsetParent !== null);
-      const cols = W < 560 ? 2 : 3;
-      cw = Math.min(240, (W - GAP * (cols - 1)) / cols);
-      vis.style.setProperty("--cw", `${cw.toFixed(1)}px`);
-      vis.classList.add("is-ready");
-    };
-
-    const draw = (time) => {
-      const n = chips.length;
-      const cols = W < 560 ? 2 : 3;
-      const rows = Math.ceil(n / cols);
-      const scatter = W < 560 ? scatterNarrow : scatterWide;
-      chips.forEach((chip, i) => {
-        const ch = chip.offsetHeight;
-        const gridW = cols * cw + (cols - 1) * GAP;
-        const gridH = rows * ch + (rows - 1) * GAP;
-        const ex = (W - gridW) / 2 + (i % cols) * (cw + GAP);
-        const ey = (H - gridH) / 2 + Math.floor(i / cols) * (ch + GAP);
-        const [fx, fy, rot] = scatter[i] || scatter[0];
-        const sx = fx * Math.max(W - cw, 0);
-        const sy = fy * Math.max(H - ch, 0);
-        const c = clamp((s - 0.06 - i * 0.08) / 0.38);
-        const e = c >= 1 ? 1 : land(c);
-        const bob = motionOk ? Math.sin(time / 950 + i * 1.7) * 6 * (1 - c) : 0;
-        const x = sx + (ex - sx) * e;
-        const y = sy + (ey - sy) * e + bob;
-        chip.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(rot * (1 - Math.min(e, 1))).toFixed(2)}deg)`;
-        chip.classList.toggle("is-placed", c >= 1);
-      });
-    };
-
-    const progress = () => {
-      if (!motionOk) return 1;
+    const chips = [...hero.querySelectorAll("[data-ut-chip]")];
+    renders.push(() => {
+      if (!motionOk) return;
       const rect = hero.getBoundingClientRect();
       const headerH = header ? header.offsetHeight : 0;
       const total = hero.offsetHeight - (window.innerHeight - headerH);
-      return clamp(clamp((headerH - rect.top) / Math.max(total, 1)) / 0.85);
-    };
-
-    const loop = (time) => {
-      raf = 0;
-      s = progress();
-      if (cue) cue.style.opacity = String(1 - clamp(s / 0.08));
-      draw(time);
-      if (visible && motionOk) raf = requestAnimationFrame(loop);
-    };
-
-    measure();
-    draw(performance.now());
-    window.addEventListener("resize", () => { measure(); draw(performance.now()); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); draw(performance.now()); });
-    if (motionOk) {
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver((entries) => {
-          visible = entries.some((entry) => entry.isIntersecting);
-          if (visible && !raf) raf = requestAnimationFrame(loop);
-        }).observe(hero);
-      }
-      raf = requestAnimationFrame(loop);
-    }
+      const p = clamp((headerH - rect.top) / Math.max(total, 1));
+      chips.forEach((chip, i) => {
+        const t = ease(clamp((p - 0.03 - i * 0.09) / 0.18));
+        chip.style.setProperty("--t", t.toFixed(3));
+        chip.classList.toggle("is-done", t >= 0.999);
+      });
+      if (cue) cue.style.opacity = String(1 - clamp(p / 0.06));
+    });
   }
 
   /* Werkwijze: de meter loopt mee met de fasen */

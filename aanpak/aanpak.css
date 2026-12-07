@@ -34,7 +34,7 @@
 }
 
 .motion-ok .ap-hero {
-  height: 185vh;
+  height: 170vh;
 }
 
 .ap-sticky {
@@ -109,70 +109,49 @@ html:not(.motion-ok) .ap-stage {
   max-height: 380px;
 }
 
-.untangle:not(.is-ready) {
-  visibility: hidden;
-}
-
+/* Signalen: komen tijdens het scrollen een voor een binnen (--t van 0 tot 1) en zweven zacht */
 .ut-chip {
   position: absolute;
-  top: 0;
-  left: 0;
+  left: var(--x);
+  top: var(--y);
   z-index: 2;
+}
+
+.ut-inner {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 9px;
-  width: var(--cw, 230px);
-  padding: 11px 16px;
+  padding: 14px 22px 14px 16px;
   border-radius: 999px;
-  border: 1px dashed rgba(0, 16, 31, 0.22);
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--muted);
-  font-size: 14px;
+  border: 1px solid rgba(0, 16, 31, 0.06);
+  background: #fff;
+  color: var(--ink);
+  font-size: 15.5px;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(0, 16, 31, 0.05);
-  will-change: transform;
-  transition: border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+  box-shadow: 0 18px 40px rgba(0, 16, 31, 0.08), 0 2px 6px rgba(0, 16, 31, 0.04);
+  animation: float var(--f, 7s) ease-in-out infinite;
 }
 
 .ut-dot {
   flex: none;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #B4BBC4;
-  transition: background-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-/* Geland: strak, wit en in kleur */
-.ut-chip.is-placed {
-  border-style: solid;
-  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 12px 28px rgba(0, 16, 31, 0.08);
-  animation: ut-land 0.5s var(--ease);
-}
-
-.ut-chip.is-placed .ut-dot {
   background: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
-@keyframes ut-land {
-  0% { scale: 1; }
-  35% { scale: 1.05; }
-  100% { scale: 1; }
-}
-
 .motion-ok .ut-chip {
-  opacity: 0;
-  transition: opacity 0.6s ease calc(0.9s + var(--i, 0) * 0.12s), border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+  --t: 0;
+  opacity: var(--t);
+  translate: calc((1 - var(--t)) * var(--fx, 0px)) calc((1 - var(--t)) * var(--fy, 0px));
+  scale: calc(0.7 + var(--t) * 0.3);
+  filter: blur(calc((1 - var(--t)) * 10px));
 }
 
-.motion-ok .is-loaded .ut-chip {
-  opacity: 1;
+.motion-ok .ut-chip.is-done {
+  filter: none;
 }
 
 .ap-stage .scroll-cue {
@@ -1438,15 +1417,20 @@ html:not(.motion-ok) .road-card::after {
     height: max(220px, calc(100% - 430px));
   }
 
-  .ut-chip {
-    padding: 9px 10px;
-    font-size: 12.5px;
+  .ut-inner {
+    padding: 10px 14px 10px 11px;
+    font-size: 13px;
     gap: 7px;
   }
 
   .ut-chip:nth-child(n + 5) {
     display: none;
   }
+
+  .ut-chip:nth-child(1) { left: 0%; top: 6%; }
+  .ut-chip:nth-child(2) { left: auto; right: 0%; top: 28%; }
+  .ut-chip:nth-child(3) { left: 4%; top: 52%; }
+  .ut-chip:nth-child(4) { left: auto; right: 4%; top: 76%; }
 
   .stair-list {
     grid-template-columns: minmax(0, 1fr);
