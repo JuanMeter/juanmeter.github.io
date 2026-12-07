@@ -416,7 +416,7 @@
     update();
   }
 
-  /* Opening dienstenpagina: onderdelen vallen in het vlak, als in een vissenkom */
+  /* Opening dienstenpagina: onderdelen vallen in het vlak, als in water */
   const dropStage = document.querySelector("[data-drop-stage]");
   if (dropStage && motionOk && typeof Element.prototype.animate === "function") {
     const words = [...dropStage.querySelectorAll(".hero-title .word")];
@@ -466,30 +466,7 @@
           opacity: 1
         });
       }
-      return { list, duration: total * 1000, landing: fall * 1000 };
-    };
-
-    const bubbles = (el, count) => {
-      const stage = dropStage.getBoundingClientRect();
-      const r = el.getBoundingClientRect();
-      for (let i = 0; i < count; i++) {
-        const b = document.createElement("span");
-        b.className = "bubble";
-        const size = rand(5, 12);
-        b.style.width = `${size}px`;
-        b.style.height = `${size}px`;
-        b.style.left = `${r.left - stage.left + rand(0.15, 0.85) * r.width}px`;
-        b.style.top = `${r.top - stage.top + rand(0.1, 0.6) * r.height}px`;
-        dropStage.appendChild(b);
-        const rise = rand(50, 120);
-        const drift = rand(-14, 14);
-        b.animate([
-          { transform: "translate(0, 0) scale(0.6)", opacity: 0 },
-          { transform: `translate(${drift * 0.4}px, ${-rise * 0.3}px) scale(1)`, opacity: 0.9, offset: 0.25 },
-          { transform: `translate(${-drift * 0.3}px, ${-rise * 0.7}px) scale(1.05)`, opacity: 0.6, offset: 0.65 },
-          { transform: `translate(${drift}px, ${-rise}px) scale(1.15)`, opacity: 0 }
-        ], { duration: rand(1100, 1800), delay: rand(0, 220), easing: "ease-out" }).finished.then(() => b.remove());
-      }
+      return { list, duration: total * 1000 };
     };
 
     const run = () => {
@@ -502,9 +479,8 @@
         const y0 = -(r.top - stageTop + r.height + 40);
         const r0 = rand(5, heavy ? 10 : 14) * (Math.random() < 0.5 ? -1 : 1);
         const sway = rand(-18, 18);
-        const { list, duration, landing } = frames(y0, r0, sway, heavy);
+        const { list, duration } = frames(y0, r0, sway, heavy);
         el.animate(list, { duration, delay, easing: "linear", fill: "both" });
-        if (!isWord) setTimeout(() => bubbles(el, heavy ? 7 : 3), delay + landing);
         delay += isWord ? 70 : heavy ? 170 : 110;
         if (index === words.length) delay += 60;
       });

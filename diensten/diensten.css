@@ -1637,16 +1637,6 @@ body.theme-dark {
   z-index: 1;
 }
 
-.bubble {
-  position: absolute;
-  z-index: 2;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.06) 62%);
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
 /* ------------------------------------------------------------------ */
 /* Productvlakken: onderdelen bouwen zich op zodra het vlak in beeld komt */
 /* ------------------------------------------------------------------ */
