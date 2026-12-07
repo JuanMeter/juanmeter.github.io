@@ -1851,6 +1851,19 @@ ol {
   filter: none;
 }
 
+/* De meter komt pas binnen als je gaat scrollen, samen met de kaarten */
+.motion-ok .gauge-card {
+  --t: 0;
+  opacity: var(--t);
+  translate: 0 calc((1 - var(--t)) * 140px);
+  scale: calc(0.86 + var(--t) * 0.14);
+  filter: blur(calc((1 - var(--t)) * 8px));
+}
+
+.motion-ok .gauge-card.is-done {
+  filter: none;
+}
+
 .logo-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

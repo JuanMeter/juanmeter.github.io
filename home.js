@@ -90,7 +90,7 @@
     { name: "Meterwise Advisory", line: "Maak verantwoord AI-gebruik onderdeel van je organisatie.", open: 1, h: "84%" }
   ];
   let currentPhase = -1;
-  // De naald zwaait pas uit zodra de meter in beeld is gekomen
+  // De naald zwaait pas uit zodra de meter helemaal in beeld is
   let gaugeArmed = !motionOk;
 
   const setGauge = (value) => {
@@ -180,7 +180,15 @@
       if (secondButton) secondButton.style.opacity = narrowNow && lift > 0 ? String(clamp(1 - lift * 2)) : "";
       scene.style.transform = `translate3d(0, ${(plan.scene * lift).toFixed(1)}px, 0)`;
     }
-    if (gaugeCard) gaugeCard.style.transform = `translate3d(0, ${((1 - lift) * 40).toFixed(1)}px, 0)`;
+    if (gaugeCard) {
+      gaugeCard.style.transform = `translate3d(0, ${((1 - lift) * 40).toFixed(1)}px, 0)`;
+      // De meter komt binnen met de eerste kaarten; daarna zwaait de naald uit
+      const gt = ease(clamp((p - 0.02) / 0.18));
+      gaugeCard.style.setProperty("--t", gt.toFixed(3));
+      gaugeCard.classList.toggle("is-done", gt >= 0.999);
+      if (gt > 0.85) gaugeArmed = true;
+      else if (gt < 0.05) gaugeArmed = false;
+    }
 
     // Kaarten: elk een eigen moment
     for (const card of cards) {
@@ -201,9 +209,6 @@
 
     if (cue) cue.style.opacity = String(1 - clamp(p / 0.06));
   };
-
-  // Na de intro zwaait de naald naar zijn plek
-  if (!gaugeArmed) setTimeout(() => { gaugeArmed = true; renderHero(); }, 1400);
 
   /* Aanpak: voortgangslijn en actieve stappen */
   const steps = document.querySelector("[data-steps]");
