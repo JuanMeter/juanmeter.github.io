@@ -416,6 +416,126 @@
     update();
   }
 
+  /* Opening dienstenpagina: onderdelen vallen in het vlak, als in een vissenkom */
+  const dropStage = document.querySelector("[data-drop-stage]");
+  if (dropStage && motionOk && typeof Element.prototype.animate === "function") {
+    const words = [...dropStage.querySelectorAll(".hero-title .word")];
+    const order = [
+      ...dropStage.querySelectorAll(".tag[data-drop]"),
+      ...words,
+      ...dropStage.querySelectorAll(".media-lead[data-drop]"),
+      ...dropStage.querySelectorAll(".assurances [data-drop]"),
+      ...dropStage.querySelectorAll(".media-cards [data-drop]")
+    ];
+    const rand = (min, max) => min + Math.random() * (max - min);
+
+    // Vallen met zwaartekracht, afremmen in 'water', dan gedempt nadeinen
+    const frames = (y0, r0, sway, heavy) => {
+      const fall = 0.38 + Math.min(Math.abs(y0) / 1700, 0.34);
+      const settle = heavy ? 1.5 : 1.15;
+      const total = fall + settle;
+      const speed = (2 * Math.abs(y0)) / fall;
+      const after = Math.min(speed * (heavy ? 0.1 : 0.075), heavy ? 360 : 240);
+      const w = heavy ? 8.5 : 10.5;
+      const z = 0.3;
+      const wd = w * Math.sqrt(1 - z * z);
+      const list = [];
+      const steps = 44;
+      for (let i = 0; i <= steps; i++) {
+        const t = (total * i) / steps;
+        let y;
+        let r;
+        let x;
+        if (t <= fall) {
+          const u = t / fall;
+          y = y0 * (1 - u * u);
+          r = r0 * (1 - 0.25 * u);
+          x = sway * Math.sin(u * Math.PI);
+        } else {
+          const k = t - fall;
+          const decay = Math.exp(-z * w * k);
+          y = (after / wd) * decay * Math.sin(wd * k);
+          r = r0 * 0.75 * decay * Math.cos(wd * k);
+          x = sway * 0.35 * decay * Math.sin(wd * k * 0.6);
+        }
+        if (i === steps) { y = 0; r = 0; x = 0; }
+        list.push({
+          offset: i / steps,
+          transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${r.toFixed(2)}deg)`,
+          visibility: "visible",
+          opacity: 1
+        });
+      }
+      return { list, duration: total * 1000, landing: fall * 1000 };
+    };
+
+    const bubbles = (el, count) => {
+      const stage = dropStage.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("span");
+        b.className = "bubble";
+        const size = rand(5, 12);
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${r.left - stage.left + rand(0.15, 0.85) * r.width}px`;
+        b.style.top = `${r.top - stage.top + rand(0.1, 0.6) * r.height}px`;
+        dropStage.appendChild(b);
+        const rise = rand(50, 120);
+        const drift = rand(-14, 14);
+        b.animate([
+          { transform: "translate(0, 0) scale(0.6)", opacity: 0 },
+          { transform: `translate(${drift * 0.4}px, ${-rise * 0.3}px) scale(1)`, opacity: 0.9, offset: 0.25 },
+          { transform: `translate(${-drift * 0.3}px, ${-rise * 0.7}px) scale(1.05)`, opacity: 0.6, offset: 0.65 },
+          { transform: `translate(${drift}px, ${-rise}px) scale(1.15)`, opacity: 0 }
+        ], { duration: rand(1100, 1800), delay: rand(0, 220), easing: "ease-out" }).finished.then(() => b.remove());
+      }
+    };
+
+    const run = () => {
+      const stageTop = dropStage.getBoundingClientRect().top;
+      let delay = 120;
+      order.forEach((el, index) => {
+        const heavy = el.getAttribute("data-drop") === "heavy";
+        const isWord = el.classList.contains("word");
+        const r = el.getBoundingClientRect();
+        const y0 = -(r.top - stageTop + r.height + 40);
+        const r0 = rand(5, heavy ? 10 : 14) * (Math.random() < 0.5 ? -1 : 1);
+        const sway = rand(-18, 18);
+        const { list, duration, landing } = frames(y0, r0, sway, heavy);
+        el.animate(list, { duration, delay, easing: "linear", fill: "both" });
+        if (!isWord) setTimeout(() => bubbles(el, heavy ? 7 : 3), delay + landing);
+        delay += isWord ? 70 : heavy ? 170 : 110;
+        if (index === words.length) delay += 60;
+      });
+    };
+
+    const ready = document.fonts && document.fonts.ready
+      ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))])
+      : Promise.resolve();
+    ready.then(() => requestAnimationFrame(run));
+  }
+
+  /* Productvlakken: diepte tijdens het scrollen */
+  const panels = [...document.querySelectorAll(".product[data-glow]")];
+  if (panels.length && motionOk) {
+    let queued = false;
+    const depth = () => {
+      queued = false;
+      const vh = window.innerHeight;
+      for (const panel of panels) {
+        const r = panel.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        const sp = clamp((vh - r.top) / (vh + r.height)) - 0.5;
+        panel.style.setProperty("--sp", sp.toFixed(3));
+      }
+    };
+    window.addEventListener("scroll", () => {
+      if (!queued) { queued = true; requestAnimationFrame(depth); }
+    }, { passive: true });
+    depth();
+  }
+
   /* Jaartal */
   for (const el of document.querySelectorAll("[data-year]")) {
     el.textContent = String(new Date().getFullYear());
