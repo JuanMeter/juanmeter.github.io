@@ -453,11 +453,12 @@ ol {
   width: 350px;
   padding: 24px 24px 22px;
   border-radius: 34px;
+  border: 1px solid rgba(0, 16, 31, 0.06);
   background:
-    radial-gradient(120% 70% at 50% 22%, color-mix(in srgb, var(--gc) 30%, transparent), transparent 62%),
-    linear-gradient(180deg, #0A2033, var(--ink) 60%);
-  color: #fff;
-  box-shadow: 0 40px 80px rgba(0, 16, 31, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    radial-gradient(110% 60% at 50% 26%, color-mix(in srgb, var(--gc) 9%, transparent), transparent 64%),
+    #fff;
+  color: var(--ink);
+  box-shadow: 0 30px 70px rgba(0, 16, 31, 0.12), 0 2px 6px rgba(0, 16, 31, 0.04);
   transition: --gc 0.8s ease;
   will-change: transform;
 }
@@ -477,7 +478,7 @@ ol {
 }
 
 .gauge-label {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -508,7 +509,7 @@ ol {
 
 .g-ticks {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.28);
+  stroke: rgba(0, 16, 31, 0.22);
   stroke-width: 1.6;
   stroke-linecap: round;
 }
@@ -520,7 +521,7 @@ ol {
 }
 
 .g-track {
-  stroke: rgba(255, 255, 255, 0.09);
+  stroke: var(--bg);
 }
 
 .g-seg {
@@ -530,7 +531,7 @@ ol {
 }
 
 .g-seg.s1 {
-  stroke: #5B83FF;
+  stroke: var(--blue);
   stroke-dashoffset: calc(100 - var(--f1, 0) * 100);
 }
 
@@ -540,7 +541,7 @@ ol {
 }
 
 .g-seg.s3 {
-  stroke: #22C55E;
+  stroke: var(--green-bright);
   stroke-dashoffset: calc(100 - var(--f3, 0) * 100);
 }
 
@@ -555,7 +556,7 @@ ol {
   transform-box: view-box;
   transform-origin: 120px 120px;
   animation: needle-idle 2.8s ease-in-out infinite alternate;
-  fill: #fff;
+  fill: var(--ink);
 }
 
 .g-pin {
@@ -583,7 +584,7 @@ ol {
 .g-line {
   max-width: 250px;
   margin: 4px auto 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.4;
 }
@@ -609,7 +610,7 @@ ol {
   margin-top: 16px;
   padding: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg);
 }
 
 .g-steps li {
@@ -619,7 +620,7 @@ ol {
   gap: 6px;
   min-height: 32px;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--muted);
   font-size: 12.5px;
   font-weight: 600;
   transition: background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
@@ -633,18 +634,18 @@ ol {
   transition: transform 0.4s var(--ease);
 }
 
-.g-steps .c-blue { --sc: #5B83FF; }
+.g-steps .c-blue { --sc: var(--blue); }
 .g-steps .c-orange { --sc: var(--orange); }
-.g-steps .c-green { --sc: #22C55E; }
+.g-steps .c-green { --sc: var(--green-bright); }
 
 .g-steps li.is-done {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
 }
 
 .g-steps li.is-active {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc) 70%, transparent);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(0, 16, 31, 0.08), inset 0 0 0 1px color-mix(in srgb, var(--sc) 55%, transparent);
 }
 
 .g-steps li.is-active i {
