@@ -107,7 +107,7 @@
   bottom: 28px;
   width: 76px;
   aspect-ratio: 1;
-  background: url("assets/favicon.svg") center / contain no-repeat;
+  background: url("assets/favicon.svg?v=20261208-logo") center / contain no-repeat;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.24));
 }
 

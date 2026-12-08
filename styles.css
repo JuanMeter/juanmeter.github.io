@@ -81,9 +81,9 @@ a {
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: auto;
+  height: 36px;
+  margin-right: 9px;
 }
 
 .nav-links {

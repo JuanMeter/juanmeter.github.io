@@ -119,6 +119,7 @@ select {
 
 .meeting-brand img {
   display: block;
+  margin-right: 9px;
   object-fit: contain;
 }
 

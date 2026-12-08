@@ -905,8 +905,8 @@ html:not(.motion-ok) .dl {
 }
 
 .dcore img {
-  width: 38px;
-  height: auto;
+  width: auto;
+  height: 44px;
   margin-bottom: 10px;
 }
 
