@@ -134,23 +134,69 @@
     const parts = [copyTag, copyTitle, copyLead, copyActions, scene].filter(Boolean);
     const saved = parts.map((el) => el.style.transform);
     parts.forEach((el) => { el.style.transform = "none"; });
+    const narrow = window.innerWidth < 700;
     const base = inner.getBoundingClientRect().top;
     const top = (el) => el.getBoundingClientRect().top - base;
-    const scale = window.innerWidth < 700 ? 0.72 : 0.6;
+    const available = stage.clientHeight - (base - stage.getBoundingClientRect().top);
+
+    // Beginstand: op hoge schermen staat de tekst iets boven het midden van het vlak
+    // in plaats van bovenaan, zodat de onderste helft niet leeg oogt.
+    inner.style.paddingTop = "";
+    let extraPad = 0;
+    if (!narrow && copyActions) {
+      const pad = parseFloat(getComputedStyle(inner).paddingTop) || 0;
+      const copyH = top(copyActions) + copyActions.offsetHeight - pad;
+      const centred = Math.round((available - copyH) / 2 - 32);
+      if (centred > pad) {
+        extraPad = centred - pad;
+        inner.style.paddingTop = `${centred}px`;
+      }
+    }
+
+    const scale = narrow ? 0.72 : 0.6;
     const titleTop = top(copyTitle);
     const titleH = copyTitle.offsetHeight;
     const startTop = copyTag ? top(copyTag) : titleTop;
-    const narrow = window.innerWidth < 700;
-    const actionsTarget = startTop + titleH * scale + (narrow ? 26 : 18);
+    // De eindstand rekent vanaf de gewone bovenmarge, niet vanaf de extra ruimte
+    const finalStart = startTop - extraPad;
     const firstButton = copyActions ? copyActions.querySelector(".pill-button") : null;
     const actionsH = copyActions ? (narrow && firstButton ? firstButton.offsetHeight : copyActions.offsetHeight) : 0;
-    const sceneTarget = actionsTarget + actionsH + 28;
+    const titleBottom = finalStart + titleH * scale;
+    const leadH = copyLead ? copyLead.offsetHeight : 0;
+
+    // Eindstand: kop klein, knoppen en scène eronder. Op hogere schermen blijft de
+    // introtekst staan en komt de rest van de ruimte boven en onder, zodat het vlak
+    // niet half leeg blijft.
+    const sceneH = scene.offsetHeight;
+    const bottomRoom = narrow ? 28 : 44;
+    const layout = (withLead, grow = 1) => {
+      const leadTop = titleBottom + 16;
+      const actionsTop = withLead ? leadTop + leadH + 24 : titleBottom + (narrow ? 26 : 18);
+      const sceneTop = actionsTop + actionsH + (narrow ? 28 : 36);
+      return { leadTop, actionsTop, sceneTop, free: available - (sceneTop + sceneH * grow) - bottomRoom };
+    };
+    let final = layout(false);
+    const keepLead = Boolean(copyLead) && !narrow && final.free >= leadH + 40;
+    if (keepLead) final = layout(true);
+    // Op grote, hoge schermen groeit de scène iets mee (hooguit 12%)
+    // en houdt aan de zijkanten minstens 24px ruimte tot de rand van het vlak.
+    const halfW = scene.offsetWidth / 2;
+    const reach = [...scene.querySelectorAll("[data-card], [data-gauge]")].reduce((max, el) =>
+      Math.max(max, Math.abs(el.offsetLeft - halfW), Math.abs(el.offsetLeft + el.offsetWidth - halfW)), halfW);
+    const sideRoom = (stage.clientWidth / 2 - 24) / reach;
+    const grow = window.innerWidth >= 1200
+      ? Math.min(1.12, sideRoom, Math.max(1, 1 + (final.free - 120) / 900))
+      : 1;
+    if (grow > 1) final = layout(keepLead, grow);
+    const shift = Math.max(0, final.free / 2);
     plan = {
       scale,
-      title: startTop - titleTop,
-      lead: copyLead ? -(top(copyLead) - startTop) * 0.4 : 0,
-      actions: copyActions ? actionsTarget - top(copyActions) : 0,
-      scene: sceneTarget - top(scene)
+      keepLead,
+      grow,
+      title: finalStart + shift - titleTop,
+      lead: copyLead ? (keepLead ? final.leadTop + shift - top(copyLead) : -(top(copyLead) - startTop) * 0.4) : 0,
+      actions: copyActions ? final.actionsTop + shift - top(copyActions) : 0,
+      scene: final.sceneTop + shift - top(scene)
     };
     parts.forEach((el, i) => { el.style.transform = saved[i]; });
   };
@@ -174,11 +220,12 @@
       if (copyActions) copyActions.style.transform = `translate3d(0, ${(plan.actions * lift).toFixed(1)}px, 0)`;
       if (copyLead) {
         copyLead.style.transform = `translate3d(0, ${(plan.lead * lift).toFixed(1)}px, 0)`;
-        copyLead.style.opacity = lift > 0 ? String(clamp(1 - lift * 1.6)) : "";
+        copyLead.style.opacity = lift > 0 && !plan.keepLead ? String(clamp(1 - lift * 1.6)) : "";
       }
       if (copyTag) copyTag.style.opacity = lift > 0 ? String(clamp(1 - lift * 2.2)) : "";
       if (secondButton) secondButton.style.opacity = narrowNow && lift > 0 ? String(clamp(1 - lift * 2)) : "";
-      scene.style.transform = `translate3d(0, ${(plan.scene * lift).toFixed(1)}px, 0)`;
+      scene.style.transformOrigin = "50% 0";
+      scene.style.transform = `translate3d(0, ${(plan.scene * lift).toFixed(1)}px, 0) scale(${(1 + (plan.grow - 1) * lift).toFixed(4)})`;
     }
     if (gaugeCard) {
       gaugeCard.style.transform = `translate3d(0, ${((1 - lift) * 40).toFixed(1)}px, 0)`;
