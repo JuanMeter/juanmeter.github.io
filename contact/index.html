@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Meterwise</title>
   <meta name="description" content="Neem rechtstreeks contact op met Meterwise voor een korte vraag, of plan een aparte kennismaking over jouw organisatie en AI-vraagstuk.">
-  <meta name="theme-color" content="#F4EEE6">
+  <meta name="theme-color" content="#F2F3F5">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="Meterwise">
@@ -13,139 +13,211 @@
   <meta property="og:description" content="Direct contact voor een korte vraag. Een aparte intake voor een inhoudelijke kennismaking.">
   <meta property="og:url" content="https://meterwise.nl/contact/">
   <meta property="og:image" content="https://meterwise.nl/assets/og-meterwise-logo.jpg">
+  <link rel="canonical" href="https://meterwise.nl/contact/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/og-meterwise-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20260810-cosmic">
-  <link rel="stylesheet" href="../pages.css?v=20260810-cosmic">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home.css?v=20261208-contact">
+  <link rel="stylesheet" href="contact.css?v=20261208-contact">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
-<body class="detail-page page-contact">
-  <a class="skip-link" href="#main-content">Ga naar hoofdinhoud</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="site-grain" aria-hidden="true"></div>
+<body class="page-contact">
+  <a class="skip-link" href="#inhoud">Ga naar hoofdinhoud</a>
 
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Hoofdnavigatie">
-      <a class="brand" href="/" aria-label="Meterwise home">
-        <img src="../assets/favicon.svg" alt="" class="brand-mark">
+  <header class="site-header" data-header>
+    <div class="shell header-bar">
+      <a class="brand" href="../" aria-label="Meterwise, naar de homepage">
+        <img src="../assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
         <span>Meter<span>wise</span></span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false">
-        <span></span><span></span>
+      <nav class="site-nav" id="site-nav" aria-label="Hoofdnavigatie" data-menu>
+        <a href="../">Over Meterwise</a>
+        <a href="../diensten/">Diensten</a>
+        <a href="../aanpak/">Aanpak</a>
+        <a href="../voor-wie/">Voor wie</a>
+        <a href="../ai-act/">AI Act</a>
+        <a href="./" aria-current="page">Contact</a>
+        <a class="nav-cta-mobile" href="../kennismaking/">Plan kennismaking</a>
+      </nav>
+      <a class="pill-button header-cta" href="../kennismaking/">Plan kennismaking</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="sr-only" data-menu-label>Menu openen</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
       </button>
-      <div class="nav-links" data-nav-links>
-        <a href="/">Over Meterwise</a>
-        <a href="/diensten/">Diensten</a>
-        <a href="/aanpak/">Aanpak</a>
-        <a href="/voor-wie/">Voor wie</a>
-        <a href="/ai-act/">AI Act</a>
-        <a href="/contact/" aria-current="page">Contact</a>
-        <a class="nav-cta" href="/kennismaking/">Plan kennismaking</a>
-      </div>
-    </nav>
+    </div>
   </header>
 
-  <main id="main-content">
-    <section class="contact-hero">
-      <div class="contact-orbit contact-orbit-one" aria-hidden="true"></div>
-      <div class="contact-orbit contact-orbit-two" aria-hidden="true"></div>
-      <div class="container contact-hero-grid">
-        <div class="contact-copy reveal">
-          <div class="breadcrumb"><a href="/">Over Meterwise</a><span>/</span><span>Contact</span></div>
-          <p class="eyebrow">Rechtstreeks contact</p>
-          <h1>Een korte lijn voor een heldere vraag.</h1>
-          <p class="contact-lead">
-            Heb je een concrete vraag over Meterwise, een dienst of een mogelijke samenwerking? Stuur dan rechtstreeks een e-mail. Je bericht komt persoonlijk bij Meterwise terecht.
-          </p>
-          <a class="button primary" href="mailto:meterwise@outlook.com?subject=Contact%20via%20meterwise.nl">Stuur een e-mail</a>
-        </div>
+  <main id="inhoud">
 
-        <aside class="contact-card reveal" aria-label="Contactgegevens Meterwise">
-          <div class="contact-card-head">
-            <span class="contact-status"><i aria-hidden="true"></i> Direct bereikbaar</span>
-            <img src="../assets/favicon.svg" alt="" width="58" height="58">
+    <!-- Opening: kop links, rechts een bericht dat zichzelf schrijft en via een korte lijn aankomt -->
+    <section class="shell ct-hero" aria-labelledby="page-title">
+      <div class="ct-stage">
+        <div class="stage-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+
+        <div class="ct-copy">
+          <p class="tag" data-intro style="--d: 0"><span class="live-dot" aria-hidden="true"></span>Direct bereikbaar</p>
+          <h1 id="page-title" class="hero-title" data-split>
+            <span class="line l1">Een korte lijn</span>
+            <span class="line l2">voor een heldere</span>
+            <span class="line l2">vraag.</span>
+          </h1>
+          <p class="ct-lead" data-intro style="--d: 4">Heb je een concrete vraag over Meterwise, een dienst of een mogelijke samenwerking? Stuur dan rechtstreeks een e-mail. Je bericht komt persoonlijk bij Meterwise terecht.</p>
+          <div class="ct-actions" data-intro style="--d: 5">
+            <a class="pill-button dark" href="mailto:meterwise@outlook.com?subject=Contact%20via%20meterwise.nl">Stuur een e-mail</a>
+            <button class="pill-button copy-pill" type="button" data-copy="meterwise@outlook.com">
+              <span class="copy-icon" aria-hidden="true">
+                <svg class="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>
+                <svg class="i-done" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg>
+              </span>
+              <span class="copy-text" data-copy-label>meterwise@outlook.com</span>
+            </button>
           </div>
-          <dl class="contact-details">
-            <div>
-              <dt>E-mail</dt>
-              <dd><a href="mailto:meterwise@outlook.com">meterwise@outlook.com</a></dd>
-            </div>
-            <div>
-              <dt>Gevestigd in</dt>
-              <dd>Appingedam, Groningen</dd>
-            </div>
-            <div>
-              <dt>Website</dt>
-              <dd><a href="https://meterwise.nl/">meterwise.nl</a></dd>
-            </div>
-          </dl>
-          <p class="contact-card-note">Geen algemeen loket: je vraag wordt persoonlijk gelezen en beantwoord.</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section contact-routes" aria-labelledby="contact-routes-title">
-      <div class="container">
-        <div class="section-heading contact-heading reveal">
-          <p class="eyebrow">Kies de juiste route</p>
-          <h2 id="contact-routes-title">Contact en kennismaken zijn bewust gescheiden.</h2>
-          <p class="section-text">Zo kun je een korte vraag snel stellen, terwijl een inhoudelijke kennismaking meteen met de juiste context wordt voorbereid.</p>
+          <p class="ct-note" data-intro style="--d: 6">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>
+            Geen algemeen loket: je vraag wordt persoonlijk gelezen en beantwoord.
+          </p>
         </div>
 
-        <div class="contact-route-grid">
-          <article class="contact-route-card contact-route-mail reveal">
-            <span class="contact-route-index">01</span>
-            <div>
-              <p class="eyebrow">Contact opnemen</p>
-              <h3>Voor een korte of concrete vraag.</h3>
-              <p>Denk aan een vraag over de werkwijze, beschikbaarheid, een dienst of een mogelijke samenwerking. Je schrijft zelf een e-mail vanuit je eigen mailomgeving.</p>
+        <figure class="mail-scene" data-intro style="--d: 6" data-mail>
+          <figcaption class="sr-only">Voorbeeld: een korte vraag per e-mail die rechtstreeks bij Meterwise binnenkomt.</figcaption>
+          <div class="mail-card" aria-hidden="true">
+            <div class="mail-head">
+              <span class="mail-kicker"><span class="mk-dot"></span>Nieuw bericht</span>
+              <span class="mail-ex">Voorbeeld</span>
             </div>
-            <a class="button secondary" href="mailto:meterwise@outlook.com?subject=Vraag%20aan%20Meterwise">Mail Meterwise</a>
-          </article>
+            <div class="mail-row"><span>Aan</span><b>meterwise@outlook.com</b></div>
+            <div class="mail-row"><span>Onderwerp</span><b class="mail-subject" data-mail-subject>Vraag over Meterwise Insight</b></div>
+            <p class="mail-body"><span data-mail-body>Hoi, past Meterwise Insight bij een organisatie van ongeveer veertig medewerkers? We gebruiken vooral Copilot en ChatGPT.</span><i class="caret"></i></p>
+            <div class="mail-foot">
+              <span class="mail-hint">Vanuit je eigen mailomgeving</span>
+              <span class="send-btn"><span class="send-label">Verstuur</span><span class="send-done">Verstuurd</span>
+                <svg viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="mail-line" aria-hidden="true"><span class="ml-track"></span><span class="ml-env"></span></div>
+          <div class="inbox-chip" aria-hidden="true">
+            <img src="../assets/favicon.svg" alt="" width="26" height="27">
+            <span class="ic-text"><b>Meterwise</b><small>Komt persoonlijk binnen</small></span>
+            <span class="ic-read"><svg viewBox="0 0 24 24"><path d="m3.5 12.5 3.5 3.5 6.5-7"/><path d="m10.5 15.5.5.5 9-9.5"/></svg>Gelezen</span>
+          </div>
+        </figure>
+      </div>
+    </section>
 
-          <article class="contact-route-card contact-route-meeting reveal">
-            <span class="contact-route-index">02</span>
-            <div>
-              <p class="eyebrow">Kennismaking plannen</p>
-              <h3>Voor een organisatievraagstuk dat context verdient.</h3>
-              <p>Deel vooraf het onderwerp, de organisatieomvang, het gewenste startmoment en je toelichting. Zo begint het gesprek inhoudelijk en gericht.</p>
-            </div>
-            <a class="button primary" href="/kennismaking/">Start de intake</a>
-          </article>
+    <!-- Twee routes: korte vraag of kennismaking -->
+    <section class="section shell" id="routes" aria-labelledby="routes-title">
+      <div class="ct-head">
+        <div>
+          <p class="tag">Kies de juiste route</p>
+          <h2 id="routes-title" data-fill>Contact en kennismaken zijn <span class="fa-orange">bewust gescheiden.</span></h2>
         </div>
+        <p class="section-lead" data-reveal>Zo kun je een korte vraag snel stellen, terwijl een inhoudelijke kennismaking meteen met de juiste context wordt voorbereid.</p>
+      </div>
+
+      <div class="route-grid">
+        <article class="route-card c-green" data-reveal data-glow data-live style="--i: 0">
+          <div class="rv rv-line" aria-hidden="true">
+            <span class="rv-node you"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.1-3.4 3.8-5 7-5s5.9 1.6 7 5"/></svg><small>Jouw mailbox</small></span>
+            <span class="rv-track"><span class="rv-fill"></span><span class="rv-env"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg></span></span>
+            <span class="rv-node mw"><img src="../assets/favicon.svg" alt="" width="26" height="27"><small>Meterwise</small></span>
+            <span class="rv-pop">Persoonlijk gelezen</span>
+          </div>
+          <p class="route-label">Contact opnemen</p>
+          <h3>Voor een korte of concrete vraag.</h3>
+          <p>Denk aan een vraag over de werkwijze, beschikbaarheid, een dienst of een mogelijke samenwerking. Je schrijft zelf een e-mail vanuit je eigen mailomgeving.</p>
+          <a class="pill-button" href="mailto:meterwise@outlook.com?subject=Vraag%20aan%20Meterwise">Mail Meterwise</a>
+        </article>
+
+        <article class="route-card c-orange" data-reveal data-glow data-live style="--i: 1">
+          <div class="rv rv-intake" aria-hidden="true">
+            <ol class="rv-fields">
+              <li style="--f: 0"><span class="rf-label">Onderwerp</span><span class="rf-value">Meterwise Insight</span><span class="rf-check"></span></li>
+              <li style="--f: 1"><span class="rf-label">Organisatieomvang</span><span class="rf-value">51–250 medewerkers</span><span class="rf-check"></span></li>
+              <li style="--f: 2"><span class="rf-label">Startmoment</span><span class="rf-value">Binnen 1–3 maanden</span><span class="rf-check"></span></li>
+              <li style="--f: 3"><span class="rf-label">Toelichting</span><span class="rf-value rf-lines"><i></i><i></i></span><span class="rf-check"></span></li>
+            </ol>
+            <span class="rv-progress"><span></span></span>
+          </div>
+          <p class="route-label">Kennismaking plannen</p>
+          <h3>Voor een organisatievraagstuk dat context verdient.</h3>
+          <p>Deel vooraf het onderwerp, de organisatieomvang, het gewenste startmoment en je toelichting. Zo begint het gesprek inhoudelijk en gericht.</p>
+          <a class="pill-button dark" href="../kennismaking/">Start de intake</a>
+        </article>
       </div>
     </section>
 
-    <section class="contact-privacy">
-      <div class="container contact-privacy-inner reveal">
-        <span aria-hidden="true">i</span>
-        <p><strong>Goed om te weten.</strong> Gegevens uit een kennismakingsaanvraag worden alleen gebruikt om over die aanvraag contact op te nemen. Voor algemene vragen kun je altijd rechtstreeks mailen.</p>
+    <!-- Afsluiting: gegevens op een donker vlak -->
+    <section class="section shell" id="gegevens" aria-labelledby="gegevens-title">
+      <div class="ct-panel" data-reveal data-glow>
+        <div class="cp-blobs" aria-hidden="true"><span></span><span></span></div>
+
+        <div class="cp-main">
+          <p class="tag dark">Contactgegevens</p>
+          <h2 id="gegevens-title" class="sr-only">Contactgegevens</h2>
+          <a class="cp-mail" href="mailto:meterwise@outlook.com">
+            <span class="cp-mail-text">meterwise@<wbr>outlook.com</span>
+          </a>
+          <div class="cp-actions">
+            <a class="pill-button light" href="mailto:meterwise@outlook.com?subject=Contact%20via%20meterwise.nl">Stuur een e-mail</a>
+            <button class="pill-button ghost copy-pill" type="button" data-copy="meterwise@outlook.com">
+              <span class="copy-icon" aria-hidden="true">
+                <svg class="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>
+                <svg class="i-done" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></svg>
+              </span>
+              <span class="copy-text" data-copy-label>Kopieer e-mailadres</span>
+            </button>
+          </div>
+        </div>
+
+        <dl class="cp-facts">
+          <div class="cp-fact" data-reveal style="--i: 1">
+            <dt>Gevestigd in</dt>
+            <dd>Appingedam, Groningen</dd>
+            <dd class="cp-clock" data-clock hidden>Daar is het nu <time data-clock-time>10:00</time></dd>
+          </div>
+          <div class="cp-fact" data-reveal style="--i: 2">
+            <dt>Website</dt>
+            <dd><a href="https://meterwise.nl/">meterwise.nl</a></dd>
+          </div>
+          <div class="cp-fact cp-privacy" data-reveal style="--i: 3">
+            <dt>Goed om te weten</dt>
+            <dd>Gegevens uit een kennismakingsaanvraag worden alleen gebruikt om over die aanvraag contact op te nemen. Voor algemene vragen kun je altijd rechtstreeks mailen.</dd>
+          </div>
+        </dl>
       </div>
     </section>
+
+    <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
   </main>
 
-  <button class="back-to-top" type="button" aria-label="Terug naar boven" data-back-to-top><span aria-hidden="true">↑</span></button>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <a class="brand footer-brand" href="/"><img src="../assets/favicon.svg" alt="" class="brand-mark"><span>Meter<span>wise</span></span></a>
-      <p>© <span id="year"></span> Meterwise. Alle rechten voorbehouden.</p>
-      <div class="footer-links">
-        <a href="/">Over Meterwise</a>
-        <a href="/diensten/">Diensten</a>
-        <a href="/aanpak/">Aanpak</a>
-        <a href="/voor-wie/">Voor wie</a>
-        <a href="/ai-act/">AI Act</a>
-        <a href="/contact/" aria-current="page">Contact</a>
-        <a href="/algemene-voorwaarden/">Algemene voorwaarden</a>
-        <a href="/privacyverklaring/">Privacyverklaring</a>
+  <footer class="site-footer shell">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../" aria-label="Meterwise, naar de homepage">
+          <img src="../assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
+          <span>Meter<span>wise</span></span>
+        </a>
+        <p>AI-governance en -strategie vanuit Appingedam, Groningen.</p>
       </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Over Meterwise</a>
+        <a href="../diensten/">Diensten</a>
+        <a href="../aanpak/">Aanpak</a>
+        <a href="../voor-wie/">Voor wie</a>
+        <a href="../ai-act/">AI Act</a>
+        <a href="./">Contact</a>
+        <a href="../algemene-voorwaarden/">Algemene voorwaarden</a>
+        <a href="../privacyverklaring/">Privacyverklaring</a>
+      </nav>
     </div>
+    <p class="footer-base">© <span data-year>2026</span> Meterwise. Alle rechten voorbehouden.</p>
   </footer>
 
-  <script src="../script.js?v=20260810-cosmic"></script>
+  <script src="../home.js?v=20261208-contact" defer></script>
+  <script src="contact.js?v=20261208-contact" defer></script>
 </body>
 </html>

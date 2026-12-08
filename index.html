@@ -3,453 +3,576 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grip op AI | Meterwise AI Governance</title>
+  <title>Meterwise | Grip op AI in je organisatie</title>
   <meta name="description" content="Meterwise brengt AI-gebruik, risico's en verantwoordelijkheden in kaart en vertaalt de AI Act naar praktische maatregelen voor je organisatie.">
-  <meta name="theme-color" content="#FF4F18">
+  <meta name="theme-color" content="#F2F3F5">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="Meterwise">
-  <meta property="og:title" content="Meterwise · AI governance &amp; strategy">
-  <meta property="og:description" content="Intelligentie met controle">
+  <meta property="og:title" content="Meterwise · Intelligentie. Met controle.">
+  <meta property="og:description" content="Maak AI-gebruik in je organisatie zichtbaar, beheersbaar en aantoonbaar.">
   <meta property="og:url" content="https://meterwise.nl/">
   <meta property="og:image" content="https://meterwise.nl/assets/og-meterwise-logo.jpg">
   <meta property="og:image:width" content="1667">
   <meta property="og:image:height" content="1667">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://meterwise.nl/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="mask-icon" href="assets/favicon.svg" color="#FF4F18">
-  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/og-meterwise-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260813-moon-panorama-v2">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css?v=20261207-aanpak">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
-<body>
-  <a class="skip-link" href="#main-content">Ga naar hoofdinhoud</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="site-grain" aria-hidden="true"></div>
+<body class="home">
+  <a class="skip-link" href="#inhoud">Ga naar hoofdinhoud</a>
 
-  <section class="landing-intro" aria-label="Meterwise introductie" data-landing-intro>
-    <div class="landing-stage" data-landing-stage>
-      <div class="landing-space" aria-hidden="true">
-        <picture class="landing-earth">
-          <img src="assets/landing-space/earth-cutout-1700.png" alt="" width="1700" height="1700" fetchpriority="high">
-        </picture>
-
-        <picture class="landing-moon">
-          <source media="(max-width: 700px)" srcset="assets/landing-space/apollo17-surface-cutout-1800.png">
-          <img src="assets/landing-space/apollo17-surface-cutout-3600.png" alt="" width="3600" height="1263" fetchpriority="high">
-        </picture>
-
-        <span class="landing-vignette"></span>
-      </div>
-
-      <div class="landing-copy">
-        <p class="landing-kicker">Meterwise · AI governance & strategy</p>
-        <p class="landing-title" aria-label="Intelligentie met controle">
-          <span>Intelligentie.</span>
-          <span>Met controle.</span>
-        </p>
-        <p class="landing-lead">AI beheersbaar. Beslissingen aantoonbaar.</p>
-      </div>
-
-      <div class="landing-index" aria-hidden="true">
-        <span>AI governance</span>
-        <span>Strategy</span>
-        <span>Compliance</span>
-        <span>ISO/IEC 42001</span>
-      </div>
-
-      <a class="landing-scroll" href="#top">
-        <span>Scroll om binnen te gaan</span>
-        <i aria-hidden="true"></i>
-      </a>
-    </div>
-  </section>
-
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Hoofdnavigatie">
-      <a class="brand" href="/" aria-label="Meterwise home">
-        <img src="assets/favicon.svg" alt="" class="brand-mark">
+  <header class="site-header" data-header>
+    <div class="shell header-bar">
+      <a class="brand" href="./" aria-label="Meterwise, naar de homepage">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
         <span>Meter<span>wise</span></span>
       </a>
-
-      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false">
-        <span></span>
-        <span></span>
+      <nav class="site-nav" id="site-nav" aria-label="Hoofdnavigatie" data-menu>
+        <a href="./" aria-current="page">Over Meterwise</a>
+        <a href="diensten/">Diensten</a>
+        <a href="aanpak/">Aanpak</a>
+        <a href="voor-wie/">Voor wie</a>
+        <a href="ai-act/">AI Act</a>
+        <a href="contact/">Contact</a>
+        <a class="nav-cta-mobile" href="kennismaking/">Plan kennismaking</a>
+      </nav>
+      <a class="pill-button header-cta" href="kennismaking/">Plan kennismaking</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="sr-only" data-menu-label>Menu openen</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
       </button>
-
-      <div class="nav-links" data-nav-links>
-        <a href="/" aria-current="page">Over Meterwise</a>
-        <a href="/diensten/">Diensten</a>
-        <a href="/aanpak/">Aanpak</a>
-        <a href="/voor-wie/">Voor wie</a>
-        <a href="/ai-act/">AI Act</a>
-        <a href="/contact/">Contact</a>
-        <a class="nav-cta" href="/kennismaking/">Plan kennismaking</a>
-      </div>
-    </nav>
+    </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero section">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Praktische AI-governance</p>
-          <h1 class="hero-title"><span>Maak AI</span><span>zichtbaar,</span><span>beheersbaar</span><span>en aantoonbaar.</span></h1>
-          <p class="hero-text">
-            Je medewerkers gebruiken ChatGPT, Copilot en andere AI-toepassingen. Maar weet je welke informatie
-            daarin wordt verwerkt, wie verantwoordelijk is en welke afspraken gelden? Meterwise brengt AI-gebruik,
-            risico's en verantwoordelijkheden in kaart en vertaalt de AI Act naar praktische maatregelen.
-          </p>
+  <main id="inhoud">
 
-          <div class="hero-actions">
-            <a class="button primary" href="/kennismaking/?onderwerp=governance-scan">Start de AI Governance Scan</a>
-            <a class="button secondary" href="/aanpak/">Bekijk onze aanpak</a>
-          </div>
+    <!-- Hero: vastgezet tijdens scrollen; kaarten komen één voor één binnen -->
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <div class="hero-sticky">
+        <div class="stage shell" data-stage>
+          <div class="stage-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+          <div class="stage-inner" data-stage-inner>
+            <div class="hero-copy">
+              <p class="tag" data-intro style="--d: 0"><span class="live-dot" aria-hidden="true"></span>AI-governance voor organisaties</p>
+              <h1 id="hero-title" class="hero-title" data-split>
+                <span class="line l1">Intelligentie.</span>
+                <span class="line l2">Met controle.</span>
+              </h1>
+              <p class="hero-lead" data-intro style="--d: 4">Je medewerkers gebruiken ChatGPT, Copilot, Claude en Gemini. Meterwise brengt in kaart wat er gebeurt, wie verantwoordelijk is en welke regels gelden.</p>
+              <div class="hero-actions" data-intro style="--d: 5">
+                <a class="pill-button dark" href="kennismaking/?onderwerp=insight">Start met Meterwise Insight</a>
+                <a class="pill-button" href="#aanpak">Bekijk de aanpak</a>
+              </div>
+            </div>
 
-          <div class="trust-row" aria-label="Kernpunten">
-            <span>Online gestart. Persoonlijk beoordeeld.</span>
-            <span>Inzicht binnen 10 werkdagen</span>
-            <span>Geen automatische checklist</span>
+            <div class="scene" role="img" aria-label="Meterwise-meter die tijdens het scrollen oploopt van Insight via Control naar Advisory, omringd door kaarten over AI-gebruik, risico, beleid en volwassenheid" data-scene>
+              <div class="gauge-card" data-gauge>
+                <div class="gauge-top">
+                  <p class="gauge-label">Grip op AI</p>
+                  <span class="gauge-dot" aria-hidden="true"></span>
+                </div>
+                <svg class="gauge" viewBox="0 0 240 132" aria-hidden="true">
+                  <path class="g-ticks" d="M14.0 120.0L6.0 120.0M15.7 92.0L11.8 91.0M28.2 67.0L21.3 63.0M43.6 43.6L40.8 40.8M67.0 28.2L63.0 21.3M92.0 15.7L91.0 11.8M120.0 14.0L120.0 6.0M148.0 15.7L149.0 11.8M173.0 28.2L177.0 21.3M196.4 43.6L199.2 40.8M211.8 67.0L218.7 63.0M224.3 92.0L228.2 91.0M226.0 120.0L234.0 120.0"/>
+                  <path class="g-track" d="M24 120A96 96 0 0 1 216 120"/>
+                  <path class="g-seg s1" pathLength="100" d="M24.00 120.00A96 96 0 0 1 69.84 38.15"/>
+                  <path class="g-seg s2" pathLength="100" d="M74.19 35.63A96 96 0 0 1 165.81 35.63"/>
+                  <path class="g-seg s3" pathLength="100" d="M170.16 38.15A96 96 0 0 1 216.00 120.00"/>
+                  <g class="g-needle">
+                    <g class="g-wobble">
+                      <path d="M116.6 120 120 36 123.4 120Z"/>
+                      <circle cx="120" cy="120" r="10"/>
+                      <circle class="g-pin" cx="120" cy="120" r="3.5"/>
+                    </g>
+                  </g>
+                </svg>
+                <div class="gauge-read" data-gauge-read>
+                  <p class="g-name" data-gauge-name>Meterwise Insight</p>
+                  <p class="g-line" data-gauge-line>Weet waar je staat.</p>
+                </div>
+                <ol class="g-steps">
+                  <li class="c-blue" data-gauge-step><i aria-hidden="true"></i>Insight</li>
+                  <li class="c-orange" data-gauge-step><i aria-hidden="true"></i>Control</li>
+                  <li class="c-green" data-gauge-step><i aria-hidden="true"></i>Advisory</li>
+                </ol>
+              </div>
+
+              <div class="float-card card-founder" data-card data-start="0.04" style="--fx: 140px; --fy: 60px">
+                <div class="float-inner" style="--f: 7s">
+                  <img src="assets/img/juan-meter-160.webp" alt="" width="56" height="56">
+                  <p><strong>Juan Meter</strong><span>Oprichter Meterwise, persoonlijk advies vanuit Groningen</span></p>
+                </div>
+              </div>
+
+              <div class="float-card card-tools" data-card data-start="0.1" style="--fx: -160px; --fy: 60px">
+                <div class="float-inner" style="--f: 9s">
+                  <p class="card-label">AI in gebruik</p>
+                  <div class="logo-row">
+                    <span><img src="assets/logos/chatgpt.webp" alt="" width="30" height="30"><small>ChatGPT</small></span>
+                    <span><img src="assets/logos/claude.webp" alt="" width="30" height="30"><small>Claude</small></span>
+                    <span><img src="assets/logos/gemini.webp" alt="" width="30" height="30"><small>Gemini</small></span>
+                    <span><img src="assets/logos/copilot.webp" alt="" width="30" height="30"><small>Copilot</small></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="float-card card-badge" data-card data-start="0.16" style="--fx: 60px; --fy: 40px">
+                <div class="float-inner" style="--f: 5.5s">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+              </div>
+
+              <div class="float-card card-chart" data-card data-start="0.24" style="--fx: -90px; --fy: 50px">
+                <div class="float-inner" style="--f: 7.5s">
+                  <p class="card-label">Governance-volwassenheid</p>
+                  <div class="bars" aria-hidden="true">
+                    <span style="--h: 38%"></span>
+                    <span style="--h: 52%"></span>
+                    <span style="--h: 46%" data-cycle-bar></span>
+                    <span style="--h: 70%"></span>
+                    <span style="--h: 62%"></span>
+                    <span style="--h: 88%" class="peak"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="float-card card-task" data-card data-start="0.32" style="--fx: 120px; --fy: -20px">
+                <div class="float-inner" style="--f: 6.5s">
+                  <span class="task-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+                  <p><strong>Risicoclassificatie</strong><span><span data-open>3</span> toepassingen te beoordelen</span></p>
+                </div>
+              </div>
+
+              <div class="float-card card-metric" data-card data-start="0.4" style="--fx: 220px; --fy: -40px">
+                <div class="float-inner" style="--f: 8s">
+                  <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+                  <p><span>AI-systemen in kaart</span><strong><span data-found>4</span> van 12</strong></p>
+                </div>
+              </div>
+
+              <div class="float-card card-check" data-card data-start="0.5" style="--fx: -200px; --fy: -40px">
+                <div class="float-inner" style="--f: 6s">
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M10 9h4M10 13h4"/></svg></span>
+                  <p><strong>AI-beleid vastgesteld</strong><span>Meterwise Control</span></p>
+                  <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+                </div>
+              </div>
+            </div>
           </div>
+          <div class="scroll-cue" aria-hidden="true" data-scroll-cue><span class="mouse"><span></span></span>Scroll en zie hoe het werkt</div>
         </div>
-
-        <aside class="cosmic-assembly reveal" aria-label="Van losse signalen naar een heldere koers" data-cosmic-assembly>
-          <div class="cosmic-scene">
-            <div class="cosmic-space" aria-hidden="true">
-              <span class="cosmic-stars stars-near"></span>
-              <span class="cosmic-stars stars-far"></span>
-              <span class="cosmic-orbit orbit-one"></span>
-              <span class="cosmic-orbit orbit-two"></span>
-              <span class="cosmic-horizon"></span>
-            </div>
-
-            <div class="cosmic-slogan">
-              <small>Intelligentie met controle</small>
-              <p class="cosmic-slogan-main"><span>AI onder controle.</span><strong>Ruimte voor vooruitgang.</strong></p>
-              <p class="cosmic-caption">Heldere kaders geven mensen en technologie de ruimte om verantwoord vooruit te bewegen.</p>
-            </div>
-
-            <span class="cosmic-rock rock-a" aria-hidden="true" data-from-x="290" data-from-y="-390" data-from-r="38" data-to-r="-7" data-from-scale="0.72"><picture><source srcset="assets/cosmic/rock-01-hd.webp" type="image/webp"><img src="assets/cosmic/rock-01-hd.png" alt="" width="1254" height="1254" fetchpriority="high"></picture></span>
-            <span class="cosmic-rock rock-b" aria-hidden="true" data-from-x="150" data-from-y="-320" data-from-r="-26" data-to-r="8" data-from-scale="0.70"><picture><source srcset="assets/cosmic/rock-02-hd.webp" type="image/webp"><img src="assets/cosmic/rock-02-hd.png" alt="" width="1537" height="1023" fetchpriority="high"></picture></span>
-            <span class="cosmic-rock rock-c" aria-hidden="true" data-from-x="270" data-from-y="-180" data-from-r="46" data-to-r="-12" data-from-scale="0.76"><picture><source srcset="assets/cosmic/rock-03-hd.webp" type="image/webp"><img src="assets/cosmic/rock-03-hd.png" alt="" width="1406" height="1119" fetchpriority="high"></picture></span>
-            <span class="cosmic-rock rock-d" aria-hidden="true" data-from-x="-250" data-from-y="-290" data-from-r="-36" data-to-r="13" data-from-scale="0.66"><picture><source srcset="assets/cosmic/rock-02-hd.webp" type="image/webp"><img src="assets/cosmic/rock-02-hd.png" alt="" width="1537" height="1023"></picture></span>
-            <span class="cosmic-rock rock-e" aria-hidden="true" data-from-x="130" data-from-y="-430" data-from-r="68" data-to-r="-17" data-from-scale="0.58"><picture><source srcset="assets/cosmic/rock-03-hd.webp" type="image/webp"><img src="assets/cosmic/rock-03-hd.png" alt="" width="1406" height="1119"></picture></span>
-            <span class="cosmic-rock rock-f" aria-hidden="true" data-from-x="-270" data-from-y="-150" data-from-r="-58" data-to-r="11" data-from-scale="0.62"><picture><source srcset="assets/cosmic/rock-01-hd.webp" type="image/webp"><img src="assets/cosmic/rock-01-hd.png" alt="" width="1254" height="1254"></picture></span>
-            <span class="cosmic-rock rock-g" aria-hidden="true" data-from-x="300" data-from-y="-70" data-from-r="86" data-to-r="-8" data-from-scale="0.52"><picture><source srcset="assets/cosmic/rock-03-hd.webp" type="image/webp"><img src="assets/cosmic/rock-03-hd.png" alt="" width="1406" height="1119"></picture></span>
-
-            <div class="cosmic-progress" aria-hidden="true">
-              <span>Verspreid</span>
-              <i><b></b></i>
-              <span>Gericht</span>
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <section class="section recognition" id="herkenbaar" data-recognition-orbit>
-      <div class="recognition-cosmos" aria-hidden="true">
-        <i class="recognition-moon moon-alpha" data-recognition-moon data-y="0.18" data-speed="1.02" data-phase="0.1"><picture><source srcset="assets/cosmic/moon-01.webp" type="image/webp"><img src="assets/cosmic/moon-01.png" alt="" width="1254" height="1254"></picture></i>
-        <i class="recognition-moon moon-beta" data-recognition-moon data-y="0.62" data-speed="0.82" data-phase="1.8"><picture><source srcset="assets/cosmic/rock-02-hd.webp" type="image/webp"><img src="assets/cosmic/rock-02-hd.png" alt="" width="1537" height="1023"></picture></i>
-        <i class="recognition-moon moon-gamma" data-recognition-moon data-y="0.38" data-speed="1.24" data-phase="3.4"><picture><source srcset="assets/cosmic/rock-03-hd.webp" type="image/webp"><img src="assets/cosmic/rock-03-hd.png" alt="" width="1406" height="1119"></picture></i>
-        <i class="recognition-moon moon-delta" data-recognition-moon data-y="0.78" data-speed="0.95" data-phase="4.7"><picture><source srcset="assets/cosmic/rock-01-hd.webp" type="image/webp"><img src="assets/cosmic/rock-01-hd.png" alt="" width="1254" height="1254"></picture></i>
-      </div>
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Herkent je organisatie dit?</p>
-          <h2>AI wordt al gebruikt. De grip groeit niet altijd mee.</h2>
-          <p class="section-text">De behoefte aan governance begint vaak bij alledaagse vragen die nog geen duidelijke eigenaar hebben.</p>
-        </div>
-
-        <div class="recognition-grid">
-          <article class="recognition-item reveal"><span>01</span><p>Medewerkers gebruiken AI zonder duidelijke afspraken.</p></article>
-          <article class="recognition-item reveal"><span>02</span><p>Er is geen volledig overzicht van gebruikte AI-toepassingen.</p></article>
-          <article class="recognition-item reveal"><span>03</span><p>Vertrouwelijke informatie wordt mogelijk in openbare AI-tools ingevoerd.</p></article>
-          <article class="recognition-item reveal"><span>04</span><p>Het is onduidelijk wie verantwoordelijk is voor AI.</p></article>
-          <article class="recognition-item reveal"><span>05</span><p>AI-functies van leveranciers zijn nog niet aantoonbaar beoordeeld.</p></article>
-          <article class="recognition-item reveal"><span>06</span><p>Niemand weet precies welke AI Act-verplichtingen relevant zijn.</p></article>
-        </div>
-
-        <div class="recognition-conclusion reveal">
-          <p>Wanneer één of meer situaties herkenbaar zijn, is het tijd om AI-governance praktisch in te richten.</p>
-          <a class="text-link" href="/voor-wie/">Bekijk wanneer Meterwise past <span aria-hidden="true">→</span></a>
+    <!-- Overgang: gestapelde kaarten die schermvullend worden -->
+    <section class="deck" aria-label="Van verspreid AI-gebruik naar overzicht" data-deck>
+      <div class="deck-sticky">
+        <div class="deck-back b2" aria-hidden="true"></div>
+        <div class="deck-back b1" aria-hidden="true"></div>
+        <div class="deck-card">
+          <div class="deck-scene" aria-hidden="true">
+            <span class="deck-stars"></span>
+            <img class="deck-ground" src="assets/img/lunar-horizon-2800.webp" srcset="assets/img/lunar-horizon-1400.webp 1400w, assets/img/lunar-horizon-2800.webp 2800w" sizes="110vw" alt="" width="2800" height="982" loading="lazy" decoding="async">
+          </div>
+          <div class="deck-copy">
+            <p class="tag deck-tag"><span class="live-dot" aria-hidden="true"></span>AI in je organisatie</p>
+            <div class="deck-lines">
+              <p class="deck-line" data-deck-a><span>Overal AI.</span> <span class="dim">Nergens overzicht?</span></p>
+              <p class="deck-line" data-deck-b><span class="dim">Meterwise brengt</span> <span>het in kaart.</span></p>
+            </div>
+          </div>
+          <div class="deck-field" aria-hidden="true" data-deck-field>
+            <span class="tile" data-tile><img src="assets/logos/chatgpt.webp" alt="" width="34" height="34"><small>ChatGPT</small><i class="ok"></i></span>
+            <span class="tile" data-tile><img src="assets/logos/claude.webp" alt="" width="34" height="34"><small>Claude</small><i class="ok"></i></span>
+            <span class="tile" data-tile><img src="assets/logos/gemini.webp" alt="" width="34" height="34"><small>Gemini</small><i class="ok"></i></span>
+            <span class="tile" data-tile><img src="assets/logos/copilot.webp" alt="" width="34" height="34"><small>Copilot</small><i class="ok"></i></span>
+            <span class="tile" data-tile><b class="gi c-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></b><small>HR-software</small><i class="ok"></i></span>
+            <span class="tile" data-tile><b class="gi c-orange"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></b><small>Chatbot</small><i class="ok"></i></span>
+            <span class="tile" data-tile><b class="gi c-green"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></b><small>CRM-analyse</small><i class="ok"></i></span>
+            <span class="tile" data-tile><b class="gi c-blue"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></b><small>Transcriptie</small><i class="ok"></i></span>
+          </div>
+          <span class="deck-shade" aria-hidden="true"></span>
         </div>
       </div>
     </section>
 
-    <section class="section urgency" id="waarom-nu">
-      <div class="container urgency-grid">
-        <article class="act-explainer reveal" data-act-grid>
-          <canvas class="act-grid-canvas" data-act-grid-canvas aria-hidden="true"></canvas>
-          <p class="eyebrow">De AI Act eenvoudig uitgelegd</p>
-          <h2>De regels raken meer dan alleen technologiebedrijven.</h2>
-          <p>
-            De AI Act bevat regels voor organisaties die AI ontwikkelen, aanbieden of gebruiken. Welke verplichtingen
-            gelden, hangt af van de toepassing, het risiconiveau en de rol van je organisatie. Ook bij bestaande tools
-            kunnen kennis, menselijk toezicht, transparantie en zorgvuldige beoordeling relevant zijn.
-          </p>
-          <a class="text-link" href="/ai-act/">Bekijk de praktische AI Act-uitleg <span aria-hidden="true">→</span></a>
+    <!-- De rest van de pagina schuift als een vel over de kaart heen -->
+    <div class="sheet">
+    <!-- Doorlopende band met AI-toepassingen -->
+    <section class="marquee-section" aria-label="Welke AI Meterwise in kaart brengt">
+      <p class="marquee-title">Overzicht over alle AI in je organisatie, van chatbots tot leveranciersfuncties</p>
+      <div class="marquee" data-marquee>
+        <ul class="marquee-track">
+          <li><img src="assets/logos/chatgpt.webp" alt="" width="22" height="22">ChatGPT</li>
+          <li><img src="assets/logos/copilot.webp" alt="" width="22" height="22">Microsoft Copilot</li>
+          <li><img src="assets/logos/claude.webp" alt="" width="22" height="22">Claude</li>
+          <li><img src="assets/logos/gemini.webp" alt="" width="22" height="22">Gemini</li>
+          <li><span class="dot o" aria-hidden="true"></span>AI in HR-software</li>
+          <li><span class="dot b" aria-hidden="true"></span>AI in je CRM</li>
+          <li><span class="dot g" aria-hidden="true"></span>Chatbots op je website</li>
+          <li><span class="dot o" aria-hidden="true"></span>Transcriptietools</li>
+          <li><span class="dot b" aria-hidden="true"></span>Beeldgeneratie</li>
+          <li><span class="dot g" aria-hidden="true"></span>AI-functies van leveranciers</li>
+          <li><span class="dot o" aria-hidden="true"></span>Eigen modellen</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Herkenning -->
+    <section class="section shell" id="herkenbaar" aria-labelledby="signals-title">
+      <div class="section-head center" data-reveal>
+        <p class="tag">Herkent je organisatie dit?</p>
+        <h2 id="signals-title"><span class="soft">AI wordt al gebruikt.</span> De grip groeit niet altijd mee.</h2>
+      </div>
+      <div class="signal-grid">
+        <article class="card signal" data-reveal data-tilt style="--i: 0">
+          <span class="icon-tile c-orange" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></span>
+          <p>Medewerkers gebruiken AI zonder duidelijke afspraken.</p>
         </article>
+        <article class="card signal" data-reveal data-tilt style="--i: 1">
+          <span class="icon-tile c-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <p>Er is geen volledig overzicht van de AI-toepassingen die in gebruik zijn.</p>
+        </article>
+        <article class="card signal" data-reveal data-tilt style="--i: 2">
+          <span class="icon-tile c-green" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <p>Vertrouwelijke informatie komt mogelijk in openbare AI-tools terecht.</p>
+        </article>
+        <article class="card signal" data-reveal data-tilt style="--i: 3">
+          <span class="icon-tile c-orange" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+          <p>Het is onduidelijk wie verantwoordelijk is voor AI.</p>
+        </article>
+        <article class="card signal" data-reveal data-tilt style="--i: 4">
+          <span class="icon-tile c-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg></span>
+          <p>AI-functies van leveranciers zijn nog niet aantoonbaar beoordeeld.</p>
+        </article>
+        <article class="card signal" data-reveal data-tilt style="--i: 5">
+          <span class="icon-tile c-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7h6L7 7ZM17 7l-3 7h6l-3-7Z"/></svg></span>
+          <p>Niemand weet precies welke AI Act-verplichtingen voor jullie gelden.</p>
+        </article>
+      </div>
+      <p class="section-foot" data-reveal>Herken je één of meer situaties? Dan is het tijd om AI-governance praktisch in te richten. <a class="text-link" href="voor-wie/">Bekijk wanneer Meterwise past</a></p>
+    </section>
 
-        <div class="urgency-copy reveal">
-          <p class="eyebrow">Waarom nu beginnen?</p>
-          <h2>Goed beheer begint vóórdat alles verplicht is.</h2>
-          <div class="reason-stack">
-            <article><span>01</span><div><h3>AI wordt al gebruikt</h3><p>Governance begint zodra medewerkers en systemen AI inzetten, niet pas bij een audit of incident.</p></div></article>
-            <article><span>02</span><div><h3>De eerste verplichtingen gelden al</h3><p>Sinds 2 februari 2025 moeten aanbieders en gebruiksverantwoordelijken aandacht besteden aan voldoende AI-geletterdheid.</p></div></article>
-            <article><span>03</span><div><h3>Voorbereiding kost tijd</h3><p>Een betrouwbaar register, duidelijk eigenaarschap, beleid en werkende controles ontstaan niet in één dag.</p></div></article>
+    <!-- Diensten -->
+    <section class="section shell" id="diensten" aria-labelledby="services-title">
+      <div class="section-head center" data-reveal>
+        <p class="tag">Diensten</p>
+        <h2 id="services-title"><span class="soft">Drie stappen</span> naar grip op AI.</h2>
+        <p class="section-lead">Begin waar je nu staat. Elke stap levert iets op waarmee je organisatie direct verder kan.</p>
+      </div>
+      <div class="service-grid">
+        <article class="card service c-blue" data-reveal data-tilt style="--i: 0">
+          <div class="svc-top">
+            <p class="service-step"><span>01</span> Inventarisatie en analyse</p>
+            <span class="level" role="img" aria-label="Stap 1 van 3"><i class="on"></i><i></i><i></i></span>
           </div>
-        </div>
+          <div class="svc-visual v-register" aria-hidden="true">
+            <span class="scanline"></span>
+            <span class="lt"><img src="assets/logos/chatgpt.webp" alt="" width="24" height="24"></span>
+            <span class="lt"><img src="assets/logos/claude.webp" alt="" width="24" height="24"></span>
+            <span class="lt"><img src="assets/logos/gemini.webp" alt="" width="24" height="24"></span>
+            <span class="lt"><img src="assets/logos/copilot.webp" alt="" width="24" height="24"></span>
+            <span class="vlabel">AI-register</span>
+          </div>
+          <h3>Meterwise Insight</h3>
+          <p class="service-promise">Weet waar je staat.</p>
+          <p class="service-desc">Een bedrijfskundige inventarisatie van het AI-gebruik in je organisatie: systemen, risico's, verantwoordelijkheden en relevante verplichtingen.</p>
+          <p class="service-result"><span>Je krijgt</span>Een AI-register, risicoprofiel en prioriteitenrapport.</p>
+          <a class="pill-button dark" href="kennismaking/?onderwerp=insight">Start met Insight</a>
+        </article>
+        <article class="card service c-orange" data-reveal data-tilt style="--i: 1">
+          <div class="svc-top">
+            <p class="service-step"><span>02</span> Governance en beheersing</p>
+            <span class="level" role="img" aria-label="Stap 2 van 3"><i class="on"></i><i class="on"></i><i></i></span>
+          </div>
+          <div class="svc-visual v-framework" aria-hidden="true">
+            <span class="layer l1">AI-beleid</span>
+            <span class="layer l2">Taken en verantwoordelijkheden</span>
+            <span class="layer l3">Beheersmaatregelen</span>
+            <span class="shield"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="vlabel">Framework</span>
+          </div>
+          <h3>Meterwise Control</h3>
+          <p class="service-promise">Krijg grip op AI.</p>
+          <p class="service-desc">Een adviestraject waarin we governancestructuur, AI-beleid, taken en verantwoordelijkheden en beheersmaatregelen voor je organisatie ontwerpen.</p>
+          <p class="service-result"><span>Je krijgt</span>Een AI-governanceframework, specifiek voor jouw organisatie.</p>
+          <a class="pill-button" href="diensten/#control">Ontdek Control</a>
+        </article>
+        <article class="card service c-green" data-reveal data-tilt style="--i: 2">
+          <div class="svc-top">
+            <p class="service-step"><span>03</span> Implementatie en maatwerk</p>
+            <span class="level" role="img" aria-label="Stap 3 van 3"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          </div>
+          <div class="svc-visual v-growth" aria-hidden="true">
+            <svg class="growth" viewBox="0 0 300 140" preserveAspectRatio="none">
+              <path class="area" d="M0 128 C40 120 60 108 90 100 S150 84 180 64 S240 40 300 14 L300 140 L0 140 Z"/>
+              <path class="line" d="M0 128 C40 120 60 108 90 100 S150 84 180 64 S240 40 300 14"/>
+            </svg>
+            <span class="pt p1"></span><span class="pt p2"></span><span class="pt p3"></span>
+            <span class="loop"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></span>
+            <span class="vlabel">Doorlopend geborgd</span>
+          </div>
+          <h3>Meterwise Advisory</h3>
+          <p class="service-promise">Maak verantwoord AI-gebruik onderdeel van je organisatie.</p>
+          <p class="service-desc">Begeleiding bij implementatie en borging, met juridische ondersteuning, AI-geletterdheid en periodieke risicobeoordelingen.</p>
+          <p class="service-result"><span>Je krijgt</span>Een governancestructuur die praktisch is ingericht en onderhouden blijft.</p>
+          <a class="pill-button" href="diensten/#advisory">Ontdek Advisory</a>
+        </article>
       </div>
     </section>
 
-    <section class="section services" id="diensten" data-services-spiral>
-      <canvas class="services-spiral-canvas" data-services-spiral-canvas aria-hidden="true"></canvas>
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Drie heldere producten</p>
-          <h2>Begin op het niveau dat nu past.</h2>
-          <p class="section-text">
-            Van een snelle eerste oriëntatie tot een governance-aanpak die blijvend onderdeel wordt van je organisatie.
-          </p>
-        </div>
-
-        <div class="cards">
-          <article class="service-card reveal">
-            <span class="card-number">01</span>
-            <h3>AI QuickScan</h3>
-            <p>Een compacte eerste spiegel van het huidige AI-gebruik, de belangrijkste aandachtspunten en de logische vervolgstap.</p>
-            <a href="/diensten/#quickscan">Ontdek de QuickScan</a>
-          </article>
-
-          <article class="service-card highlight reveal">
-            <span class="card-number">02 · Kernproduct</span>
-            <h3>AI Governance Scan</h3>
-            <p>Binnen tien werkdagen inzicht in AI-gebruik, gegevens, leveranciers, prioritaire risico's, eigenaarschap en concrete 30-, 60- en 90-dagenacties.</p>
-            <a href="/kennismaking/?onderwerp=governance-scan">Start de Governance Scan</a>
-          </article>
-
-          <article class="service-card reveal">
-            <span class="card-number">03</span>
-            <h3>AI Governance Program</h3>
-            <p>Maatwerkbegeleiding om rollen, beleid, processen en bewijs praktisch en blijvend te verankeren.</p>
-            <a href="/diensten/#governance-program">Ontdek het Governance Program</a>
-          </article>
-        </div>
-        <div class="section-actions reveal">
-          <a class="button secondary" href="/diensten/">Alle diensten en resultaten</a>
-        </div>
+    <!-- Aanpak: drie stappen met elk een eigen kleur en bewegend voorbeeld -->
+    <section class="section shell" id="aanpak" aria-labelledby="method-title">
+      <div class="section-head center" data-reveal>
+        <p class="tag">Aanpak</p>
+        <h2 id="method-title"><span class="soft">Van regels</span> naar afspraken die werken.</h2>
+        <p class="section-lead">De AI Act beschrijft wat je moet beheersen. Meterwise vertaalt dat in drie stappen naar eigenaarschap, processen, maatregelen en bewijs.</p>
       </div>
-    </section>
 
-    <section class="section process" id="aanpak">
-      <div class="container process-grid">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Van regels naar werkbare afspraken</p>
-          <h2>Een vertaalslag die in de praktijk werkt.</h2>
-          <p class="section-text">
-            De AI Act beschrijft wat organisaties moeten beheersen. Meterwise vertaalt dat naar duidelijk eigenaarschap, processen, maatregelen en bewijs.
-          </p>
-          <a class="text-link light-link" href="/aanpak/">Bekijk de volledige aanpak <span aria-hidden="true">→</span></a>
-        </div>
-
-        <div class="timeline reveal">
-          <div class="timeline-item">
-            <span>01</span>
-            <div>
+      <div class="steps-track" data-steps>
+        <div class="steps-rail" aria-hidden="true"><span data-rail-fill></span></div>
+        <ol class="step-cards">
+          <li class="step-card c-blue" data-reveal data-tilt data-step style="--i: 0">
+            <div class="step-visual scan" aria-hidden="true">
+              <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+              <span class="sweep"></span>
+              <span class="blip b1"><img src="assets/logos/chatgpt.webp" alt="" width="26" height="26"></span>
+              <span class="blip b2"><img src="assets/logos/claude.webp" alt="" width="26" height="26"></span>
+              <span class="blip b3"><img src="assets/logos/gemini.webp" alt="" width="26" height="26"></span>
+              <span class="blip b4"><img src="assets/logos/copilot.webp" alt="" width="26" height="26"></span>
+              <span class="visual-chip">AI-gebruik in kaart</span>
+            </div>
+            <div class="step-body">
+              <span class="step-badge">1</span>
               <h3>Inzicht</h3>
-              <p>Welke AI wordt gebruikt, met welk doel, door wie en met welke gegevens en leveranciers?</p>
+              <p>Welke AI wordt gebruikt, waarvoor, door wie en met welke gegevens en leveranciers?</p>
             </div>
-          </div>
-          <div class="timeline-item">
-            <span>02</span>
-            <div>
+          </li>
+          <li class="step-card c-orange" data-reveal data-tilt data-step style="--i: 1">
+            <div class="step-visual gauge" aria-hidden="true">
+              <svg viewBox="0 0 200 110">
+                <path class="arc-track" d="M20 100a80 80 0 0 1 160 0"/>
+                <path class="arc low" d="M20 100a80 80 0 0 1 36.6-67.2"/>
+                <path class="arc mid" d="M63 27.5a80 80 0 0 1 74 0"/>
+                <path class="arc high" d="M143.4 32.8A80 80 0 0 1 180 100"/>
+                <g class="needle"><path d="M100 100 100 34"/><circle cx="100" cy="100" r="7"/></g>
+              </svg>
+              <div class="risk-pills"><span class="p1">Minimaal</span><span class="p2">Beperkt</span><span class="p3">Hoog</span></div>
+            </div>
+            <div class="step-body">
+              <span class="step-badge">2</span>
               <h3>Beoordeling</h3>
-              <p>Welke risico's, rollen, mogelijke verplichtingen en bestuurlijke onduidelijkheden spelen?</p>
+              <p>Welke risico's, rollen en verplichtingen spelen er, en waar is eigenaarschap nog onduidelijk?</p>
             </div>
-          </div>
-          <div class="timeline-item">
-            <span>03</span>
-            <div>
+          </li>
+          <li class="step-card c-green" data-reveal data-tilt data-step style="--i: 2">
+            <div class="step-visual checklist" aria-hidden="true">
+              <ul>
+                <li class="k1"><span class="box"></span>AI-beleid</li>
+                <li class="k2"><span class="box"></span>Eigenaar per systeem</li>
+                <li class="k3"><span class="box"></span>Training AI-geletterdheid</li>
+                <li class="k4"><span class="box"></span>Incidentproces</li>
+              </ul>
+              <span class="progress"><span></span></span>
+            </div>
+            <div class="step-body">
+              <span class="step-badge">3</span>
               <h3>Inrichting</h3>
               <p>Welke afspraken, controles, trainingen en documenten zijn nodig om aantoonbaar grip te krijgen?</p>
             </div>
-          </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card wide evidence-card" data-reveal data-evidence>
+        <div class="evidence-head">
+          <h3>Elke bevinding toetsen we op vier niveaus.</h3>
+          <p>Niet alleen óf iets geregeld is, maar ook of het werkt en of je het kunt laten zien aan klanten, management of een auditor.</p>
         </div>
+        <ol class="levels">
+          <li><span class="node"></span><strong>Bestaat</strong><small>Er is een afspraak of maatregel.</small></li>
+          <li><span class="node"></span><strong>Toegewezen</strong><small>Iemand is eigenaar.</small></li>
+          <li><span class="node"></span><strong>Werkt</strong><small>Het wordt in de praktijk toegepast.</small></li>
+          <li><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><strong>Aantoonbaar</strong><small>Je kunt het laten zien.</small></li>
+        </ol>
+        <p class="evidence-link"><a class="text-link" href="aanpak/">Bekijk de volledige aanpak</a></p>
       </div>
     </section>
 
-    <section class="section governance-context">
-      <div class="container context-grid">
-        <article class="context-card is-dark reveal">
-          <p class="eyebrow">Beheers risico vóór problemen ontstaan</p>
-          <h2>Onbeheerst AI-gebruik heeft gevolgen.</h2>
-          <p>
-            Zonder overzicht en duidelijke afspraken kunnen medewerkers AI verschillend gebruiken. Dat vergroot het risico
-            op onbedoelde gegevensdeling, moeilijk uitlegbare beslissingen, leveranciersafhankelijkheid en onduidelijkheid over verantwoordelijkheid.
-          </p>
-          <p>Meterwise helpt dit beheersbaar te maken zonder angst als verkoopargument te gebruiken.</p>
+    <!-- AI Act -->
+    <section class="section shell" id="ai-act" aria-labelledby="act-title">
+      <div class="section-head center" data-reveal>
+        <p class="tag">AI Act</p>
+        <h2 id="act-title"><span class="soft">De AI Act raakt</span> meer dan techbedrijven.</h2>
+        <p class="section-lead">De regels gelden voor organisaties die AI ontwikkelen, aanbieden of gebruiken. Welke verplichtingen voor jou gelden, hangt af van de toepassing, het risiconiveau en je rol.</p>
+      </div>
+      <div class="card wide timeline-card" data-reveal>
+        <h3>Goed beheer begint vóórdat alles verplicht is.</h3>
+        <ol class="timeline" data-timeline>
+          <li class="is-past" data-date="2024-08-01"><time datetime="2024-08-01">aug 2024</time><p>De AI Act treedt in werking.</p></li>
+          <li class="is-past" data-date="2025-02-02"><time datetime="2025-02-02">feb 2025</time><p>Verboden AI-praktijken gelden. Organisaties ondersteunen de AI-geletterdheid van hun mensen.</p></li>
+          <li class="is-past" data-date="2026-08-02"><time datetime="2026-08-02">aug 2026</time><p>Transparantieregels gelden, bijvoorbeeld voor chatbots en door AI gemaakte content.</p></li>
+          <li class="now" data-now><span>Nu</span></li>
+          <li data-date="2027-12-02"><time datetime="2027-12-02">dec 2027</time><p>Regels voor hoog-risico-AI, zoals bij werving, onderwijs en kredietbeoordeling.</p></li>
+          <li data-date="2028-08-02"><time datetime="2028-08-02">aug 2028</time><p>Regels voor hoog-risico-AI in gereguleerde producten.</p></li>
+        </ol>
+        <p class="note">Inclusief de wijzigingen van juli 2026 (Verordening (EU) 2026/1744). Praktische oriëntatie, geen juridisch advies. <a class="text-link" href="ai-act/">Lees de AI Act-uitleg</a></p>
+      </div>
+      <div class="duo">
+        <article class="card" data-reveal style="--i: 0">
+          <h3>Onbeheerst AI-gebruik heeft gevolgen.</h3>
+          <p>Zonder overzicht en afspraken gebruikt iedereen AI op een eigen manier. Dat vergroot de kans op onbedoeld gedeelde gegevens, beslissingen die niemand kan uitleggen, afhankelijkheid van leveranciers en onduidelijkheid over verantwoordelijkheid.</p>
+          <p class="quiet">Meterwise maakt dat beheersbaar, zonder angst als verkoopargument.</p>
         </article>
-        <article class="context-card reveal">
-          <p class="eyebrow">AI Act en ISO/IEC 42001</p>
-          <h2>Van praktische governance naar structurele beheersing.</h2>
-          <p>
-            De AI Act is wetgeving. ISO/IEC 42001 is een vrijwillige norm voor het organiseren en voortdurend verbeteren
-            van AI-management. De norm kan structuur geven, maar certificering betekent niet automatisch dat een organisatie volledig aan de AI Act voldoet.
-          </p>
-          <a class="text-link" href="/diensten/#governance-program">Bekijk het AI Governance Program <span aria-hidden="true">→</span></a>
+        <article class="card" data-reveal style="--i: 1">
+          <h3>De AI Act en ISO/IEC 42001 zijn niet hetzelfde.</h3>
+          <p>De AI Act is wetgeving. ISO/IEC 42001 is een vrijwillige norm om AI-management te organiseren en te verbeteren. De norm geeft structuur, maar een certificaat betekent niet automatisch dat je aan de AI Act voldoet.</p>
+          <a class="text-link" href="diensten/#control">Bekijk Meterwise Control</a>
         </article>
       </div>
     </section>
 
-    <section class="section brand-system scan-output">
-      <div class="container brand-grid">
-        <div class="brand-panel reveal">
-          <p class="eyebrow">Concrete output</p>
-          <h2>Geen rapport voor de la. Wel besluiten en acties.</h2>
-          <p>
-            Iedere bevinding wordt bekeken op vier niveaus: bestaat het, is het toegewezen, werkt het en is het
-            aantoonbaar? Zo ontstaat een onderbouwd beeld dat bruikbaar is voor medewerkers, management en audit.
-          </p>
-        </div>
-
-        <div class="palette deliverables-grid reveal" aria-label="Resultaten van de AI Governance Scan">
-          <div><span>AI-register</span><small>Eigenaars, doelen, data, leveranciers en risicoprofielen op één plek.</small></div>
-          <div><span>Governance-score</span><small>Volwassenheid per beoordelingsgebied, inclusief onderbouwing.</small></div>
-          <div><span>Toprisico's</span><small>Prioritaire risico's en blokkerende tekortkomingen scherp in beeld.</small></div>
-          <div><span>90-dagenroadmap</span><small>Concrete verbeteracties voor de eerste 30, 60 en 90 dagen.</small></div>
-          <div><span>Readiness-advies</span><small>Een eerlijk advies over de relevantie van ISO/IEC 42001-readiness.</small></div>
-          <div><span>Managementbesluit</span><small>Heldere stuurinformatie voor prioriteiten, eigenaarschap en vervolg.</small></div>
+    <!-- Oprichter -->
+    <section class="section shell" id="over-meterwise" aria-labelledby="founder-title">
+      <div class="card wide founder">
+        <figure class="founder-photo" data-reveal>
+          <img src="assets/img/juan-meter-800.webp" alt="Juan Meter, oprichter van Meterwise" width="800" height="800" loading="lazy" decoding="async">
+        </figure>
+        <div class="founder-copy" data-reveal style="--i: 1">
+          <p class="tag">Over Meterwise</p>
+          <h2 id="founder-title"><span class="soft">Nuchtere AI-governance</span> vanuit Groningen.</h2>
+          <p class="section-lead">Meterwise is opgericht door Juan Meter, vanuit Appingedam. Die Groningse oorsprong zie je terug in de manier van werken: geen onnodig ingewikkelde rapporten, maar inzicht, werkbare afspraken en concrete verbetermaatregelen.</p>
+          <ul class="traits">
+            <li>Persoonlijk contact</li>
+            <li>Heldere uitleg</li>
+            <li>Praktische maatregelen</li>
+            <li>Geen onnodige documentatie</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section founder-section" id="over-meterwise">
-      <div class="container founder-grid">
-        <div class="founder-identity reveal">
-          <figure class="founder-photo">
-            <img src="assets/juan-meter.png" alt="Juan Meter, oprichter van Meterwise" width="1200" height="1200" loading="lazy" decoding="async">
-            <figcaption>
-              <strong>Juan Meter</strong>
-              <small>Oprichter · Appingedam, Groningen</small>
-            </figcaption>
-          </figure>
+    <!-- Voor wie -->
+    <section class="section shell" id="voor-wie" aria-labelledby="audience-title">
+      <div class="section-head center" data-reveal>
+        <p class="tag">Voor wie</p>
+        <h2 id="audience-title"><span class="soft">Voor organisaties</span> waar AI ertoe doet.</h2>
+        <p class="section-lead">Vooral als AI je klanten, producten, persoonsgegevens, kritieke processen of zakelijke verkoop raakt.</p>
+      </div>
+      <div class="audience-grid">
+        <article class="card" data-reveal style="--i: 0">
+          <p class="mini-label">Software en IT</p>
+          <h3>AI in producten en dienstverlening</h3>
+          <p>Voor SaaS-bedrijven, softwareleveranciers en IT-dienstverleners die AI ontwikkelen, integreren of bij klanten inzetten.</p>
+        </article>
+        <article class="card" data-reveal style="--i: 1">
+          <p class="mini-label">Data en mensen</p>
+          <h3>AI met gevoelige gegevens of impact</h3>
+          <p>Voor onder meer HR-tech, recruitment en zorgtechnologie, waar data, menselijke controle en uitlegbaarheid zwaar wegen.</p>
+        </article>
+        <article class="card" data-reveal style="--i: 2">
+          <p class="mini-label">Kritieke processen</p>
+          <h3>AI in operatie en besluitvorming</h3>
+          <p>Voor maakbedrijven en zakelijke dienstverleners die AI inzetten voor kwaliteit, planning, analyse of procesoptimalisatie.</p>
+        </article>
+      </div>
+      <p class="section-foot" data-reveal><a class="text-link" href="voor-wie/">Ontdek of Meterwise bij je past</a></p>
+    </section>
+
+    <!-- Veelgestelde vragen -->
+    <section class="section shell" id="veelgestelde-vragen" aria-labelledby="faq-title">
+      <div class="faq-layout">
+        <div class="section-head" data-reveal>
+          <p class="tag">Veelgestelde vragen</p>
+          <h2 id="faq-title"><span class="soft">Eerst duidelijkheid.</span> Dan pas een traject.</h2>
         </div>
-        <div class="founder-copy reveal">
-          <p class="eyebrow">Nuchtere AI-governance vanuit Groningen</p>
-          <h2>Duidelijk, persoonlijk en gericht op wat werkt.</h2>
-          <p>
-            Meterwise is opgericht door Juan Meter vanuit Appingedam. Die Groningse oorsprong past bij de manier van werken:
-            geen onnodig ingewikkelde rapporten, maar inzicht, werkbare afspraken en concrete verbetermaatregelen.
-          </p>
-          <div class="founder-values" aria-label="Kenmerken van de samenwerking">
-            <span>Persoonlijk contact</span><span>Heldere uitleg</span><span>Praktische maatregelen</span><span>Geen onnodige documentatie</span>
+        <div class="faq-list" data-reveal style="--i: 1">
+          <details>
+            <summary>Is Meterwise Insight een automatische checklist?</summary>
+            <p>Nee. De intake kan online starten, maar de analyse, beoordeling en bespreking worden persoonlijk uitgevoerd en afgestemd op de context van je organisatie.</p>
+          </details>
+          <details>
+            <summary>Moeten wij AI zelf ontwikkelen om onder de AI Act te vallen?</summary>
+            <p>Nee. Ook organisaties die AI-systemen gebruiken kunnen verantwoordelijkheden hebben. Welke precies gelden, hangt af van de toepassing, het risico en de rol van de organisatie.</p>
+          </details>
+          <details>
+            <summary>Leidt ISO/IEC 42001-certificering automatisch tot AI Act-compliance?</summary>
+            <p>Nee. De norm kan helpen om verantwoordelijkheden, risicobeheersing en verbetering structureel te organiseren, maar vervangt geen juridische beoordeling van specifieke verplichtingen.</p>
+          </details>
+          <details>
+            <summary>Wat heb je na Meterwise Insight in handen?</summary>
+            <p>Een AI-register met de AI-systemen in je organisatie, een risicoprofiel en een prioriteitenrapport. Daarmee weet je waar je staat, wie waarvoor verantwoordelijk is en wat de logische vervolgstap is.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Afsluiting -->
+    <section class="section shell" id="contact" aria-labelledby="cta-title">
+      <div class="cta-card" data-reveal>
+        <p class="tag dark">Twee duidelijke routes</p>
+        <h2 id="cta-title" class="cta-title" data-fill><span class="half half-vraag">Een korte vraag,</span> <span class="half half-verkennen">of je <span class="nb">AI-vraagstuk</span> verkennen?</span></h2>
+        <div class="routes" data-routes>
+          <svg class="fork" aria-hidden="true" data-fork>
+            <path class="fork-line r-vraag" d=""/>
+            <path class="fork-line r-verkennen" d=""/>
+            <path class="fork-flow r-vraag" d=""/>
+            <path class="fork-flow r-verkennen" d=""/>
+            <circle class="fork-node" r="5"/>
+            <circle class="fork-end r-vraag" r="4.5"/>
+            <circle class="fork-end r-verkennen" r="4.5"/>
+          </svg>
+          <div class="route-list">
+            <div class="route r-vraag" data-route="vraag" data-glow>
+              <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5Z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg></span>
+              <h3>Een korte vraag</h3>
+              <p>Neem direct contact op, bijvoorbeeld over de AI Act of over welke dienst bij je past.</p>
+              <a class="pill-button ghost" href="contact/">Contact opnemen</a>
+            </div>
+            <div class="route r-verkennen" data-route="verkennen" data-glow>
+              <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.5 15 1.8 1.8 3.4-3.6"/></svg></span>
+              <h3>Je AI-vraagstuk verkennen</h3>
+              <p>Bespreek je organisatie en situatie gericht in een vrijblijvende kennismaking.</p>
+              <a class="pill-button light" href="kennismaking/">Plan kennismaking</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
-
-    <section class="section cases" id="voor-wie">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Voor wie</p>
-          <h2>Voor organisaties waar AI er echt toe doet.</h2>
-          <p class="section-text">
-            Vooral wanneer AI klanten, producten, persoonsgegevens, kritieke processen of zakelijke verkoop raakt.
-          </p>
-        </div>
-
-        <div class="case-grid">
-          <article class="case-card reveal">
-            <div class="case-tag">Software & IT</div>
-            <h3>AI in producten en dienstverlening</h3>
-            <p>Voor SaaS-bedrijven, softwareleveranciers en IT-dienstverleners die AI ontwikkelen, integreren of bij klanten inzetten.</p>
-          </article>
-          <article class="case-card reveal">
-            <div class="case-tag">Data & mensen</div>
-            <h3>AI met gevoelige informatie of impact</h3>
-            <p>Voor onder meer HR-tech, recruitment en zorgtechnologie, waar data, menselijke controle en uitlegbaarheid zwaar wegen.</p>
-          </article>
-          <article class="case-card reveal">
-            <div class="case-tag">Kritieke processen</div>
-            <h3>AI in operatie en besluitvorming</h3>
-            <p>Voor maakbedrijven en zakelijke dienstverleners die AI gebruiken in kwaliteit, planning, analyse of procesoptimalisatie.</p>
-          </article>
-        </div>
-        <div class="section-actions reveal">
-          <a class="button secondary" href="/voor-wie/">Ontdek of Meterwise bij je past</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="space-footer-scene">
-    <section class="section faq-section" id="veelgestelde-vragen">
-      <div class="container faq-grid">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Veelgestelde vragen</p>
-          <h2>Eerst duidelijkheid. Dan pas een traject.</h2>
-          <p class="section-text">Geen juridisch advies op afstand, wel een helder beeld van de logische eerste stap.</p>
-        </div>
-        <div class="faq-list reveal">
-          <details><summary>Is de AI Governance Scan een automatische checklist?</summary><p>Nee. De intake kan online starten, maar de analyse, beoordeling en bespreking worden persoonlijk uitgevoerd en afgestemd op de context van je organisatie.</p></details>
-          <details><summary>Moeten wij AI zelf ontwikkelen om onder de AI Act te vallen?</summary><p>Nee. Ook organisaties die AI-systemen gebruiken kunnen verantwoordelijkheden hebben. Welke precies gelden, hangt af van de toepassing, het risico en de rol van de organisatie.</p></details>
-          <details><summary>Leidt ISO/IEC 42001-certificering automatisch tot AI Act-compliance?</summary><p>Nee. De norm kan helpen om verantwoordelijkheden, risicobeheersing en verbetering structureel te organiseren, maar vervangt geen juridische beoordeling van specifieke verplichtingen.</p></details>
-          <details><summary>Wat is na tien werkdagen concreet duidelijk?</summary><p>Je hebt een overzicht van relevante AI-toepassingen, eigenaarschap en risico's, plus geprioriteerde verbeteracties en een onderbouwd advies voor de vervolgstap.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section cta-section" id="contact">
-      <div class="container">
-        <div class="cta-card reveal">
-          <div>
-            <p class="eyebrow">Twee duidelijke routes</p>
-            <h2>Een vraag stellen of je AI-vraagstuk verkennen?</h2>
-            <p>Neem direct contact op voor een korte vraag. Wil je jouw organisatie en situatie gericht bespreken, plan dan een vrijblijvende kennismaking.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="button primary dark" href="/contact/">Contact opnemen</a>
-            <a class="button secondary" href="/kennismaking/">Plan kennismaking</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div class="footer-glass">
-        <div class="container footer-grid">
-          <a class="brand footer-brand" href="/">
-            <img src="assets/favicon.svg" alt="" class="brand-mark">
-            <span>Meter<span>wise</span></span>
-          </a>
-          <p>© <span id="year"></span> Meterwise. Alle rechten voorbehouden.</p>
-          <div class="footer-links">
-            <a href="/">Over Meterwise</a>
-            <a href="/diensten/">Diensten</a>
-            <a href="/aanpak/">Aanpak</a>
-            <a href="/voor-wie/">Voor wie</a>
-            <a href="/ai-act/">AI Act</a>
-            <a href="/contact/">Contact</a>
-            <a href="/algemene-voorwaarden/">Algemene voorwaarden</a>
-            <a href="/privacyverklaring/">Privacyverklaring</a>
-          </div>
-        </div>
-      </div>
-    </footer>
     </div>
   </main>
 
-  <button class="back-to-top" type="button" aria-label="Terug naar boven" data-back-to-top>
-    <span aria-hidden="true">↑</span>
-  </button>
+  <footer class="site-footer shell">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./" aria-label="Meterwise, naar de homepage">
+          <img src="assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
+          <span>Meter<span>wise</span></span>
+        </a>
+        <p>AI-governance en -strategie vanuit Appingedam, Groningen.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./">Over Meterwise</a>
+        <a href="diensten/">Diensten</a>
+        <a href="aanpak/">Aanpak</a>
+        <a href="voor-wie/">Voor wie</a>
+        <a href="ai-act/">AI Act</a>
+        <a href="contact/">Contact</a>
+        <a href="algemene-voorwaarden/">Algemene voorwaarden</a>
+        <a href="privacyverklaring/">Privacyverklaring</a>
+      </nav>
+    </div>
+    <p class="footer-base">© <span data-year>2026</span> Meterwise. Alle rechten voorbehouden. ChatGPT, Claude, Gemini en Copilot zijn merken van hun respectieve eigenaren; Meterwise is daar niet aan verbonden.</p>
+  </footer>
 
-  <script src="script.js?v=20260811-performance"></script>
-  <script src="recognition-orbit.js?v=20260811-performance"></script>
-  <script src="services-spiral.js?v=20260811-services-spiral"></script>
+  <script src="home.js?v=20261207-aanpak" defer></script>
 </body>
 </html>

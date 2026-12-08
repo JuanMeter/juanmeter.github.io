@@ -1,6 +1,6 @@
 # Meterwise website
 
-Statische, responsieve bedrijfswebsite voor **Meterwise**. De website begint bij het herkenbare klantprobleem — groeiend AI-gebruik zonder volledig overzicht — en presenteert drie duidelijke productroutes: AI QuickScan, AI Governance Scan en AI Governance Program.
+Statische, responsieve bedrijfswebsite voor **Meterwise**. De website begint bij het herkenbare klantprobleem — groeiend AI-gebruik zonder volledig overzicht — en presenteert drie duidelijke stappen: Meterwise Insight, Meterwise Control en Meterwise Advisory.
 
 Deze repository bevat uitsluitend bestanden die nodig zijn om de publieke website te tonen. Interne koersdocumenten, prijsinformatie en verkoophypotheses horen niet in deze repository.
 
@@ -9,7 +9,7 @@ Deze repository bevat uitsluitend bestanden die nodig zijn om de publieke websit
 | Route | Functie |
 |---|---|
 | `/` | **Over Meterwise**: brede hoofdpagina met merkintro, kernpropositie, samenvattingen en doorverwijzingen |
-| `/diensten/` | SaaS-achtige productpagina voor de AI QuickScan, AI Governance Scan en het AI Governance Program |
+| `/diensten/` | SaaS-achtige productpagina voor Meterwise Insight, Meterwise Control en Meterwise Advisory |
 | `/aanpak/` | Werkwijze, zeven beoordelingsdomeinen, vier bewijsniveaus en 30/60/90-dagenroadmap |
 | `/voor-wie/` | Scrollgestuurde ruimtereis met koopsignalen, relevante omgevingen, fitcriteria en een zelfcheck |
 | `/ai-act/` | Praktische uitleg, actuele hoofdtijdlijn, eerste maatregelen en de relatie met ISO/IEC 42001 |
@@ -37,7 +37,7 @@ De hoofdnavigatie is op alle inhoudspagina’s gelijk. “Over Meterwise” verw
 - Het hoofdvenster is een kosmische merkvisual met fotorealistische steenfragmenten. Tijdens het scrollen komen de losse delen samen als visuele metafoor voor richting en samenhang.
 - De homepage bevat een herkenningsblok, een eenvoudige AI Act-uitleg, drie redenen om nu te beginnen, een persoonlijk Meterwise-profiel en veelgestelde vragen.
 - In het oprichtersblok staat de aangeleverde portretfoto van Juan Meter.
-- De productlijn bestaat uit de AI QuickScan en AI Governance Scan als vaste pakketten en het AI Governance Program als maatwerkroute.
+- De productlijn bestaat uit Meterwise Insight (inventarisatie en analyse, vast pakket), Meterwise Control (governance en beheersing, adviestraject) en Meterwise Advisory (implementatie en maatwerk).
 - De aparte AI Act-pagina verwijst voor actuele termijnen naar officiële bronnen van de Europese Commissie en Autoriteit Persoonsgegevens.
 - Diensten, Aanpak, Voor wie en AI Act hebben ieder een eigen kleurwereld en een infographic met een lokale volle-bleed SVG-achtergrond.
 - Scroll-progressindicator en terug-naar-bovenknop.
@@ -53,7 +53,7 @@ De hoofdnavigatie is op alle inhoudspagina’s gelijk. “Over Meterwise” verw
 
 Met een geldig Formspree-endpoint verzendt het formulier met JavaScript rechtstreeks vanaf de website. De bezoeker blijft op de pagina en ziet daar de laad-, fout- en successtatus. Zonder endpoint wordt niets verstuurd en verschijnt een duidelijke melding met een link naar de contactpagina; er wordt geen e-mailprogramma meer geopend.
 
-CTA's kunnen het gespreksonderwerp vooraf selecteren met `?onderwerp=quickscan`, `governance-scan` of `governance-program`. De oude parameters `implementatie` en `iso-readiness` blijven technisch als doorverwijzing naar het AI Governance Program werken.
+CTA's kunnen het gespreksonderwerp vooraf selecteren met `?onderwerp=insight`, `control` of `advisory`. De oude parameters blijven werken: `quickscan` en `governance-scan` gaan naar Insight, `governance-program` en `implementatie` naar Advisory, en `iso-readiness` naar Control.
 
 ## Projectstructuur
 
@@ -127,7 +127,7 @@ Gebruik bij voorkeur geen `file://`, omdat absolute routes dan niet hetzelfde we
 | Dienstenoverzicht | `#diensten` | Korte samenvatting van de drie belangrijkste routes |
 | Aanpakoverzicht | `#aanpak` | Drie stappen: inzicht, beoordeling en inrichting |
 | Risico en ISO | `.governance-context` | Zakelijke gevolgen van onbeheerst gebruik en de afbakening van ISO/IEC 42001 |
-| Concrete output | `.scan-output` | Zes resultaten van de Governance Scan |
+| Concrete output | `.scan-output` | Zes resultaten van Insight, Control en Advisory |
 | Doelgroepenoverzicht | `#voor-wie` | Drie brede toepassingsomgevingen |
 | Over Juan en Groningen | `#over-meterwise` | Oorsprong, werkwijze en vier kenmerken van de samenwerking |
 | Veelgestelde vragen | `#veelgestelde-vragen` | Vier korte antwoorden over scan, AI Act en ISO |
@@ -139,9 +139,9 @@ De kaarten op de hoofdpagina zijn bewust compact. Verdiepende uitleg hoort op de
 
 | Anker | Inhoud |
 |---|---|
-| `#quickscan` | Doel en opbrengst van de AI QuickScan |
-| `#governance-scan` | Doel en positionering van de AI Governance Scan |
-| `#governance-program` | Maatwerkroute voor inrichting en structurele verankering |
+| `#insight` | Meterwise Insight: inventarisatie en analyse, inhoud en resultaat |
+| `#control` | Meterwise Control: governance en beheersing, inhoud en resultaat |
+| `#advisory` | Meterwise Advisory: implementatie en maatwerk, inhoud en resultaat |
 | `.product-path` | Visuele route van oriënteren naar verankeren |
 | `.product-compare` | Compacte vergelijking van vorm en beste startpunt |
 

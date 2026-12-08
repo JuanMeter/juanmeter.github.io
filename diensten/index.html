@@ -4,239 +4,385 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diensten | Meterwise</title>
-  <meta name="description" content="Ontdek de drie Meterwise-diensten: AI QuickScan, AI Governance Scan en AI Governance Program.">
+  <meta name="description" content="Ontdek de drie Meterwise-diensten: Meterwise Insight, Meterwise Control en Meterwise Advisory.">
   <meta name="theme-color" content="#00101F">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="Meterwise">
   <meta property="og:title" content="Diensten | Meterwise">
-  <meta property="og:description" content="Drie heldere routes van eerste inzicht naar aantoonbare AI-governance.">
+  <meta property="og:description" content="Drie stappen van weten waar je staat naar aantoonbare AI-governance.">
   <meta property="og:url" content="https://meterwise.nl/diensten/">
   <meta property="og:image" content="https://meterwise.nl/assets/og-meterwise-logo.jpg">
+  <link rel="canonical" href="https://meterwise.nl/diensten/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/og-meterwise-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20260810-cosmic">
-  <link rel="stylesheet" href="../pages.css?v=20260813-fullbleed-panels">
-  <link rel="stylesheet" href="diensten.css?v=20260815-services-v3">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home.css?v=20261207-aanpak">
+  <link rel="stylesheet" href="diensten.css?v=20261207-vallen">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 
-<body class="detail-page page-diensten services-pricing-page">
-  <a class="skip-link" href="#main-content">Ga naar hoofdinhoud</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="site-grain" aria-hidden="true"></div>
+<body class="page-diensten theme-dark">
+  <a class="skip-link" href="#inhoud">Ga naar hoofdinhoud</a>
 
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Hoofdnavigatie">
-      <a class="brand" href="/" aria-label="Meterwise home">
-        <img src="../assets/favicon.svg" alt="" class="brand-mark">
+  <header class="site-header" data-header>
+    <div class="shell header-bar">
+      <a class="brand" href="../" aria-label="Meterwise, naar de homepage">
+        <img src="../assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
         <span>Meter<span>wise</span></span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false">
-        <span></span><span></span>
+      <nav class="site-nav" id="site-nav" aria-label="Hoofdnavigatie" data-menu>
+        <a href="../">Over Meterwise</a>
+        <a href="./" aria-current="page">Diensten</a>
+        <a href="../aanpak/">Aanpak</a>
+        <a href="../voor-wie/">Voor wie</a>
+        <a href="../ai-act/">AI Act</a>
+        <a href="../contact/">Contact</a>
+        <a class="nav-cta-mobile" href="../kennismaking/">Plan kennismaking</a>
+      </nav>
+      <a class="pill-button header-cta" href="../kennismaking/">Plan kennismaking</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="sr-only" data-menu-label>Menu openen</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
       </button>
-      <div class="nav-links" data-nav-links>
-        <a href="/">Over Meterwise</a>
-        <a href="/diensten/" aria-current="page">Diensten</a>
-        <a href="/aanpak/">Aanpak</a>
-        <a href="/voor-wie/">Voor wie</a>
-        <a href="/ai-act/">AI Act</a>
-        <a href="/contact/">Contact</a>
-        <a class="nav-cta" href="/kennismaking/">Plan kennismaking</a>
-      </div>
-    </nav>
+    </div>
   </header>
 
-  <main id="main-content">
-    <section class="pricing-hero" aria-labelledby="pricing-title">
-      <div class="container pricing-shell">
-        <span class="pricing-node pricing-node-one" aria-hidden="true"></span>
-        <span class="pricing-node pricing-node-two" aria-hidden="true"></span>
+  <main id="inhoud">
 
-        <div class="pricing-intro reveal">
-          <div class="pricing-kicker"><span aria-hidden="true">●</span> Diensten</div>
-          <h1 id="pricing-title">Grip op AI, op het niveau dat nu past.</h1>
-          <p>
-            Drie heldere routes. Van een snelle eerste oriëntatie tot een governance-aanpak die blijvend onderdeel wordt van je organisatie.
-          </p>
-          <div class="pricing-assurances" aria-label="Kenmerken van de Meterwise-diensten">
-            <span>Persoonlijk beoordeeld</span>
-            <span>Praktisch toepasbaar</span>
-            <span>Prijs op aanvraag</span>
+    <!-- Opening: groot beeldvlak met het maanoppervlak tegen de donkere ruimte -->
+    <section class="shell svc-hero" aria-labelledby="page-title">
+      <div class="media-card" data-drop-stage>
+        <div class="media-scene" aria-hidden="true">
+          <span class="stars"></span>
+          <span class="rim"></span>
+          <img class="m-horizon" fetchpriority="high" src="../assets/img/lunar-horizon-2800.webp" srcset="../assets/img/lunar-horizon-1400.webp 1400w, ../assets/img/lunar-horizon-2800.webp 2800w" sizes="(max-width: 700px) 200vw, 100vw" alt="" width="2800" height="982">
+          <span class="shade"></span>
+        </div>
+
+        <div class="media-copy">
+          <p class="tag glass" data-drop><span class="live-dot" aria-hidden="true"></span>Diensten</p>
+          <h1 id="page-title" class="hero-title on-dark" data-split>
+            <span class="line l1">Grip op AI,</span>
+            <span class="line l2">op het niveau dat nu past.</span>
+          </h1>
+          <p class="media-lead" data-drop>Drie heldere stappen. Van weten waar je staat tot een governance-aanpak die blijvend onderdeel wordt van je organisatie.</p>
+          <ul class="assurances glass">
+            <li data-drop><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Persoonlijk beoordeeld</li>
+            <li data-drop><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Praktisch toepasbaar</li>
+            <li data-drop><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/></svg>Prijs op aanvraag</li>
+          </ul>
+        </div>
+
+        <ol class="media-cards" aria-label="De drie diensten">
+          <li class="c-blue" data-drop="heavy">
+            <a href="#insight">
+              <span class="mc-top">
+                <span class="mc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span>
+                <span class="level" role="img" aria-label="Stap 1 van 3"><i class="on"></i><i></i><i></i></span>
+              </span>
+              <strong>Meterwise Insight</strong>
+              <small>Weet waar je staat</small>
+            </a>
+          </li>
+          <li class="c-orange" data-drop="heavy">
+            <a href="#control">
+              <span class="mc-top">
+                <span class="mc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <span class="level" role="img" aria-label="Stap 2 van 3"><i class="on"></i><i class="on"></i><i></i></span>
+              </span>
+              <strong>Meterwise Control</strong>
+              <small>Krijg grip op AI</small>
+            </a>
+          </li>
+          <li class="c-green" data-drop="heavy">
+            <a href="#advisory">
+              <span class="mc-top">
+                <span class="mc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></span>
+                <span class="level" role="img" aria-label="Stap 3 van 3"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+              </span>
+              <strong>Meterwise Advisory</strong>
+              <small>Verankeren en borgen</small>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Subnavigatie -->
+    <nav class="subnav" aria-label="Op deze pagina" data-subnav>
+      <div class="subnav-inner">
+        <a href="#insight" class="c-blue"><span class="dot" aria-hidden="true"></span>Insight</a>
+        <a href="#control" class="c-orange"><span class="dot" aria-hidden="true"></span>Control</a>
+        <a href="#advisory" class="c-green"><span class="dot" aria-hidden="true"></span>Advisory</a>
+        <a href="#vergelijken"><span class="dot" aria-hidden="true"></span>Vergelijken</a>
+      </div>
+    </nav>
+
+    <!-- Insight -->
+    <section class="shell product-section" id="insight" aria-labelledby="insight-title" data-spy>
+      <article class="product c-blue" data-reveal data-glow>
+        <div class="product-copy">
+          <div class="product-meta">
+            <span class="product-step"><span>01</span> Inventarisatie en analyse</span>
+            <span class="pill-badge">Startpunt</span>
+          </div>
+          <h2 id="insight-title">Meterwise Insight</h2>
+          <p class="product-promise">Weet waar je staat.</p>
+          <p class="product-desc">Een bedrijfskundige inventarisatie van het AI-gebruik binnen je organisatie. Je ziet welke AI wordt gebruikt, welke risico's spelen, wie verantwoordelijk is en welke wettelijke verplichtingen relevant zijn.</p>
+          <dl class="price">
+            <div><dt>Investering</dt><dd>Op aanvraag</dd></div>
+            <div><dt>Vorm</dt><dd>Vast pakket, vaste scope</dd></div>
+          </dl>
+          <a class="pill-button dark" href="../kennismaking/?onderwerp=insight">Start met Insight</a>
+        </div>
+        <div class="product-side">
+          <div class="product-visual v-table" aria-hidden="true">
+            <div class="vt-head"><span>AI-systeem</span><span>Risico</span><span>Status</span></div>
+            <div class="vt-row"><span class="vt-tool"><img src="../assets/logos/chatgpt.webp" alt="" width="20" height="20">ChatGPT</span><span class="risk r-low">Beperkt</span><span class="status ok">Goedgekeurd</span></div>
+            <div class="vt-row"><span class="vt-tool"><img src="../assets/logos/claude.webp" alt="" width="20" height="20">Claude</span><span class="risk r-low">Beperkt</span><span class="status review">In beoordeling</span></div>
+            <div class="vt-row"><span class="vt-tool"><img src="../assets/logos/gemini.webp" alt="" width="20" height="20">Gemini</span><span class="risk r-mid">Nader bekijken</span><span class="status risk">Geen eigenaar</span></div>
+            <div class="vt-row"><span class="vt-tool"><img src="../assets/logos/copilot.webp" alt="" width="20" height="20">Copilot</span><span class="risk r-low">Beperkt</span><span class="status ok">Goedgekeurd</span></div>
+          </div>
+          <div class="includes">
+            <p class="includes-title">Inhoud</p>
+            <ul>
+              <li>Inventarisatie van AI-systemen</li>
+              <li>Risicoclassificatie</li>
+              <li>Analyse van verantwoordelijkheden</li>
+              <li>Beoordeling van de huidige volwassenheid</li>
+              <li>Identificatie van relevante wettelijke verplichtingen</li>
+            </ul>
+          </div>
+          <div class="deliverables">
+            <p class="includes-title">Je krijgt</p>
+            <div class="docs">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>AI-register</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/></svg>Risicoprofiel</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Prioriteitenrapport</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Control -->
+    <section class="shell product-section" id="control" aria-labelledby="control-title" data-spy>
+      <article class="product c-orange" data-reveal data-glow>
+        <div class="product-copy">
+          <div class="product-meta">
+            <span class="product-step"><span>02</span> Governance en beheersing</span>
+          </div>
+          <h2 id="control-title">Meterwise Control</h2>
+          <p class="product-promise">Krijg grip op AI.</p>
+          <p class="product-desc">Een uitgebreid adviestraject waarin we de organisatorische beheersing van AI ontwerpen: wie beslist wat, welke regels gelden en hoe je risico's beheerst, afgestemd op de AI Act en ISO/IEC 42001.</p>
+          <dl class="price">
+            <div><dt>Investering</dt><dd>Op aanvraag</dd></div>
+            <div><dt>Vorm</dt><dd>Adviestraject, scope in overleg</dd></div>
+          </dl>
+          <a class="pill-button dark" href="../kennismaking/?onderwerp=control">Bespreek Control</a>
+        </div>
+        <div class="product-side">
+          <div class="product-visual v-stack" aria-hidden="true">
+            <span class="layer l1"><b>01</b>Governancestructuur</span>
+            <span class="layer l2"><b>02</b>AI-beleid</span>
+            <span class="layer l3"><b>03</b>Taken en verantwoordelijkheden</span>
+            <span class="layer l4"><b>04</b>Beheersmaatregelen</span>
+            <span class="shield"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          </div>
+          <div class="includes">
+            <p class="includes-title">Inhoud</p>
+            <ul>
+              <li>Ontwerp van een governancestructuur</li>
+              <li>Ontwikkeling van AI-beleid</li>
+              <li>Taken, bevoegdheden en verantwoordelijkheden</li>
+              <li>Risicomanagement en interne beheersmaatregelen</li>
+              <li>Beoordeling van de aansluiting op de AI Act en ISO/IEC 42001</li>
+              <li>Ontwikkeling van een implementatieroute</li>
+            </ul>
+          </div>
+          <div class="deliverables">
+            <p class="includes-title">Je krijgt</p>
+            <div class="docs">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h10v4H4zM4 17h6v3H4z"/></svg>Een AI-governanceframework, specifiek voor jouw organisatie</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Advisory -->
+    <section class="shell product-section" id="advisory" aria-labelledby="advisory-title" data-spy>
+      <article class="product c-green" data-reveal data-glow>
+        <div class="product-copy">
+          <div class="product-meta">
+            <span class="product-step"><span>03</span> Implementatie en maatwerk</span>
+          </div>
+          <h2 id="advisory-title">Meterwise Advisory</h2>
+          <p class="product-promise">Maak verantwoord AI-gebruik onderdeel van je organisatie.</p>
+          <p class="product-desc">Een maatwerktraject waarin Meterwise je ondersteunt bij de implementatie, doorontwikkeling en borging van AI-governance, zodat afspraken niet op papier blijven maar in de praktijk werken.</p>
+          <dl class="price">
+            <div><dt>Investering</dt><dd>Offerte op maat</dd></div>
+            <div><dt>Vorm</dt><dd>Maatwerk, afgestemd op de organisatie</dd></div>
+          </dl>
+          <a class="pill-button dark" href="../kennismaking/?onderwerp=advisory">Bespreek Advisory</a>
+        </div>
+        <div class="product-side">
+          <div class="product-visual v-cycle" aria-hidden="true">
+            <svg class="cycle-ring" viewBox="0 0 200 200">
+              <circle class="ring-track" cx="100" cy="100" r="78"/>
+              <circle class="ring-fill" cx="100" cy="100" r="78"/>
+            </svg>
+            <span class="cycle-center"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg><small>Doorlopend</small></span>
+            <span class="cycle-chip c1">Implementeren</span>
+            <span class="cycle-chip c2">Toetsen</span>
+            <span class="cycle-chip c3">Verbeteren</span>
+          </div>
+          <div class="includes">
+            <p class="includes-title">Inhoud</p>
+            <ul>
+              <li>Implementatiebegeleiding</li>
+              <li>Juridische ondersteuning</li>
+              <li>AI-geletterdheid</li>
+              <li>Periodieke risicobeoordelingen</li>
+              <li>Strategische advisering</li>
+              <li>Doorlopende ondersteuning</li>
+            </ul>
+          </div>
+          <div class="deliverables">
+            <p class="includes-title">Je krijgt</p>
+            <div class="docs">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Een praktisch ingerichte en onderhouden governancestructuur</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Route: scroll-verhaal met plakkende meter -->
+    <section class="section shell journey" aria-labelledby="route-title" data-journey>
+      <div class="journey-grid">
+        <div class="journey-aside">
+          <div class="journey-sticky">
+            <p class="tag">Eén productlijn</p>
+            <h2 id="route-title" data-fill>Van <span class="fa-blue">eerste beeld</span> naar <span class="fa-green">blijvende beheersing.</span></h2>
+            <p class="section-lead">Je hoeft niet groter te beginnen dan nodig. Iedere stap heeft een helder doel en levert zelfstandig waarde.</p>
+            <div class="meter" aria-hidden="true">
+              <svg viewBox="0 0 220 220">
+                <g class="m-tracks">
+                  <circle class="m-seg t1" cx="110" cy="110" r="92"/>
+                  <circle class="m-seg t2" cx="110" cy="110" r="92"/>
+                  <circle class="m-seg t3" cx="110" cy="110" r="92"/>
+                </g>
+                <circle class="m-seg f1" cx="110" cy="110" r="92" data-meter-seg/>
+                <circle class="m-seg f2" cx="110" cy="110" r="92" data-meter-seg/>
+                <circle class="m-seg f3" cx="110" cy="110" r="92" data-meter-seg/>
+              </svg>
+              <div class="meter-center">
+                <span class="meter-num" data-meter-num>01</span>
+                <span class="meter-name" data-meter-name>Insight</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="pricing-grid" id="diensten">
-          <article class="product-card reveal" id="quickscan">
-            <div class="product-card-top">
-              <span class="product-number">01</span>
-              <span class="product-type">Vast pakket</span>
+        <ol class="journey-steps" data-journey-steps>
+          <li class="jstep c-blue" data-jstep data-glow data-name="Insight">
+            <div class="jstep-head">
+              <span class="jicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span>
+              <span class="jlabel">Stap 1</span>
+              <span class="jproduct">Meterwise Insight</span>
             </div>
-            <div class="product-heading">
-              <p>Oriënteren</p>
-              <h2>AI QuickScan</h2>
-              <span>Een compacte eerste spiegel wanneer je snel richting wilt bepalen.</span>
+            <h3>Waar staan we?</h3>
+            <p>Een feitelijk beeld van AI-systemen, risico's, verantwoordelijkheden en verplichtingen, zodat management gericht kan prioriteren.</p>
+            <p class="jresult"><span>Daarna heb je</span>Een AI-register, risicoprofiel en prioriteitenrapport.</p>
+          </li>
+          <li class="jstep c-orange" data-jstep data-glow data-name="Control">
+            <div class="jstep-head">
+              <span class="jicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="jlabel">Stap 2</span>
+              <span class="jproduct">Meterwise Control</span>
             </div>
-            <div class="product-price">
-              <small>Investering</small>
-              <strong>Op aanvraag</strong>
-              <span>Vaste scope</span>
+            <h3>Hoe krijgen we grip?</h3>
+            <p>Een governanceframework op maat: structuur, beleid, verantwoordelijkheden, beheersmaatregelen en een implementatieroute.</p>
+            <p class="jresult"><span>Daarna heb je</span>Een AI-governanceframework, specifiek voor jouw organisatie.</p>
+          </li>
+          <li class="jstep c-green" data-jstep data-glow data-name="Advisory">
+            <div class="jstep-head">
+              <span class="jicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></span>
+              <span class="jlabel">Stap 3</span>
+              <span class="jproduct">Meterwise Advisory</span>
             </div>
-            <a class="product-button" href="/kennismaking/?onderwerp=quickscan">Bespreek de QuickScan <span aria-hidden="true">↗</span></a>
-            <div class="product-includes">
-              <small>Gericht op</small>
-              <ul>
-                <li>Eerste inzicht in zichtbaar AI-gebruik</li>
-                <li>Belangrijkste aandachtspunten</li>
-                <li>Advies over een passende vervolgstap</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="product-card is-featured reveal" id="governance-scan">
-            <span class="featured-label">Meest gekozen</span>
-            <div class="product-card-top">
-              <span class="product-number">02</span>
-              <span class="product-type">Vast pakket</span>
-            </div>
-            <div class="product-heading">
-              <p>Doorlichten</p>
-              <h2>AI Governance Scan</h2>
-              <span>Een onderbouwd totaalbeeld van gebruik, risico, eigenaarschap en prioriteiten.</span>
-            </div>
-            <div class="product-price">
-              <small>Investering</small>
-              <strong>Op aanvraag</strong>
-              <span>Vaste scope</span>
-            </div>
-            <a class="product-button is-primary" href="/kennismaking/?onderwerp=governance-scan">Start met de Governance Scan <span aria-hidden="true">↗</span></a>
-            <div class="product-includes">
-              <small>Gericht op</small>
-              <ul>
-                <li>Inventarisatie en governancebeeld</li>
-                <li>Risico's en verantwoordelijkheden</li>
-                <li>Concrete prioriteiten en roadmap</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="product-card reveal" id="governance-program">
-            <div class="product-card-top">
-              <span class="product-number">03</span>
-              <span class="product-type is-custom">Maatwerk</span>
-            </div>
-            <div class="product-heading">
-              <p>Verankeren</p>
-              <h2>AI Governance Program</h2>
-              <span>Gerichte begeleiding om governance werkbaar in te richten en verder te ontwikkelen.</span>
-            </div>
-            <div class="product-price">
-              <small>Investering</small>
-              <strong>Offerte op maat</strong>
-              <span>Afgestemd op de organisatie</span>
-            </div>
-            <a class="product-button" href="/kennismaking/?onderwerp=governance-program">Bespreek het Program <span aria-hidden="true">↗</span></a>
-            <div class="product-includes">
-              <small>Gericht op</small>
-              <ul>
-                <li>Rollen, beleid en besluitvorming</li>
-                <li>Processen, beheersing en bewijs</li>
-                <li>Een passende route naar continuïteit</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-
-        <p class="scope-note">De definitieve pakketinhoud en prijsstelling worden momenteel uitgewerkt. Een kennismaking is altijd vrijblijvend.</p>
+            <h3>Hoe maken we het blijvend?</h3>
+            <p>Begeleiding bij invoeren, doorontwikkelen en borgen, met onder meer juridische ondersteuning en AI-geletterdheid.</p>
+            <p class="jresult"><span>Daarna heb je</span>Een governancestructuur die praktisch is ingericht en onderhouden blijft.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="product-path section" aria-labelledby="product-path-title">
-      <div class="container">
-        <div class="product-path-heading reveal">
-          <p class="eyebrow">Eén productlijn</p>
-          <h2 id="product-path-title">Van eerste beeld naar blijvende beheersing.</h2>
-          <p>Je hoeft niet groter te beginnen dan nodig. Iedere route heeft een helder doel en kan zelfstandig waarde leveren.</p>
+    <!-- Vergelijken -->
+    <section class="section shell" id="vergelijken" aria-labelledby="compare-title" data-spy>
+      <div class="card wide compare" data-reveal>
+        <div class="compare-head">
+          <p class="tag">Snel vergelijken</p>
+          <h2 id="compare-title"><span class="soft">Drie stappen,</span> één duidelijke keuze.</h2>
         </div>
-        <div class="product-path-grid">
-          <article class="path-step reveal">
-            <span>01</span>
-            <small>AI QuickScan</small>
-            <h3>Waar staan we ongeveer?</h3>
-            <p>Een snel en professioneel vertrekpunt voor organisaties die hun vraag eerst scherp willen krijgen.</p>
-          </article>
-          <article class="path-step reveal">
-            <span>02</span>
-            <small>AI Governance Scan</small>
-            <h3>Wat gebeurt er echt?</h3>
-            <p>Een feitelijk beeld waarmee management gericht kan besluiten, prioriteren en verantwoordelijkheid beleggen.</p>
-          </article>
-          <article class="path-step reveal">
-            <span>03</span>
-            <small>AI Governance Program</small>
-            <h3>Hoe maken we het werkbaar?</h3>
-            <p>Maatwerkbegeleiding voor het invoeren, onderhouden en aantoonbaar maken van passende governance.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="product-compare section" aria-labelledby="compare-title">
-      <div class="container compare-layout">
-        <div class="compare-copy reveal">
-          <p class="eyebrow">Snel vergelijken</p>
-          <h2 id="compare-title">Drie routes, één duidelijke keuze.</h2>
-          <p>De inhoud blijft bewust op hoofdlijnen totdat de pakketten definitief zijn vastgesteld.</p>
-        </div>
-        <div class="compare-table-wrap reveal">
+        <div class="compare-scroll">
           <table class="compare-table">
             <thead>
-              <tr><th>Product</th><th>Vorm</th><th>Beste startpunt</th></tr>
+              <tr><th scope="col">Dienst</th><th scope="col">Vorm</th><th scope="col">Beste startpunt</th><th scope="col">Je krijgt</th><th scope="col">Investering</th></tr>
             </thead>
             <tbody>
-              <tr><th>AI QuickScan</th><td><span>Vast pakket</span></td><td>Oriëntatie en eerste richting</td></tr>
-              <tr><th>AI Governance Scan</th><td><span>Vast pakket</span></td><td>Onderbouwd beeld en prioriteiten</td></tr>
-              <tr><th>AI Governance Program</th><td><span class="custom">Maatwerk</span></td><td>Inrichting en structurele verankering</td></tr>
+              <tr class="c-blue"><th scope="row"><span class="dot" aria-hidden="true"></span>Meterwise Insight</th><td data-l="Vorm">Vast pakket</td><td data-l="Beste startpunt">Weten waar je staat: AI-gebruik, risico's en prioriteiten</td><td data-l="Je krijgt">AI-register, risicoprofiel en prioriteitenrapport</td><td data-l="Investering">Op aanvraag</td></tr>
+              <tr class="c-orange"><th scope="row"><span class="dot" aria-hidden="true"></span>Meterwise Control</th><td data-l="Vorm">Adviestraject</td><td data-l="Beste startpunt">Governance ontwerpen: beleid, rollen en beheersing</td><td data-l="Je krijgt">AI-governanceframework op maat</td><td data-l="Investering">Op aanvraag</td></tr>
+              <tr class="c-green"><th scope="row"><span class="dot" aria-hidden="true"></span>Meterwise Advisory</th><td data-l="Vorm">Maatwerk</td><td data-l="Beste startpunt">Invoeren, borgen en doorlopend verbeteren</td><td data-l="Je krijgt">Ingerichte en onderhouden governancestructuur</td><td data-l="Investering">Offerte op maat</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="note">Prijzen zijn op aanvraag en afgestemd op je organisatie. Een kennismaking is altijd vrijblijvend.</p>
       </div>
     </section>
 
-    <section class="product-cta section">
-      <div class="container">
-        <div class="product-cta-card reveal">
-          <div>
-            <p class="eyebrow">Nog niet zeker?</p>
-            <h2>Begin bij de vraag die nu speelt.</h2>
-            <p>In een vrijblijvende kennismaking bepalen we samen welke route proportioneel is — en ook wanneer je nog geen pakket nodig hebt.</p>
-          </div>
-          <a class="button primary" href="/kennismaking/">Plan een kennismaking</a>
+    <!-- Afsluiting -->
+    <section class="section shell" aria-labelledby="cta-title">
+      <div class="cta-card" data-reveal>
+        <p class="tag dark">Nog niet zeker?</p>
+        <h2 id="cta-title"><span class="soft">Begin bij de vraag</span> die nu speelt.</h2>
+        <p>In een vrijblijvende kennismaking bepalen we samen welke stap proportioneel is, en ook wanneer je nog geen traject nodig hebt.</p>
+        <div class="hero-actions">
+          <a class="pill-button light" href="../kennismaking/">Plan kennismaking</a>
+          <a class="pill-button ghost" href="../contact/">Contact opnemen</a>
         </div>
       </div>
     </section>
   </main>
 
-  <button class="back-to-top" type="button" aria-label="Terug naar boven" data-back-to-top><span aria-hidden="true">↑</span></button>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <a class="brand footer-brand" href="/"><img src="../assets/favicon.svg" alt="" class="brand-mark"><span>Meter<span>wise</span></span></a>
-      <p>© <span id="year"></span> Meterwise. Alle rechten voorbehouden.</p>
-      <div class="footer-links">
-        <a href="/">Over Meterwise</a>
-        <a href="/aanpak/">Aanpak</a>
-        <a href="/voor-wie/">Voor wie</a>
-        <a href="/ai-act/">AI Act</a>
-        <a href="/contact/">Contact</a>
-        <a href="/algemene-voorwaarden/">Algemene voorwaarden</a>
-        <a href="/privacyverklaring/">Privacyverklaring</a>
+  <footer class="site-footer shell">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../" aria-label="Meterwise, naar de homepage">
+          <img src="../assets/favicon.svg" alt="" class="brand-mark" width="30" height="31">
+          <span>Meter<span>wise</span></span>
+        </a>
+        <p>AI-governance en -strategie vanuit Appingedam, Groningen.</p>
       </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Over Meterwise</a>
+        <a href="./">Diensten</a>
+        <a href="../aanpak/">Aanpak</a>
+        <a href="../voor-wie/">Voor wie</a>
+        <a href="../ai-act/">AI Act</a>
+        <a href="../contact/">Contact</a>
+        <a href="../algemene-voorwaarden/">Algemene voorwaarden</a>
+        <a href="../privacyverklaring/">Privacyverklaring</a>
+      </nav>
     </div>
+    <p class="footer-base">© <span data-year>2026</span> Meterwise. Alle rechten voorbehouden. ChatGPT, Claude, Gemini en Copilot zijn merken van hun respectieve eigenaren; Meterwise is daar niet aan verbonden.</p>
   </footer>
 
-  <script src="../script.js?v=20260810-cosmic"></script>
+  <script src="../home.js?v=20261207-aanpak" defer></script>
 </body>
 </html>
