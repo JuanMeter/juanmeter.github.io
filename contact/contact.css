@@ -378,8 +378,8 @@
 }
 
 .inbox-chip img {
-  width: 26px;
-  height: auto;
+  width: auto;
+  height: 30px;
   margin-left: 4px;
 }
 
@@ -676,8 +676,8 @@
 }
 
 .rv-node img {
-  width: 26px;
-  height: auto;
+  width: auto;
+  height: 30px;
 }
 
 .rv-node small {
